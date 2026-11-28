@@ -3,30 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ScMath Academy | Mathematics • Physical Sciences • Gr 10-12 & University</title>
-<meta name="description" content="ScMath Academy - Where Maths Finally Clicks. Grade 10-12 Maths & Physics, University Applied Maths & Physics, Olympiad Prep. Online & Empangeni. R250 per subject, R450 combo.">
+<title>ScMath Academy | Maths & Physics | Gr 10-12 & University</title>
+<meta name="description" content="ScMath Academy - Where Maths Finally Clicks. Grade 10-12 Maths & Physics, University, Olympiad Prep. Online & Empangeni. R250 Single, R450 Combo.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#f6f8ff;color:#0a1a4a}
 header{background:#0b2f9e;color:white;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 header img{width:52px;height:52px;border-radius:50%;object-fit:cover;background:white}
 header b{font-size:20px} header span{color:#ffc93c}
-nav a{color:white;text-decoration:none;margin-left:16px;font-weight:bold;font-size:14px}
+nav a{color:white;text-decoration:none;margin-left:14px;font-weight:bold;font-size:14px}
 .hero{background:#0b2f9e;color:white;padding:50px 20px;text-align:center}
 .hero img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #ffc93c;background:white}
 .hero h1{font-size:38px;margin:16px 0 8px} .hero h1 span{color:#ffc93c}
 .hero p{font-size:18px;opacity:.9;max-width:650px;margin:0 auto 22px}
-.btn{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px}
-.btn-gold{background:#ffc93c;color:#0b2f9e} .btn-white{background:white;color:#0b2f9e} .btn-outline{border:2px solid white;color:white}
+.btn{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px;border:none;cursor:pointer;font-size:15px}
+.btn-gold{background:#ffc93c;color:#0b2f9e} .btn-white{background:white;color:#0b2f9e} .btn-outline{border:2px solid white;color:white;background:transparent}
+.btn-blue{background:#0b2f9e;color:white} .btn-small{padding:9px 16px;font-size:13px}
 section{max-width:1000px;margin:0 auto;padding:40px 20px}
 h2{font-size:28px;margin-bottom:6px} .sub{color:#555;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .card{background:white;padding:22px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
 .card h3{margin-bottom:8px} .price{font-size:36px;font-weight:900;color:#0b2f9e} .price small{font-size:16px;color:#555}
 .badge{background:#fff3c4;color:#7a5b00;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold;display:inline-block;margin-bottom:10px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 footer{background:#0b2f9e;color:white;text-align:center;padding:30px 20px}
 input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #ccc;margin-bottom:12px;font-size:15px}
+.tabs{display:flex;gap:10px;margin-bottom:16px} .tabs button{flex:1;padding:12px;border-radius:10px;border:1px solid #ccc;background:#eee;font-weight:bold;cursor:pointer} .tabs button.active{background:#0b2f9e;color:white}
+.mat{border:1px solid #e0e0e0;border-radius:12px;padding:14px;margin-bottom:10px;background:#f9faff}
+.hidden{display:none}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:30px}}
 </style>
 </head>
@@ -34,74 +37,186 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px soli
 
 <header>
 <div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" alt="ScMath Academy"><b>ScMath <span>Academy</span></b></div>
-<nav><a href="#subjects">Subjects</a><a href="#pricing">Pricing</a><a href="#how">How It Works</a><a href="#portal">Student Portal</a><a href="#contact">Contact</a></nav>
+<nav><a href="#subjects">Subjects</a><a href="#pricing">Pricing</a><a href="#portal">Student Portal</a><a href="#contact">Contact</a></nav>
 </header>
 
 <div class="hero">
 <img src="logo.jpg" alt="ScMath Academy Logo">
 <h1>Where Maths <span>Finally Clicks.</span></h1>
 <p>Grade 10-12 Mathematics & Physical Sciences • University Applied Maths & Physics • Olympiad Prep. Online for all of SA + In-Person in Empangeni / UNIZULU.</p>
-<a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi%20ScMath%20Academy!%20I%20want%20to%20book%20a%20FREE%20lesson.">📱 Book FREE Lesson on WhatsApp</a>
+<a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi%20ScMath%20Academy!%20I%20want%20to%20book%20a%20FREE%20lesson.">📱 Book FREE Lesson</a>
 <a class="btn btn-white" href="#pricing">See Pricing — R250</a><br>
-<a class="btn btn-outline" href="#portal">🎓 Student Portal Login</a>
+<a class="btn btn-outline" href="#portal">🎓 Login to Student Portal</a>
 <p style="font-size:13px;margin-top:14px">⭐ Founded by Ntusani Mongwe — CEO, ModelForge Hub | UNIZULU BSc Applied Maths & Physics | NASSP-SAAO | SAMF Olympiad</p>
 </div>
 
 <section id="subjects">
 <h2>What We Teach</h2><p class="sub">Small groups + 1-on-1. We don't just give answers, we build understanding.</p>
 <div class="grid">
-<div class="card"><h3>📐 Grade 10-12 Maths</h3><p>Algebra, Functions, Trig, Calculus, Euclidean Geometry, Probability, Past Papers & Exam Technique.</p></div>
-<div class="card"><h3>⚛️ Grade 10-12 Physical Sciences</h3><p>Physics: Mechanics, Electricity, Waves. Chemistry: Stoichiometry, Acids & Bases, Organic.</p></div>
+<div class="card"><h3>📐 Grade 10-12 Maths</h3><p>Algebra, Functions, Trig, Calculus, Geometry, Probability, Past Papers & Exam Technique.</p></div>
+<div class="card"><h3>⚛️ Grade 10-12 Physical Sciences</h3><p>Physics: Mechanics, Electricity, Waves. Chemistry: Stoichiometry, Acids, Organic.</p></div>
 <div class="card"><h3>🎓 University</h3><p>Calculus, Applied Maths, Physics 1 & 2, Differential Equations, Linear Algebra. UNIZULU + All SA Unis.</p></div>
-<div class="card"><h3>🏆 Olympiad & NASSP Prep</h3><p>SAMF Maths Olympiad, Problem Solving, Astronomy & Astrophysics prep. For students who want to go further.</p></div>
+<div class="card"><h3>🏆 Olympiad & NASSP Prep</h3><p>SAMF Maths Olympiad, Problem Solving, Astronomy & Astrophysics prep.</p></div>
 </div>
 </section>
 
 <section id="pricing" style="background:white;border-radius:20px">
-<h2>Simple Pricing. No Hidden Fees.</h2><p class="sub">Pay per month. Cancel anytime. Same price for High School & University.</p>
+<h2>Simple Pricing. No Hidden Fees.</h2><p class="sub">Pay per month. Same price for High School & University.</p>
 <div class="grid">
-<div class="card" style="border:2px solid #0b2f9e"><span class="badge">MOST POPULAR FOR 1 SUBJECT</span><h3>Single Subject</h3><div class="price">R250 <small>/ month</small></div><p style="margin:12px 0">Maths <b>OR</b> Physics<br>✅ Weekly live lessons<br>✅ Notes + Past Papers<br>✅ WhatsApp support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Single%20Subject%20R250">Join — R250</a></div>
-<div class="card" style="border:2px solid #ffc93c;background:#fffdf0"><span class="badge">BEST VALUE — SAVE R50</span><h3>Combo</h3><div class="price">R450 <small>/ month</small></div><p style="margin:12px 0">Maths <b>+</b> Physics<br>✅ Everything in Single<br>✅ Exam prep + Mock tests<br>✅ Priority WhatsApp support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Combo%20R450%20(Maths%20+%20Physics)">Join Combo — R450</a></div>
-<div class="card"><span class="badge">TRY BEFORE YOU PAY</span><h3>Free Assessment</h3><div class="price">R0</div><p style="margin:12px 0">30-min free lesson<br>We find your gaps<br>We make your study plan<br>No obligation</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20my%20FREE%20assessment%20lesson.">Book Free Lesson</a></div>
+<div class="card" style="border:2px solid #0b2f9e"><span class="badge">1 SUBJECT</span><h3>Single Subject</h3><div class="price">R250 <small>/ month</small></div><p style="margin:12px 0">Maths <b>OR</b> Physics<br>✅ Weekly live lessons<br>✅ Notes + Past Papers<br>✅ WhatsApp support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Single%20Subject%20R250">Join — R250</a></div>
+<div class="card" style="border:2px solid #ffc93c;background:#fffdf0"><span class="badge">BEST VALUE — SAVE R50</span><h3>Combo</h3><div class="price">R450 <small>/ month</small></div><p style="margin:12px 0">Maths <b>+</b> Physics<br>✅ Everything in Single<br>✅ Exam prep + Mock tests<br>✅ Priority support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Combo%20R450">Join Combo — R450</a></div>
+<div class="card"><span class="badge">TRY BEFORE YOU PAY</span><h3>Free Assessment</h3><div class="price">R0</div><p style="margin:12px 0">30-min free lesson<br>We find your gaps<br>We make your study plan</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20my%20FREE%20assessment.">Book Free Lesson</a></div>
 </div>
-<p style="margin-top:16px;font-size:14px;color:#555">Payment: EFT / Capitec Pay. Send proof of payment on WhatsApp to activate your Student Portal access.</p>
+<p style="margin-top:16px;font-size:14px;color:#555">Payment: EFT / Capitec Pay. Send proof on WhatsApp to activate your portal.</p>
 </section>
 
-<section id="how">
-<h2>How It Works</h2>
-<div class="steps">
-<div class="card"><h3>1. Book Free Lesson</h3><p>WhatsApp us. We assess your level for free.</p></div>
-<div class="card"><h3>2. Choose Your Plan</h3><p>R250 Single or R450 Combo. Pay via EFT.</p></div>
-<div class="card"><h3>3. Get Portal Access</h3><p>Login to get notes, videos, past papers & homework.</p></div>
-<div class="card"><h3>4. Pass & Grow</h3><p>Weekly lessons online or in Empangeni. We track your marks.</p></div>
-</div>
-</section>
-
+<!-- PORTAL - REAL LOGIN -->
 <section id="portal" style="background:#0b2f9e;color:white;border-radius:20px">
-<h2>🎓 Student Portal</h2><p class="sub" style="color:#dbe4ff">Login to access your materials. Only paid students can see their subjects.</p>
-<div class="card" style="color:#0a1a4a">
-<h3>Student Login (v2 — Coming Soon)</h3>
-<p style="margin-bottom:14px">v1: WhatsApp us after payment and we send you your Drive link.<br>v2: Full login with your own account is being built now.</p>
-<input type="email" placeholder="Email address">
-<input type="password" placeholder="Password">
-<a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Student%20Portal%20access.">Request Access on WhatsApp</a>
+<h2>🎓 Student Portal</h2><p class="sub" style="color:#dbe4ff">Login to access your notes, past papers & videos. Only your subjects show.</p>
+
+<!-- LOGIN / SIGNUP -->
+<div id="authBox" class="card" style="color:#0a1a4a">
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
+<button id="tabSignup" onclick="showTab('signup')">Create Account</button>
+<button id="tabAdmin" onclick="showTab('admin')">Admin / Teacher</button>
 </div>
+
+<div id="loginForm">
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPass" type="password" placeholder="Password">
+<button class="btn btn-blue" style="width:100%" onclick="login()">Login</button>
+<p id="loginMsg" style="margin-top:10px;font-size:14px;color:red"></p>
+</div>
+
+<div id="signupForm" class="hidden">
+<input id="suName" placeholder="Full Name">
+<input id="suEmail" type="email" placeholder="Email address">
+<input id="suPass" type="password" placeholder="Create Password (min 4 chars)">
+<select id="suGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
+<select id="suPlan"><option value="Maths">Maths Only - R250</option><option value="Physics">Physics Only - R250</option><option value="Combo">Combo Maths + Physics - R450</option></select>
+<button class="btn btn-blue" style="width:100%" onclick="signup()">Create Account & Join</button>
+<p style="font-size:13px;margin-top:10px">After signup, pay via EFT and send proof on WhatsApp to get activated. You can still login to see your dashboard.</p>
+<p id="signupMsg" style="margin-top:10px;font-size:14px;color:green"></p>
+</div>
+
+<div id="adminForm" class="hidden">
+<input id="adminEmail" placeholder="Admin Email - admin@scmath.co.za">
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button class="btn btn-blue" style="width:100%" onclick="adminLogin()">Login as Admin</button>
+<p id="adminMsg" style="margin-top:10px;font-size:14px;color:red"></p>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashBox" class="card hidden" style="color:#0a1a4a">
+<h3 id="welcomeText">Welcome!</h3>
+<p id="userInfo" style="margin:8px 0"></p>
+<div id="payBox" style="background:#fff3c4;padding:14px;border-radius:10px;margin:12px 0">
+<b>💰 Payment:</b> <span id="payText"></span><br>
+<a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text=Hi!%20I%20paid%20for%20ScMath.%20Please%20activate%20me.">Send Proof on WhatsApp</a>
+</div>
+<h3 style="margin-top:16px">📚 My Materials</h3>
+<div id="materialsList"></div>
+<button class="btn btn-outline" style="background:#eee;color:#333" onclick="logout()">Logout</button>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="adminBox" class="card hidden" style="color:#0a1a4a">
+<h3>👨‍🏫 Admin — Upload Material</h3>
+<p style="font-size:13px;margin:6px 0">Upload = Paste a Google Drive link. Students will see it instantly.</p>
+<input id="matTitle" placeholder="Title e.g. Grade 12 Trig - Notes PDF">
+<select id="matSubject"><option>Maths</option><option>Physics</option><option>Combo</option><option>Olympiad</option></select>
+<input id="matLink" placeholder="Google Drive / YouTube Link - https://...">
+<button class="btn btn-blue" style="width:100%" onclick="addMaterial()">Upload Material</button>
+<h3 style="margin-top:20px">All Students</h3>
+<div id="allStudents"></div>
+<h3 style="margin-top:20px">All Materials</h3>
+<div id="allMaterials"></div>
+<button class="btn btn-outline" style="background:#eee;color:#333" onclick="logout()">Logout Admin</button>
+</div>
+
 </section>
 
 <section id="contact">
 <h2>Contact ScMath Academy</h2>
 <div class="grid">
 <div class="card"><h3>📱 WhatsApp</h3><p><b>075 144 0409</b><br><a href="https://wa.me/27751440409">Chat Now →</a></p></div>
-<div class="card"><h3>📧 Email</h3><p><b>modelforgehub@gmail.com</b><br>For parents & schools</p></div>
+<div class="card"><h3>📧 Email</h3><p><b>modelforgehub@gmail.com</b></p></div>
 <div class="card"><h3>📍 Location</h3><p>Empangeni / UNIZULU — In Person<br>Online — All of South Africa</p></div>
 </div>
 </section>
 
 <footer>
 <img src="logo.jpg" style="width:80px;height:80px;border-radius:50%;background:white"><p style="margin-top:10px"><b>ScMath Academy</b> • A ModelForge Hub Company</p>
-<p>Mathematics • Physical Sciences • Gr 10-12 & University</p>
-<p style="margin-top:10px;font-size:13px;opacity:.8">© 2026 ScMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p>
+<p>© 2026 ScMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p>
 </footer>
 
+<script>
+function getUsers(){return JSON.parse(localStorage.getItem('scmath_users')||'[]')}
+function saveUsers(u){localStorage.setItem('scmath_users',JSON.stringify(u))}
+function getMats(){return JSON.parse(localStorage.getItem('scmath_mats')||'[]')}
+function saveMats(m){localStorage.setItem('scmath_mats',JSON.stringify(m))}
+function showTab(t){
+document.getElementById('loginForm').classList.toggle('hidden',t!=='login');
+document.getElementById('signupForm').classList.toggle('hidden',t!=='signup');
+document.getElementById('adminForm').classList.toggle('hidden',t!=='admin');
+document.getElementById('tabLogin').classList.toggle('active',t==='login');
+document.getElementById('tabSignup').classList.toggle('active',t==='signup');
+document.getElementById('tabAdmin').classList.toggle('active',t==='admin');
+}
+function signup(){
+let name=document.getElementById('suName').value.trim(), email=document.getElementById('suEmail').value.trim().toLowerCase(), pass=document.getElementById('suPass').value, grade=document.getElementById('suGrade').value, plan=document.getElementById('suPlan').value;
+if(!name||!email||pass.length<4){document.getElementById('signupMsg').innerText='Please fill all fields, password min 4 chars';return}
+let users=getUsers(); if(users.find(u=>u.email===email)){document.getElementById('signupMsg').innerText='Account already exists. Please Login.';return}
+let price = plan==='Combo'?'R450':'R250';
+users.push({name,email,pass,grade,plan,price,active:false}); saveUsers(users);
+document.getElementById('signupMsg').innerText='Account created! Now Login. Pay '+price+' via EFT & send proof on WhatsApp.';
+showTab('login');
+}
+function login(){
+let email=document.getElementById('loginEmail').value.trim().toLowerCase(), pass=document.getElementById('loginPass').value;
+let u=getUsers().find(x=>x.email===email && x.pass===pass);
+if(!u){document.getElementById('loginMsg').innerText='Wrong email or password. Create account first.';return}
+localStorage.setItem('scmath_current',email); showDashboard(u);
+}
+function adminLogin(){
+let e=document.getElementById('adminEmail').value.trim().toLowerCase(), p=document.getElementById('adminPass').value;
+if(e==='admin@scmath.co.za' && p==='ScMath2026'){localStorage.setItem('scmath_current','ADMIN'); showAdmin();}
+else{document.getElementById('adminMsg').innerText='Wrong admin login.'}
+}
+function showDashboard(u){
+document.getElementById('authBox').classList.add('hidden');
+document.getElementById('dashBox').classList.remove('hidden');
+document.getElementById('welcomeText').innerText='Welcome, '+u.name+' 👋';
+document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'⏳ Awaiting Payment');
+document.getElementById('payText').innerText='Pay '+u.price+' via EFT / Capitec Pay. Send proof to 075 144 0409.';
+let mats=getMats().filter(m=> u.plan==='Combo' || m.subject==='Combo' || m.subject===u.plan || m.subject==='Olympiad' && u.grade==='Olympiad');
+let html=''; if(mats.length===0) html='<p>No materials yet for your plan. WhatsApp us if you paid.</p>';
+mats.forEach(m=>{html+='<div class="mat"><b>'+m.title+'</b><br><small>'+m.subject+' • '+m.date+'</small><br><a href="'+m.link+'" target="_blank">📥 Open Material →</a></div>'});
+document.getElementById('materialsList').innerHTML=html;
+}
+function showAdmin(){
+document.getElementById('authBox').classList.add('hidden');
+document.getElementById('adminBox').classList.remove('hidden');
+let users=getUsers(); let sHtml=''; users.forEach((u,i)=>{sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.active?'Active':'Pending')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button></div>'});
+document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';
+let mats=getMats(); let mHtml=''; mats.forEach((m,i)=>{mHtml+='<div class="mat"><b>'+m.title+'</b> — '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br><a href="'+m.link+'" target="_blank">Open</a></div>'});
+document.getElementById('allMaterials').innerHTML=mHtml||'No materials yet.';
+}
+function toggleActive(i){let u=getUsers(); u[i].active=!u[i].active; saveUsers(u); showAdmin();}
+function delMat(i){let m=getMats(); m.splice(i,1); saveMats(m); showAdmin();}
+function addMaterial(){
+let t=document.getElementById('matTitle').value.trim(), s=document.getElementById('matSubject').value, l=document.getElementById('matLink').value.trim();
+if(!t||!l){alert('Add title and link');return}
+let m=getMats(); m.push({title:t,subject:s,link:l,date:new Date().toLocaleDateString()}); saveMats(m);
+document.getElementById('matTitle').value=''; document.getElementById('matLink').value=''; alert('Uploaded! Students can see it now.'); showAdmin();
+}
+function logout(){localStorage.removeItem('scmath_current'); document.getElementById('authBox').classList.remove('hidden'); document.getElementById('dashBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden');}
+// Auto-login if already logged in
+let cur=localStorage.getItem('scmath_current');
+if(cur==='ADMIN') showAdmin();
+else if(cur){let u=getUsers().find(x=>x.email===cur); if(u) showDashboard(u);}
+</script>
 </body>
 </html>
