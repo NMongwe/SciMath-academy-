@@ -138,7 +138,7 @@ function showDashboard(u){
   document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'🔒 NOT ACTIVATED - Pay to Unlock');
   document.getElementById('mySubjectsLine').innerText='📚 You are studying: '+u.grade+' — '+(u.plan==='Combo'?'Maths + Physics (Combo)':u.plan==='Physics'?'Physical Sciences (Physics)':u.plan);
   document.getElementById('matTitleLabel').innerText=u.grade+' '+u.plan;
-  document.getElementById('payText').innerText=u.active?'You are Active ✅ Thank you!':'confirm toPay '+u.price+' via Whatsspp 075 144 0409. Send proof to activate. You cannot access Materials / Quizzes / Marks until activated.';
+  document.getElementById('payText').innerText=u.active?'You are Active ✅ Thank you!':'confirm toPay '+u.price+' via Whatsapp 075 144 0409. Send proof to activate. You cannot access Materials / Quizzes / Marks until activated.';
   renderMyAssignments(u);
   if(!u.active){
     document.getElementById('materialsList').innerHTML='<div class="mat locked">🔒 <b>LOCKED</b><br>Materials are locked until you pay and get activated. Send proof on WhatsApp above. You can still submit Assignments below.</div>';
