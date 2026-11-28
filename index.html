@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SciMath Academy | Maths & Physics | Gr 10-12 & University</title>
-<meta name="description" content="SciMath Academy - Where Maths Finally Clicks. Grade 10-12 Maths & Physics, University, Olympiad Prep. Online & Empangeni. R250 Single, R450 Combo.">
+<meta name="description" content="SciMath Academy - Where Maths Finally Clicks.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
@@ -37,10 +37,18 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px soli
 video{width:100%;max-width:320px;border-radius:12px;background:#000}
 img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 .checkrow{font-size:14px;margin:4px 0} .checkrow input{width:auto;margin-right:8px}
-@media(max-width:600px){nav{display:none}.hero h1{font-size:30px}}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill-green{background:#dcfce7;color:#166534}.pill-red{background:#fee2e2;color:#991b1b}.pill-grey{background:#e2e8f0;color:#475569}
+.teach-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.teach-grid label{font-size:13px;background:#f1f5f9;padding:8px;border-radius:8px;display:block}
+.teach-grid label input{width:auto;margin-right:6px}
+.dash-top{background:#0b2f9e;color:white;padding:20px;border-radius:16px;margin-bottom:16px}
+@media(max-width:600px){nav{display:none}.hero h1{font-size:30px}.teach-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
+
+<div id="mainSite">
 <header>
 <div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" alt="SciMath Academy"><b>SciMath <span>Academy</span></b></div>
 <nav><a href="#subjects">Subjects</a><a href="#pricing">Pricing</a><a href="#portal">Student Portal</a><a href="#contact">Contact</a></nav>
@@ -55,28 +63,32 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <p style="font-size:13px;margin-top:16px;opacity:.9">Founded by Ntusani Mongwe — CEO, ModelForge Hub | UNIZULU BSc Applied Maths & Physics</p>
 </div>
 <section id="subjects">
-<div class="section-label">What we teach</div>
-<h2>Built for understanding, not just answers.</h2><p class="sub">Small groups + 1-on-1. Past papers, exam technique and real understanding.</p>
+<h2>What We Teach</h2><p class="sub">Small groups + 1-on-1. Past papers, exam technique and real understanding.</p>
 <div class="grid">
-<div class="card"><h3>📐 Grade 10-12 Maths</h3><p style="color:#64748b;font-size:14px">Algebra, Functions, Trig, Calculus, Geometry, Probability, Past Papers & Exam Technique.</p></div>
-<div class="card"><h3>⚛️ Grade 10-12 Physical Sciences</h3><p style="color:#64748b;font-size:14px">Physics: Mechanics, Electricity, Waves. Chemistry: Stoichiometry, Acids, Organic.</p></div>
-<div class="card"><h3>🎓 University</h3><p style="color:#64748b;font-size:14px">Calculus, Applied Maths, Physics 1 & 2, Differential Equations, Linear Algebra. UNIZULU + All SA Unis.</p></div>
-<div class="card"><h3>🏆 Olympiad & NASSP Prep</h3><p style="color:#64748b;font-size:14px">SAMF Maths Olympiad, Problem Solving, Astronomy & Astrophysics prep.</p></div>
+<div class="card"><h3>📐 Grade 10-12 Maths</h3><p>Algebra, Functions, Trig, Calculus, Geometry, Probability, Past Papers.</p></div>
+<div class="card"><h3>⚛️ Grade 10-12 Physical Sciences</h3><p>Physics: Mechanics, Electricity, Waves. Chemistry: Stoichiometry, Acids, Organic.</p></div>
+<div class="card"><h3>🎓 University</h3><p>Calculus, Applied Maths, Physics 1 & 2, Differential Equations, Linear Algebra.</p></div>
+<div class="card"><h3>🏆 Olympiad & NASSP Prep</h3><p>SAMF Maths Olympiad, Problem Solving, Astronomy & Astrophysics prep.</p></div>
 </div>
 </section>
 <section id="pricing" style="background:white;border-radius:22px">
-<div class="section-label">Pricing</div>
-<h2>Simple pricing. No hidden fees.</h2><p class="sub">Pay per month. Same price for High School & University.</p>
+<h2>Simple Pricing. No Hidden Fees.</h2><p class="sub">Pay per month. Same price for High School & University.</p>
 <div class="grid">
-<div class="card"><span class="badge">1 SUBJECT</span><h3>Single Subject</h3><div class="price">R250 <small>/ month</small></div><p style="margin:12px 0;font-size:14px">Maths <b>OR</b> Physics<br>✅ Weekly live lessons<br>✅ Notes + Past Papers<br>✅ WhatsApp support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Single%20Subject%20R250">Join — R250</a></div>
-<div class="card" style="border:2px solid var(--gold);background:#fffdf0"><span class="badge">BEST VALUE — SAVE R50</span><h3>Combo</h3><div class="price">R450 <small>/ month</small></div><p style="margin:12px 0;font-size:14px">Maths <b>+</b> Physics<br>✅ Everything in Single<br>✅ Exam prep + Mock tests<br>✅ Priority support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Combo%20R450">Join Combo — R450</a></div>
-<div class="card"><span class="badge">TRY BEFORE YOU PAY</span><h3>Free Assessment</h3><div class="price">R0</div><p style="margin:12px 0;font-size:14px">30-min free lesson<br>We find your gaps<br>We make your study plan</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20my%20FREE%20assessment.">Book Free Lesson</a></div>
+<div class="card"><span class="badge">1 SUBJECT</span><h3>Single Subject</h3><div class="price">R250 <small>/ month</small></div><p style="margin:12px 0">Maths <b>OR</b> Physics<br>✅ Weekly live lessons<br>✅ Notes + Past Papers<br>✅ WhatsApp support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Single%20Subject%20R250">Join — R250</a></div>
+<div class="card" style="border:2px solid #ffc93c;background:#fffdf0"><span class="badge">BEST VALUE — SAVE R50</span><h3>Combo</h3><div class="price">R450 <small>/ month</small></div><p style="margin:12px 0">Maths <b>+</b> Physics<br>✅ Everything in Single<br>✅ Exam prep + Mock tests<br>✅ Priority support</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20Combo%20R450">Join Combo — R450</a></div>
+<div class="card"><span class="badge">TRY BEFORE YOU PAY</span><h3>Free Assessment</h3><div class="price">R0</div><p style="margin:12px 0">30-min free lesson<br>We find your gaps<br>We make your study plan</p><a class="btn btn-gold" href="https://wa.me/27751440409?text=Hi!%20I%20want%20my%20FREE%20assessment.">Book Free Lesson</a></div>
 </div>
-<p style="margin-top:16px;font-size:14px;color:#64748b">Payment: PayShap to 075 144 0409 / WhatsApp for EFT details. Send proof on WhatsApp to activate your portal.</p>
+<p style="margin-top:16px;font-size:14px;color:#555">Payment: PayShap to 075 144 0409 / WhatsApp for EFT details. Send proof on WhatsApp to activate your portal.</p>
 </section>
+</div>
+
+<!-- PORTAL - BECOMES FULL DASHBOARD AFTER LOGIN -->
 <section id="portal" style="background:#0b2f9e;color:white;border-radius:22px">
+<div id="portalHeader">
 <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">STUDENT PORTAL</div>
 <h2 style="color:white">🎓 Student Portal</h2><p class="sub" style="color:#dbe4ff">Login to access notes, quizzes, marks & videos. Only your subjects show.</p>
+</div>
+
 <div id="authBox" class="card" style="color:#0a1a4a">
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
@@ -103,7 +115,7 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <input id="suEmail" type="email" placeholder="Email address">
 <input id="suPass" type="password" placeholder="Create Password (min 4 chars)">
 <select id="suGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
-<select id="suPlan"><option value="Maths">Maths Only - R250</option><option value="Physics">Physics Only - R250</option><option value="Combo">Combo Maths + Physics - R450</option></select>
+<select id="suPlan"><option value="Maths">Maths Only - R250</option><option value="Physics">Physics Only - R250 (Physical Sciences)</option><option value="Combo">Combo Maths + Physics - R450</option></select>
 <button class="btn btn-blue" style="width:100%" onclick="signup()">Create Account & Join</button>
 <p style="font-size:13px;margin-top:10px">After signup, PayShap to 075 144 0409 or WhatsApp for EFT details to get activated.</p>
 <p id="signupMsg" style="margin-top:10px;font-size:14px;color:green"></p>
@@ -116,7 +128,7 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 </div>
 <div id="teacherForm" class="hidden">
 <h3 style="margin-bottom:6px">👩‍🏫 Teacher / Tutor</h3>
-<p style="font-size:13px;color:#64748b;margin-bottom:10px">Tutors need a Passkey from Admin to register.</p>
+<p style="font-size:13px;color:#64748b;margin-bottom:10px">Tutors need a Passkey from Admin to register. Then tick what you teach.</p>
 <input id="teacherEmail" type="email" placeholder="Tutor Email">
 <input id="teacherPass" type="password" placeholder="Tutor Password">
 <button class="btn btn-blue" style="width:100%" onclick="teacherLogin()">Login as Teacher</button>
@@ -128,135 +140,76 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <input id="tEmail" type="email" placeholder="Email">
 <input id="tPass" type="password" placeholder="Create Password (min 4 chars)">
 <input id="tPasskey" placeholder="Tutor Passkey from Admin">
-<select id="tSubject"><option>Maths</option><option>Physics</option><option>Maths + Physics</option></select>
+<p style="font-size:13px;font-weight:bold;margin:8px 0">What do you teach? Tick all that apply:</p>
+<div class="teach-grid" id="tTeachGrid"></div>
 <button class="btn btn-green" style="width:100%" onclick="teacherSignup()">Register Tutor</button>
 <p id="tSignupMsg" style="font-size:13px;margin-top:8px"></p>
 </div>
 </div>
 </div>
+
+<!-- STUDENT DASHBOARD -->
 <div id="dashBox" class="card hidden" style="color:#0a1a4a">
-<h3 id="welcomeText">Welcome!</h3>
-<p id="userInfo" style="margin:8px 0;color:#64748b"></p>
-<div id="payBox" style="background:#fff3c4;padding:14px;border-radius:12px;margin:12px 0">
-<b>💰 Payment:</b> <span id="payText"></span><br>
-<a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text=Hi!%20I'm%20about%20to%20pay%20for%20SciMath.">Send Proof on WhatsApp</a>
-</div>
-<h3 style="margin-top:16px">📝 My Tests & Quizzes</h3>
-<p style="font-size:13px;color:#64748b">Only quizzes set by your teacher for your grade show here. By starting you agree to a webcam photo for exam integrity — only your teacher sees it.</p>
-<div id="myQuizList"></div>
-<div id="myResults"></div>
+<div class="dash-top"><h3 id="welcomeText">Welcome!</h3><p id="userInfo" style="margin:8px 0;opacity:.9"></p><p id="mySubjectsLine" style="font-size:13px;background:rgba(255,255,255,.2);padding:8px;border-radius:8px"></p></div>
+<div id="payBox" style="background:#fff3c4;padding:14px;border-radius:12px;margin:12px 0"><b>💰 Payment:</b> <span id="payText"></span><br><a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text=Hi!%20I'm%20about%20to%20pay%20for%20SciMath.">Send Proof on WhatsApp</a></div>
+<h3 style="margin-top:16px">📚 My Materials — <span id="matTitleLabel"></span></h3><p style="font-size:13px;color:#64748b">Only your grade + your subject. Nothing else shows.</p><div id="materialsList"></div>
+<h3 style="margin-top:20px">📝 My Tests & Quizzes — Only When Assessed</h3><p style="font-size:13px;color:#64748b">Quizzes appear only when your teacher sets one for YOUR grade + YOUR subject. By starting you agree to a webcam photo for exam integrity — only your teacher sees it.</p><div id="myQuizList"></div>
 <div id="quizBox" class="hidden" style="border:2px solid #0b2f9e;border-radius:16px;padding:16px;margin-top:14px;background:#fff">
-<h3 id="quizTitle">Quiz</h3>
-<p><b>⏰ Time Left: <span id="quizTimer">--:--</span></b> | <span id="quizStatus">Webcam: Not Verified</span> | <span id="quizDeadlineText"></span></p>
-<div style="margin:10px 0" id="webcamSection">
-<video id="webcamVideo" autoplay playsinline></video><br>
-<button class="btn btn-gold btn-small" onclick="startWebcam()">📷 Allow Camera & Take Photo</button>
-<button class="btn btn-green btn-small" onclick="capturePhoto()">Capture My Photo</button>
-<div id="webcamPreview"></div>
-<p id="webcamMsg" style="font-size:13px;color:red"></p>
-</div>
+<h3 id="quizTitle">Quiz</h3><p><b>⏰ Time Left: <span id="quizTimer">--:--</span></b> | <span id="quizStatus">Webcam: Not Verified</span> | <span id="quizDeadlineText"></span></p>
+<div style="margin:10px 0" id="webcamSection"><video id="webcamVideo" autoplay playsinline></video><br><button class="btn btn-gold btn-small" onclick="startWebcam()">📷 Allow Camera & Take Photo</button><button class="btn btn-green btn-small" onclick="capturePhoto()">Capture My Photo</button><div id="webcamPreview"></div><p id="webcamMsg" style="font-size:13px;color:red"></p></div>
 <div id="quizQuestions"></div>
-<div style="margin-top:12px" id="workingsSection">
-<b>📸 Upload Your Workings (Photo of paper):</b>
-<input type="file" id="workingsFile" accept="image/*" onchange="previewWorkings(this)">
-<div id="workingsPreview"></div>
-<p style="font-size:12px;color:#64748b" id="workingsNote">No workings photo = 0 marks, even if MCQ is correct.</p>
+<div style="margin-top:12px" id="workingsSection"><b>📸 Upload Your Workings (Photo of paper):</b><input type="file" id="workingsFile" accept="image/*" onchange="previewWorkings(this)"><div id="workingsPreview"></div><p style="font-size:12px;color:#64748b" id="workingsNote">No workings photo = 0 marks.</p></div>
+<button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitQuiz()">Submit Quiz & See Marks</button><button class="btn btn-red btn-small" onclick="cancelQuiz()">Cancel Quiz</button><p id="quizMsg" style="margin-top:8px;color:red"></p></div>
+<h3 style="margin-top:20px">🏆 My Marks — Private To You Only</h3><p style="font-size:13px;color:#64748b">Nobody else can see your marks.</p><div id="myResults"></div>
+<button class="btn btn-grey" onclick="logout()">← Back to Website / Logout</button>
 </div>
-<button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitQuiz()">Submit Quiz & See Marks</button>
-<button class="btn btn-red btn-small" onclick="cancelQuiz()">Cancel Quiz</button>
-<p id="quizMsg" style="margin-top:8px;color:red"></p>
-</div>
-<h3 style="margin-top:20px">📚 My Materials</h3>
-<div id="materialsList"></div>
-<button class="btn btn-grey" onclick="logout()">Logout</button>
-</div>
+
+<!-- ADMIN -->
 <div id="adminBox" class="card hidden" style="color:#0a1a4a">
-<h3>👨‍🏫 Admin Dashboard</h3>
-<p style="font-size:13px;color:#64748b">Upload materials, set quizzes, check marks. Everything here is instant for students.</p>
-<div class="admin-box"><h3>📚 Upload Material</h3>
-<input id="matTitle" placeholder="Title e.g. Grade 12 Trig - Notes PDF">
+<h3>👨‍🏫 Admin Dashboard</h3><p style="font-size:13px;color:#64748b">Upload from your phone storage, set quizzes, check marks.</p>
+<div style="border-top:1px solid #e2e8f0;padding-top:16px;margin-top:16px"><h3>📚 Upload Material — From Your Storage</h3><p style="font-size:13px;color:#64748b">Pick file from your phone / laptop. No Google Drive needed.</p>
+<input id="matTitle" placeholder="Title e.g. Grade 11 Physics - Forces Notes">
+<select id="matGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option><option>All Grades</option></select>
 <select id="matSubject"><option>Maths</option><option>Physics</option><option>Combo</option><option>Olympiad</option></select>
-<input id="matLink" placeholder="Google Drive / YouTube Link - https://...">
-<button class="btn btn-blue" style="width:100%" onclick="addMaterial()">Upload Material</button></div>
-<div class="admin-box"><h3>🔍 Extract Quiz From Google Sheets</h3>
-<p style="font-size:13px;color:#64748b">Make a Sheet with columns: Question | Option1 | Option2 | Option3 | Option4 | Correct (1-4). Publish it: Share → Publish to web → Publish. Then paste link here.</p>
-<input id="googleLink" placeholder="Paste Google Sheet link here...">
-<input id="googleQuizTitle" placeholder="Quiz Title e.g. Grade 12 Trig Test - Term 4">
+<input type="file" id="matFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.mp4,.mp3">
+<input id="matLink" placeholder="OR paste YouTube / Drive link (optional)">
+<button class="btn btn-blue" style="width:100%" onclick="addMaterial()">Upload Material 📤</button><p id="matMsg" style="font-size:13px;margin-top:8px"></p></div>
+<div style="border-top:1px solid #e2e8f0;padding-top:16px;margin-top:16px"><h3>🔍 Extract Quiz From Google Sheets</h3><p style="font-size:13px;color:#64748b">Sheet columns: Question | Option1 | Option2 | Option3 | Option4 | Correct (1-4). Publish: Share → Publish to web.</p>
+<input id="googleLink" placeholder="Paste Google Sheet link here..."><input id="googleQuizTitle" placeholder="Quiz Title e.g. Grade 11 Physics Test">
 <div style="display:flex;gap:8px"><select id="googleQuizGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="googleQuizSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select></div>
-<input id="googleQuizTime" type="number" placeholder="Time in minutes e.g. 30">
-<label style="font-size:13px">Deadline (when quiz closes)</label><input id="googleQuizDeadline" type="datetime-local">
-<label class="checkrow"><input type="checkbox" id="googleWebcam" checked> Require Webcam Photo</label>
-<label class="checkrow"><input type="checkbox" id="googleWorkings" checked> Require Workings Upload</label>
-<button class="btn btn-green" style="width:100%" onclick="extractFromGoogle()">🔍 EXTRACT FROM GOOGLE</button>
-<p id="extractMsg" style="font-size:13px;margin-top:10px"></p><div id="extractPreview"></div></div>
-<div class="admin-box"><h3>✍️ Or Type Quiz Manually</h3>
-<input id="qTitle" placeholder="Quiz Title e.g. Grade 12 Trig Test">
-<select id="qGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
+<input id="googleQuizTime" type="number" placeholder="Time in minutes e.g. 30"><label style="font-size:13px">Deadline</label><input id="googleQuizDeadline" type="datetime-local">
+<label class="checkrow"><input type="checkbox" id="googleWebcam" checked> Require Webcam Photo</label><label class="checkrow"><input type="checkbox" id="googleWorkings" checked> Require Workings Upload</label>
+<button class="btn btn-green" style="width:100%" onclick="extractFromGoogle()">🔍 EXTRACT FROM GOOGLE</button><p id="extractMsg" style="font-size:13px;margin-top:10px"></p><div id="extractPreview"></div></div>
+<div style="border-top:1px solid #e2e8f0;padding-top:16px;margin-top:16px"><h3>✍️ Or Type Quiz Manually</h3>
+<input id="qTitle" placeholder="Quiz Title"><select id="qGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
 <select id="qSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select>
-<input id="qTime" type="number" placeholder="Time in minutes e.g. 30">
-<label style="font-size:13px">Deadline</label><input id="qDeadline" type="datetime-local">
-<label class="checkrow"><input type="checkbox" id="qWebcam" checked> Require Webcam Photo</label>
-<label class="checkrow"><input type="checkbox" id="qWorkings" checked> Require Workings Upload</label>
-<label class="checkrow"><input type="checkbox" id="qActive" checked> Publish / Active Now</label>
+<input id="qTime" type="number" placeholder="Time in minutes e.g. 30"><label style="font-size:13px">Deadline</label><input id="qDeadline" type="datetime-local">
+<label class="checkrow"><input type="checkbox" id="qWebcam" checked> Require Webcam Photo</label><label class="checkrow"><input type="checkbox" id="qWorkings" checked> Require Workings Upload</label><label class="checkrow"><input type="checkbox" id="qActive" checked> Publish / Active Now</label>
 <textarea id="qQuestions" rows="5" placeholder="One per line: What is 2+2? | 3 | 4 | 5 | 6 | 2"></textarea>
 <button class="btn btn-blue" style="width:100%" onclick="saveQuiz()">Publish Quiz ✅</button></div>
-<h3 style="margin-top:20px">🔑 Tutor Passkey Control</h3>
-<p style="font-size:13px;color:#64748b">Only tutors with this passkey can register. Default: SCIMATH-TUTOR-2026</p>
-<input id="tutorPasskeyInput" placeholder="Tutor Passkey">
-<button class="btn btn-gold" style="width:100%" onclick="saveTutorPasskey()">Save New Passkey</button>
-<p id="passkeyMsg" style="font-size:13px;margin-top:8px"></p>
-<h4 style="margin-top:12px">All Tutors</h4><div id="allTutors"></div>
-<h4 style="margin-top:18px">All Quizzes You Set</h4><div id="allQuizzes"></div>
-<h3 style="margin-top:20px">All Students</h3><div id="allStudents"></div>
-<h3 style="margin-top:20px">📊 All Quiz Results — Marks + Workings + Webcam</h3><div id="allResults"></div>
-<h3 style="margin-top:20px">All Materials</h3><div id="allMaterials"></div>
-<button class="btn btn-grey" onclick="logout()">Logout Admin</button>
+<h3 style="margin-top:20px">🔑 Tutor Passkey Control</h3><p style="font-size:13px;color:#64748b">Only tutors with this passkey can register. Default: SCIMATH-TUTOR-2026</p><input id="tutorPasskeyInput" placeholder="Tutor Passkey"><button class="btn btn-gold" style="width:100%" onclick="saveTutorPasskey()">Save New Passkey</button><p id="passkeyMsg" style="font-size:13px;margin-top:8px"></p><h4 style="margin-top:12px">All Tutors</h4><div id="allTutors"></div>
+<h4 style="margin-top:18px">All Quizzes You Set</h4><div id="allQuizzes"></div><h3 style="margin-top:20px">All Students</h3><div id="allStudents"></div><h3 style="margin-top:20px">📊 All Quiz Results</h3><div id="allResults"></div><h3 style="margin-top:20px">All Materials</h3><div id="allMaterials"></div><button class="btn btn-grey" onclick="logout()">← Back to Website / Logout Admin</button>
 </div>
+
+<!-- TEACHER -->
 <div id="teacherBox" class="card hidden" style="color:#0a1a4a">
-<h3>👩‍🏫 Teacher Dashboard</h3>
-<p id="teacherWelcome" style="margin:8px 0;color:#64748b"></p>
-<p style="font-size:13px;background:#fff3c4;padding:10px;border-radius:8px">You can set quizzes, upload materials & view results. You cannot see payments.</p>
-<h4 style="margin-top:16px">📝 Set Quiz — Manual</h4>
-<input id="tqTitle" placeholder="Quiz Title e.g. Grade 11 Functions Test">
-<select id="tqGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
-<select id="tqSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select>
-<input id="tqTime" type="number" placeholder="Time in minutes e.g. 30">
-<input id="tqDeadline" type="datetime-local">
-<label class="checkrow"><input type="checkbox" id="tqWebcam" checked> Require Webcam</label>
-<label class="checkrow"><input type="checkbox" id="tqWorkings" checked> Require Workings</label>
-<textarea id="tqQuestions" rows="5" placeholder="What is 2+2? | 3 | 4 | 5 | 6 | 2"></textarea>
-<button class="btn btn-blue" style="width:100%" onclick="teacherSaveQuiz()">Publish Quiz ✅</button>
-<h4 style="margin-top:20px">🔍 Extract From Google Sheet</h4>
-<input id="tGoogleLink" placeholder="Paste Google Sheet link...">
-<input id="tGoogleTitle" placeholder="Quiz Title">
-<select id="tGoogleGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
-<input id="tGoogleTime" type="number" placeholder="Time in minutes">
-<input id="tGoogleDeadline" type="datetime-local">
-<button class="btn btn-green" style="width:100%" onclick="teacherExtractFromGoogle()">🔍 EXTRACT FROM GOOGLE</button>
-<p id="tExtractMsg" style="font-size:13px;margin-top:8px"></p>
-<h4 style="margin-top:20px">📚 Upload Material</h4>
-<input id="tMatTitle" placeholder="Title e.g. Grade 12 Trig Notes">
-<select id="tMatSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select>
-<input id="tMatLink" placeholder="Google Drive / YouTube Link">
-<button class="btn btn-blue" style="width:100%" onclick="teacherAddMaterial()">Upload Material</button>
-<h4 style="margin-top:20px">📊 Quiz Results</h4><div id="teacherResults"></div>
-<h4 style="margin-top:20px">📝 Quizzes You Set</h4><div id="teacherQuizzes"></div>
-<button class="btn btn-grey" style="margin-top:16px" onclick="logout()">Logout Teacher</button>
+<h3>👩‍🏫 Teacher Dashboard</h3><p id="teacherWelcome" style="margin:8px 0;color:#64748b"></p><p id="teacherTeachesLine" style="font-size:13px;background:#fff3c4;padding:10px;border-radius:8px"></p>
+<p style="font-size:13px;margin-top:8px">You only see quizzes, materials and results for the grades + subjects YOU teach.</p>
+<h4 style="margin-top:16px">📝 Set Quiz — Manual</h4><input id="tqTitle" placeholder="Quiz Title"><select id="tqGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="tqSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input id="tqTime" type="number" placeholder="Time in minutes e.g. 30"><input id="tqDeadline" type="datetime-local"><label class="checkrow"><input type="checkbox" id="tqWebcam" checked> Require Webcam</label><label class="checkrow"><input type="checkbox" id="tqWorkings" checked> Require Workings</label><textarea id="tqQuestions" rows="5" placeholder="What is 2+2? | 3 | 4 | 5 | 6 | 2"></textarea><button class="btn btn-blue" style="width:100%" onclick="teacherSaveQuiz()">Publish Quiz ✅</button>
+<h4 style="margin-top:20px">🔍 Extract From Google Sheet</h4><input id="tGoogleLink" placeholder="Paste Google Sheet link..."><input id="tGoogleTitle" placeholder="Quiz Title"><select id="tGoogleGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><input id="tGoogleTime" type="number" placeholder="Time in minutes"><input id="tGoogleDeadline" type="datetime-local"><button class="btn btn-green" style="width:100%" onclick="teacherExtractFromGoogle()">🔍 EXTRACT FROM GOOGLE</button><p id="tExtractMsg" style="font-size:13px;margin-top:8px"></p>
+<h4 style="margin-top:20px">📚 Upload Material — From Your Storage</h4><input id="tMatTitle" placeholder="Title e.g. Grade 11 Physics Notes"><select id="tMatGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option><option>All Grades</option></select><select id="tMatSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input type="file" id="tMatFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.mp4,.mp3"><input id="tMatLink" placeholder="OR paste YouTube / Drive link (optional)"><button class="btn btn-blue" style="width:100%" onclick="teacherAddMaterial()">Upload Material 📤</button>
+<h4 style="margin-top:20px">📊 Quiz Results — For Your Classes Only</h4><div id="teacherResults"></div><h4 style="margin-top:20px">📝 Quizzes You Set</h4><div id="teacherQuizzes"></div><button class="btn btn-grey" style="margin-top:16px" onclick="logout()">← Back to Website / Logout Teacher</button>
 </div>
 </section>
+
 <section id="contact">
 <h2>Contact SciMath Academy</h2>
-<div class="grid">
-<div class="card"><h3>📱 WhatsApp</h3><p><b>075 144 0409</b><br><a href="https://wa.me/27751440409">Chat Now →</a></p></div>
-<div class="card"><h3>📧 Email</h3><p><b>modelforgehub@gmail.com</b></p></div>
-<div class="card"><h3>📍 Location</h3><p>Empangeni / UNIZULU — In Person<br>Online — All of South Africa</p></div>
-</div>
+<div class="grid"><div class="card"><h3>📱 WhatsApp</h3><p><b>075 144 0409</b><br><a href="https://wa.me/27751440409">Chat Now →</a></p></div><div class="card"><h3>📧 Email</h3><p><b>modelforgehub@gmail.com</b></p></div><div class="card"><h3>📍 Location</h3><p>Empangeni / UNIZULU — In Person<br>Online — All of South Africa</p></div></div>
 </section>
-<footer>
-<img src="logo.jpg" style="width:80px;height:80px;border-radius:50%;background:white"><p style="margin-top:10px"><b>SciMath Academy</b> • A ModelForge Hub Company</p>
-<p>© 2026 SciMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p>
-</footer>
+<footer id="mainFooter"><img src="logo.jpg" style="width:80px;height:80px;border-radius:50%;background:white"><p style="margin-top:10px"><b>SciMath Academy</b> • A ModelForge Hub Company</p><p>© 2026 SciMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p></footer>
+
 <script>
+// ---------- HELPERS ----------
 function getUsers(){return JSON.parse(localStorage.getItem('scimath_users')||'[]')}
 function saveUsers(u){localStorage.setItem('scimath_users',JSON.stringify(u))}
 function getMats(){return JSON.parse(localStorage.getItem('scimath_mats')||'[]')}
@@ -265,41 +218,192 @@ function getResults(){return JSON.parse(localStorage.getItem('scimath_results')|
 function saveResults(r){localStorage.setItem('scimath_results',JSON.stringify(r))}
 function getQuizzes(){return JSON.parse(localStorage.getItem('scimath_quizzes')||'[]')}
 function saveQuizzes(q){localStorage.setItem('scimath_quizzes',JSON.stringify(q))}
-function showTab(t){document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('signupForm').classList.toggle('hidden',t!=='signup');document.getElementById('adminForm').classList.toggle('hidden',t!=='admin');document.getElementById('teacherForm').classList.toggle('hidden',t!=='teacher');document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('tabSignup').classList.toggle('active',t==='signup');document.getElementById('tabAdmin').classList.toggle('active',t==='admin');document.getElementById('tabTeacher').classList.toggle('active',t==='teacher');}
+// FILTER LOGIC - THE CORE FIX
+function subjectMatchesQuiz(studentPlan, quizSubject){
+  if(quizSubject==='Combo') return true;
+  if(studentPlan==='Combo') return true;
+  return quizSubject===studentPlan;
+}
+function subjectMatchesMaterial(studentPlan, matSubject){
+  if(matSubject==='Combo') return true;
+  if(studentPlan==='Combo') return true;
+  if(matSubject==='Olympiad') return studentPlan==='Combo';
+  return matSubject===studentPlan;
+}
+function gradeMatches(matGrade, studentGrade){
+  if(!matGrade||matGrade==='All Grades') return true;
+  return matGrade===studentGrade;
+}
+function teacherMatches(t, grade, subject){
+  if(!t.teaching || t.teaching.length===0) return true;
+  return t.teaching.includes(grade+'|'+subject) || t.teaching.includes(grade+'|Combo') || t.teaching.includes('All Grades|'+subject);
+}
+function buildTeachGrid(){
+  let grades=['Grade 10','Grade 11','Grade 12','University','Olympiad'];
+  let subjects=['Maths','Physics'];
+  let h='';
+  grades.forEach(g=>{ subjects.forEach(s=>{ h+='<label><input type="checkbox" class="teachChk" value="'+g+'|'+s+'"> '+g+' '+s+'</label>'; }); });
+  document.getElementById('tTeachGrid').innerHTML=h;
+}
+buildTeachGrid();
+function getSelectedTeaching(){
+  let arr=[]; document.querySelectorAll('.teachChk:checked').forEach(c=>arr.push(c.value)); return arr;
+}
+function showTab(t){
+  document.getElementById('loginForm').classList.toggle('hidden',t!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden',t!=='signup');
+  document.getElementById('adminForm').classList.toggle('hidden',t!=='admin');
+  document.getElementById('teacherForm').classList.toggle('hidden',t!=='teacher');
+  document.getElementById('tabLogin').classList.toggle('active',t==='login');
+  document.getElementById('tabSignup').classList.toggle('active',t==='signup');
+  document.getElementById('tabAdmin').classList.toggle('active',t==='admin');
+  document.getElementById('tabTeacher').classList.toggle('active',t==='teacher');
+}
 function showForgot(){document.getElementById('forgotBox').classList.remove('hidden')}
 function resetPassword(){let email=document.getElementById('forgotEmail').value.trim().toLowerCase(),np=document.getElementById('forgotNewPass').value;let users=getUsers();let u=users.find(x=>x.email===email);if(!u){document.getElementById('forgotMsg').innerText='No account with that email.';return}if(np.length<4){document.getElementById('forgotMsg').innerText='New password must be min 4 chars.';return}u.pass=np;saveUsers(users);document.getElementById('forgotMsg').innerText='Password reset! Now login.';document.getElementById('forgotMsg').style.color='green';}
 function signup(){let name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),pass=document.getElementById('suPass').value,grade=document.getElementById('suGrade').value,plan=document.getElementById('suPlan').value;if(!name||!email||pass.length<4){document.getElementById('signupMsg').innerText='Please fill all fields, password min 4 chars';return}let users=getUsers();if(users.find(u=>u.email===email)){document.getElementById('signupMsg').innerText='Account already exists. Please Login.';return}let price=plan==='Combo'?'R450':'R250';users.push({name,email,pass,grade,plan,price,active:false});saveUsers(users);document.getElementById('signupMsg').innerText='Account created! Now Login. Pay '+price+' via PayShap & send proof.';showTab('login');}
+// DASHBOARD MODE - WEBSITE DISAPPEARS
+function enterDashboardMode(){
+  document.getElementById('mainSite').classList.add('hidden');
+  document.getElementById('contact').classList.add('hidden');
+  document.getElementById('mainFooter').classList.add('hidden');
+  document.getElementById('portalHeader').classList.add('hidden');
+  document.getElementById('portal').style.borderRadius='0';
+  window.scrollTo(0,0);
+}
+function exitDashboardMode(){
+  document.getElementById('mainSite').classList.remove('hidden');
+  document.getElementById('contact').classList.remove('hidden');
+  document.getElementById('mainFooter').classList.remove('hidden');
+  document.getElementById('portalHeader').classList.remove('hidden');
+  document.getElementById('portal').style.borderRadius='22px';
+}
 function login(){let email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;let u=getUsers().find(x=>x.email===email&&x.pass===pass);if(!u){document.getElementById('loginMsg').innerText='Wrong email or password. Try Forgot Password.';return}localStorage.setItem('scmath_current',email);showDashboard(u);}
 function adminLogin(){let e=document.getElementById('adminEmail').value.trim().toLowerCase(),p=document.getElementById('adminPass').value;if(e==='admin@scmath.co.za'&&p==='ScMath2026'){localStorage.setItem('scmath_current','ADMIN');showAdmin();}else{document.getElementById('adminMsg').innerText='Wrong admin login.'}}
-function showDashboard(u){document.getElementById('authBox').classList.add('hidden');document.getElementById('dashBox').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name+' 👋';document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'⏳ Awaiting Payment');document.getElementById('payText').innerText='Pay '+u.price+' via PayShap to 075 144 0409. Send proof to activate.';let mats=getMats().filter(m=>u.plan==='Combo'||m.subject==='Combo'||m.subject===u.plan||m.subject==='Olympiad'&&u.grade==='Olympiad');let html='';if(mats.length===0)html='<p>No materials yet for your plan. WhatsApp us if you paid.</p>';mats.forEach(m=>{html+='<div class="mat"><b>'+m.title+'</b><br><small>'+m.subject+' • '+m.date+'</small><br><a href="'+m.link+'" target="_blank">📥 Open Material →</a></div>'});document.getElementById('materialsList').innerHTML=html;renderMyQuizList(u);renderMyResults(u.email);}
-function renderMyResults(email){let res=getResults().filter(r=>r.email===email);let h='<h4 style="margin-top:14px">🏆 My Marks</h4>';if(res.length===0)h+='<p style="font-size:13px">No tests yet. Take a quiz above!</p>';res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅ Uploaded':'❌ Missing / Not Required')+' • Webcam: '+(r.hasWebcam?'✅ Verified':'❌ No / Not Required')+'</small><br><a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text='+encodeURIComponent('Hi SciMath! I did '+r.quiz+' and got '+r.score+'/'+r.total+' ('+r.percent+'%).')+'">Send Result on WhatsApp</a></div>'});document.getElementById('myResults').innerHTML=h;}
-function renderMyQuizList(u){let quizzes=getQuizzes().filter(q=>q.grade===u.grade);let h='';if(quizzes.length===0){h='<p style="font-size:13px">No teacher-set quiz yet for '+u.grade+'. Use the default quiz below.</p>';h+='<button class="btn btn-blue btn-small" onclick="startDefaultQuiz(\''+u.grade+'\')">Take Default '+u.grade+' Quiz (10 mins)</button>';}else{quizzes.forEach((q)=>{let all=getQuizzes();let realIndex=all.indexOf(q);let expired=q.deadline&&new Date(q.deadline)<new Date();let dl=q.deadline?new Date(q.deadline).toLocaleString():'No deadline';h+='<div class="mat"><b>'+q.title+'</b> — '+q.grade+' '+q.subject+'<br><small>⏱ '+q.time+' mins • 📅 Deadline: '+dl+' • ❓ '+q.questions.length+' Qs • 📷 '+(q.needCam?'Required':'Not Required')+' • 📝 '+(q.needWork?'Required':'Not Required')+'</small><br><span class="pill '+(q.active&&!expired?'pill-green':expired?'pill-red':'pill-grey')+'">'+(q.active&&!expired?'🟢 OPEN':expired?'🔴 CLOSED - Deadline Passed':'⏸️ Paused')+'</span> ';if(q.active&&!expired)h+='<button class="btn btn-green btn-small" onclick="startAdminQuiz('+realIndex+')">Start Quiz →</button>';h+='</div>';});}document.getElementById('myQuizList').innerHTML=h;}
-function showAdmin(){document.getElementById('authBox').classList.add('hidden');document.getElementById('adminBox').classList.remove('hidden');let users=getUsers();let sHtml='';users.forEach((u,i)=>{sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.active?'Active':'Pending')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button></div>'});document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';let qs=getQuizzes();let qHtml='';qs.forEach((qq,i)=>{let dl=qq.deadline?new Date(qq.deadline).toLocaleString():'No deadline';let expired=qq.deadline&&new Date(qq.deadline)<new Date();qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+'<br><small>⏱ '+qq.time+' mins • 📅 '+dl+' • ❓ '+qq.questions.length+' Qs • 📷 '+(qq.needCam?'ON':'OFF')+' • 📝 '+(qq.needWork?'ON':'OFF')+' • '+(qq.active?(expired?'🔴 Expired':'🟢 Active'):'⏸️ Paused')+(qq.fromGoogle?' • 📊 From Google':'')+'</small><br><button onclick="toggleQuiz('+i+')">'+(qq.active?'Pause':'Activate')+'</button> <button onclick="delQuiz('+i+')">Delete</button></div>';});document.getElementById('allQuizzes').innerHTML=qHtml||'No quizzes set yet. Create one above.';let res=getResults();let rHtml='';res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+' ('+r.email+')</b><br>'+r.quiz+' — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅':'❌')+' • Webcam: '+(r.hasWebcam?'✅':'❌')+'</small><br>'+(r.webcamImg?'<img src="'+r.webcamImg+'" style="width:90px;border-radius:8px"> ':'')+(r.workingsImg?'<img src="'+r.workingsImg+'" style="width:90px;border-radius:8px">':'')+'</div>'});document.getElementById('allResults').innerHTML=rHtml||'No quiz results yet.';let mats=getMats();let mHtml='';mats.forEach((m,i)=>{mHtml+='<div class="mat"><b>'+m.title+'</b> — '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br><a href="'+m.link+'" target="_blank">Open</a></div>'});document.getElementById('allMaterials').innerHTML=mHtml||'No materials yet.';document.getElementById('tutorPasskeyInput').value=getTutorPasskey();let tutors=getTeachers();let tuHtml='';tutors.forEach((tt,i)=>{tuHtml+='<div class="mat">'+tt.name+' ('+tt.email+') — '+tt.subject+' — '+(tt.active?'Active':'Paused')+' <button onclick="toggleTutor('+i+')">Pause/Activate</button> <button onclick="delTutor('+i+')">Remove</button></div>'});document.getElementById('allTutors').innerHTML=tuHtml||'No tutors yet. Share passkey to add one.';}
+function showDashboard(u){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('dashBox').classList.remove('hidden');
+  document.getElementById('welcomeText').innerText='Welcome, '+u.name+' 👋';
+  document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'⏳ Awaiting Payment');
+  document.getElementById('mySubjectsLine').innerText='📚 You are studying: '+u.grade+' — '+(u.plan==='Combo'?'Maths + Physics (Combo)':u.plan==='Physics'?'Physical Sciences (Physics)':u.plan);
+  document.getElementById('matTitleLabel').innerText=u.grade+' '+u.plan;
+  document.getElementById('payText').innerText='Pay '+u.price+' via PayShap to 075 144 0409. Send proof to activate.';
+  // MATERIALS - FILTERED BY GRADE + SUBJECT
+  let mats=getMats().filter(m=> gradeMatches(m.grade,u.grade) && subjectMatchesMaterial(u.plan,m.subject));
+  let html=''; if(mats.length===0) html='<p style="font-size:13px">No materials yet for '+u.grade+' '+u.plan+'. Your teacher will upload soon.</p>';
+  mats.forEach(m=>{
+    let link = m.fileData ? '<a class="btn btn-blue btn-small" href="'+m.fileData+'" download="'+(m.fileName||m.title)+'">📥 Download '+ (m.fileName||m.title) +'</a>' : (m.link?'<a class="btn btn-blue btn-small" href="'+m.link+'" target="_blank">📥 Open Material →</a>':'');
+    html+='<div class="mat"><b>'+m.title+'</b><br><small>'+(m.grade||'')+' • '+m.subject+' • '+m.date+'</small><br>'+link+'</div>';
+  });
+  document.getElementById('materialsList').innerHTML=html;
+  renderMyQuizList(u); renderMyResults(u.email);
+}
+function renderMyResults(email){
+  // ONLY OWN MARKS - NEVER OTHERS
+  let res=getResults().filter(r=>r.email===email);
+  let h=''; if(res.length===0) h+='<p style="font-size:13px">No marks yet. Take a quiz above when your teacher sets one!</p>';
+  res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅ Uploaded':'❌ Missing')+' • Webcam: '+(r.hasWebcam?'✅ Verified':'❌ No')+'</small><br><a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text='+encodeURIComponent('Hi SciMath! I did '+r.quiz+' and got '+r.score+'/'+r.total+' ('+r.percent+'%).')+'">Send My Result on WhatsApp</a></div>'});
+  document.getElementById('myResults').innerHTML=h;
+}
+function renderMyQuizList(u){
+  // QUIZZES - ONLY FOR MY GRADE + MY SUBJECT, ONLY WHEN ASSESSED
+  let quizzes=getQuizzes().filter(q=> q.grade===u.grade && subjectMatchesQuiz(u.plan,q.subject));
+  let h='';
+  if(quizzes.length===0){
+    h='<p style="font-size:13px">No test set yet for '+u.grade+' '+u.plan+'. Your teacher will set one when you are assessed. Use practice below.</p>';
+    h+='<button class="btn btn-blue btn-small" onclick="startDefaultQuiz(\''+u.grade+'\')">Practice: Default '+u.grade+' Quiz (10 mins)</button>';
+  } else {
+    quizzes.forEach((q)=>{
+      let all=getQuizzes(); let realIndex=all.indexOf(q);
+      let expired=q.deadline&&new Date(q.deadline)<new Date();
+      let dl=q.deadline?new Date(q.deadline).toLocaleString():'No deadline';
+      h+='<div class="mat"><b>'+q.title+'</b> — '+q.grade+' '+q.subject+'<br><small>⏱ '+q.time+' mins • 📅 Deadline: '+dl+' • ❓ '+q.questions.length+' Qs • 📷 '+(q.needCam?'Required':'Not Required')+' • 📝 '+(q.needWork?'Required':'Not Required')+'</small><br><span class="pill '+(q.active&&!expired?'pill-green':expired?'pill-red':'pill-grey')+'">'+(q.active&&!expired?'🟢 OPEN':expired?'🔴 CLOSED':'⏸️ Paused')+'</span> ';
+      if(q.active&&!expired) h+='<button class="btn btn-green btn-small" onclick="startAdminQuiz('+realIndex+')">Start Quiz →</button>';
+      h+='</div>';
+    });
+  }
+  document.getElementById('myQuizList').innerHTML=h;
+}
+function showAdmin(){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('adminBox').classList.remove('hidden');
+  let users=getUsers(); let sHtml=''; users.forEach((u,i)=>{sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.active?'Active':'Pending')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button></div>'});
+  document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';
+  let qs=getQuizzes(); let qHtml=''; qs.forEach((qq,i)=>{let dl=qq.deadline?new Date(qq.deadline).toLocaleString():'No deadline'; let expired=qq.deadline&&new Date(qq.deadline)<new Date(); qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+'<br><small>⏱ '+qq.time+' mins • 📅 '+dl+' • ❓ '+qq.questions.length+' Qs • 📷 '+(qq.needCam?'ON':'OFF')+' • 📝 '+(qq.needWork?'ON':'OFF')+' • '+(qq.active?(expired?'🔴 Expired':'🟢 Active'):'⏸️ Paused')+(qq.fromGoogle?' • 📊 From Google':'')+'</small><br><button onclick="toggleQuiz('+i+')">'+(qq.active?'Pause':'Activate')+'</button> <button onclick="delQuiz('+i+')">Delete</button></div>';});
+  document.getElementById('allQuizzes').innerHTML=qHtml||'No quizzes set yet.';
+  let res=getResults(); let rHtml=''; res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+' ('+r.email+')</b><br>'+r.quiz+' — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅':'❌')+' • Webcam: '+(r.hasWebcam?'✅':'❌')+'</small><br>'+(r.webcamImg?'<img src="'+r.webcamImg+'" style="width:90px;border-radius:8px"> ':'')+(r.workingsImg?'<img src="'+r.workingsImg+'" style="width:90px;border-radius:8px">':'')+'</div>'});
+  document.getElementById('allResults').innerHTML=rHtml||'No quiz results yet.';
+  let mats=getMats(); let mHtml=''; mats.forEach((m,i)=>{let dl = m.fileData?'<a href="'+m.fileData+'" download="'+(m.fileName||m.title)+'">Download File</a>':(m.link?'<a href="'+m.link+'" target="_blank">Open Link</a>':''); mHtml+='<div class="mat"><b>'+m.title+'</b> — '+(m.grade||'')+' '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br>'+dl+'</div>'});
+  document.getElementById('allMaterials').innerHTML=mHtml||'No materials yet.';
+  document.getElementById('tutorPasskeyInput').value=getTutorPasskey();
+  let tutors=getTeachers(); let tuHtml=''; tutors.forEach((tt,i)=>{tuHtml+='<div class="mat">'+tt.name+' ('+tt.email+') — '+(tt.teaching?tt.teaching.join(', '):tt.subject)+' — '+(tt.active?'Active':'Paused')+' <button onclick="toggleTutor('+i+')">Pause/Activate</button> <button onclick="delTutor('+i+')">Remove</button></div>'});
+  document.getElementById('allTutors').innerHTML=tuHtml||'No tutors yet.';
+}
 function toggleActive(i){let u=getUsers();u[i].active=!u[i].active;saveUsers(u);showAdmin();}
 function delMat(i){let m=getMats();m.splice(i,1);saveMats(m);showAdmin();}
-function addMaterial(){let t=document.getElementById('matTitle').value.trim(),s=document.getElementById('matSubject').value,l=document.getElementById('matLink').value.trim();if(!t||!l){alert('Add title and link');return}let m=getMats();m.push({title:t,subject:s,link:l,date:new Date().toLocaleDateString()});saveMats(m);document.getElementById('matTitle').value='';document.getElementById('matLink').value='';alert('Uploaded! Students can see it now.');showAdmin();}
-function logout(){localStorage.removeItem('scmath_current');if(window.webcamStream){window.webcamStream.getTracks().forEach(t=>t.stop())}document.getElementById('authBox').classList.remove('hidden');document.getElementById('dashBox').classList.add('hidden');document.getElementById('adminBox').classList.add('hidden');document.getElementById('teacherBox').classList.add('hidden');}
-function saveQuiz(){let title=document.getElementById('qTitle').value.trim();let grade=document.getElementById('qGrade').value;let subject=document.getElementById('qSubject').value;let time=parseInt(document.getElementById('qTime').value)||30;let deadline=document.getElementById('qDeadline').value;let needCam=document.getElementById('qWebcam').checked;let needWork=document.getElementById('qWorkings').checked;let active=document.getElementById('qActive').checked;let lines=document.getElementById('qQuestions').value.trim().split('\n');if(!title||!lines[0]){alert('Add title + at least 1 question');return}let questions=[];for(let line of lines){let parts=line.split('|').map(s=>s.trim());if(parts.length<6)continue;questions.push({q:parts[0],opts:[parts[1],parts[2],parts[3],parts[4]],a:parseInt(parts[5])-1});}if(questions.length===0){alert('Check format: Question | A | B | C | D | Correct Number');return}let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published! Students in '+grade+' can now see it.');document.getElementById('qTitle').value='';document.getElementById('qQuestions').value='';showAdmin();}
+function addMaterial(){
+  let t=document.getElementById('matTitle').value.trim(), g=document.getElementById('matGrade').value, s=document.getElementById('matSubject').value, l=document.getElementById('matLink').value.trim();
+  let file=document.getElementById('matFile').files[0];
+  if(!t){alert('Add title');return}
+  if(!file && !l){alert('Choose a file from your storage OR paste a link');return}
+  if(file){
+    let r=new FileReader(); r.onload=e=>{ let m=getMats(); m.push({title:t,grade:g,subject:s,link:l,fileData:e.target.result,fileName:file.name,date:new Date().toLocaleDateString()}); saveMats(m); document.getElementById('matTitle').value=''; document.getElementById('matLink').value=''; document.getElementById('matFile').value=''; document.getElementById('matMsg').innerText='✅ Uploaded from your storage! Students in '+g+' '+s+' can see it now.'; showAdmin(); }; r.readAsDataURL(file);
+  } else {
+    let m=getMats(); m.push({title:t,grade:g,subject:s,link:l,fileData:'',fileName:'',date:new Date().toLocaleDateString()}); saveMats(m); document.getElementById('matTitle').value=''; document.getElementById('matLink').value=''; alert('Uploaded!'); showAdmin();
+  }
+}
+function logout(){localStorage.removeItem('scmath_current'); if(window.webcamStream){window.webcamStream.getTracks().forEach(t=>t.stop())} document.getElementById('authBox').classList.remove('hidden'); document.getElementById('dashBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden'); document.getElementById('teacherBox').classList.add('hidden'); exitDashboardMode(); window.scrollTo(0,0);}
+function saveQuiz(){let title=document.getElementById('qTitle').value.trim();let grade=document.getElementById('qGrade').value;let subject=document.getElementById('qSubject').value;let time=parseInt(document.getElementById('qTime').value)||30;let deadline=document.getElementById('qDeadline').value;let needCam=document.getElementById('qWebcam').checked;let needWork=document.getElementById('qWorkings').checked;let active=document.getElementById('qActive').checked;let lines=document.getElementById('qQuestions').value.trim().split('\n');if(!title||!lines[0]){alert('Add title + at least 1 question');return}let questions=[];for(let line of lines){let parts=line.split('|').map(s=>s.trim());if(parts.length<6)continue;questions.push({q:parts[0],opts:[parts[1],parts[2],parts[3],parts[4]],a:parseInt(parts[5])-1});}if(questions.length===0){alert('Check format: Question | A | B | C | D | Correct Number');return}let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published! Students in '+grade+' '+subject+' can now see it.');document.getElementById('qTitle').value='';document.getElementById('qQuestions').value='';showAdmin();}
 function toggleQuiz(i){let q=getQuizzes();q[i].active=!q[i].active;saveQuizzes(q);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
 function delQuiz(i){if(!confirm('Delete this quiz?'))return;let q=getQuizzes();q.splice(i,1);saveQuizzes(q);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
-// --- TEACHER / TUTOR WITH PASSKEY ---
+// TEACHER
 function getTeachers(){return JSON.parse(localStorage.getItem('scimath_teachers')||'[]')}
 function saveTeachers(t){localStorage.setItem('scimath_teachers',JSON.stringify(t))}
 function getTutorPasskey(){return localStorage.getItem('scimath_tutor_passkey')||'SCIMATH-TUTOR-2026'}
 function saveTutorPasskey(){let v=document.getElementById('tutorPasskeyInput').value.trim();if(!v) return alert('Enter a passkey');localStorage.setItem('scimath_tutor_passkey',v);document.getElementById('passkeyMsg').innerText='✅ New Passkey saved: '+v;showAdmin();}
 function showTeacherSignup(){document.getElementById('teacherSignupBox').classList.remove('hidden')}
-function teacherSignup(){let name=document.getElementById('tName').value.trim(),email=document.getElementById('tEmail').value.trim().toLowerCase(),pass=document.getElementById('tPass').value,passkey=document.getElementById('tPasskey').value.trim(),subject=document.getElementById('tSubject').value;if(!name||!email||pass.length<4){document.getElementById('tSignupMsg').innerText='Fill all fields, password min 4 chars';return}if(passkey!==getTutorPasskey()){document.getElementById('tSignupMsg').innerText='❌ Wrong Passkey. Ask Admin for the correct one.';return}let teachers=getTeachers();if(teachers.find(t=>t.email===email)){document.getElementById('tSignupMsg').innerText='Tutor already exists. Please Login.';return}teachers.push({name,email,pass,subject,active:true,date:new Date().toLocaleDateString()});saveTeachers(teachers);document.getElementById('tSignupMsg').innerText='✅ Tutor account created! Now Login.';document.getElementById('tSignupMsg').style.color='green';}
+function teacherSignup(){let name=document.getElementById('tName').value.trim(),email=document.getElementById('tEmail').value.trim().toLowerCase(),pass=document.getElementById('tPass').value,passkey=document.getElementById('tPasskey').value.trim();let teaching=getSelectedTeaching();if(!name||!email||pass.length<4){document.getElementById('tSignupMsg').innerText='Fill all fields, password min 4 chars';return}if(passkey!==getTutorPasskey()){document.getElementById('tSignupMsg').innerText='❌ Wrong Passkey. Ask Admin.';return}if(teaching.length===0){document.getElementById('tSignupMsg').innerText='Tick at least ONE subject you teach, e.g. Grade 10 Maths';return}let teachers=getTeachers();if(teachers.find(t=>t.email===email)){document.getElementById('tSignupMsg').innerText='Tutor already exists. Please Login.';return}teachers.push({name,email,pass,subject:teaching.join(', '),teaching,active:true,date:new Date().toLocaleDateString()});saveTeachers(teachers);document.getElementById('tSignupMsg').innerText='✅ Tutor account created for '+teaching.join(', ')+'! Now Login.';document.getElementById('tSignupMsg').style.color='green';}
 function teacherLogin(){let email=document.getElementById('teacherEmail').value.trim().toLowerCase(),pass=document.getElementById('teacherPass').value;let t=getTeachers().find(x=>x.email===email&&x.pass===pass);if(!t){document.getElementById('teacherMsg').innerText='Wrong email or password.';return}if(!t.active){document.getElementById('teacherMsg').innerText='Your tutor account is paused by Admin.';return}localStorage.setItem('scmath_current','TEACHER:'+email);showTeacher(t);}
-function showTeacher(t){document.getElementById('authBox').classList.add('hidden');document.getElementById('teacherBox').classList.remove('hidden');document.getElementById('teacherWelcome').innerText='Welcome, '+t.name+' 👋 • Subject: '+t.subject+' • '+t.email;let res=getResults();let rHtml='';res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+'</b> — '+r.quiz+' — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+'</small></div>'});document.getElementById('teacherResults').innerHTML=rHtml||'No results yet.';let qs=getQuizzes();let qHtml='';qs.forEach((qq,i)=>{qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+' • '+qq.time+' mins • '+(qq.active?'🟢 Active':'⏸️ Paused')+' <button onclick="toggleQuiz('+i+')">Pause/Activate</button> <button onclick="delQuiz('+i+')">Delete</button></div>'});document.getElementById('teacherQuizzes').innerHTML=qHtml||'No quizzes yet.';}
-function teacherSaveQuiz(){let title=document.getElementById('tqTitle').value.trim(),grade=document.getElementById('tqGrade').value,subject=document.getElementById('tqSubject').value,time=parseInt(document.getElementById('tqTime').value)||30,deadline=document.getElementById('tqDeadline').value,needCam=document.getElementById('tqWebcam').checked,needWork=document.getElementById('tqWorkings').checked;let lines=document.getElementById('tqQuestions').value.trim().split('\n');if(!title||!lines[0]) return alert('Add title + questions');let questions=[];for(let line of lines){let p=line.split('|').map(s=>s.trim());if(p.length<6) continue;questions.push({q:p[0],opts:[p[1],p[2],p[3],p[4]],a:parseInt(p[5])-1});}if(!questions.length) return alert('Check format: Question | A | B | C | D | Correct Number');let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published!');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));}
-function teacherAddMaterial(){let t=document.getElementById('tMatTitle').value.trim(),s=document.getElementById('tMatSubject').value,l=document.getElementById('tMatLink').value.trim();if(!t||!l) return alert('Add title + link');let m=getMats();m.push({title:t,subject:s,link:l,date:new Date().toLocaleDateString()});saveMats(m);alert('Material uploaded!');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));}
-function teacherExtractFromGoogle(){let link=document.getElementById('tGoogleLink').value.trim();if(!link) return alert('Paste Google Sheet link');document.getElementById('googleLink').value=link;document.getElementById('googleQuizTitle').value=document.getElementById('tGoogleTitle').value||'Google Quiz';document.getElementById('googleQuizGrade').value=document.getElementById('tGoogleGrade').value;document.getElementById('googleQuizTime').value=document.getElementById('tGoogleTime').value;document.getElementById('googleQuizDeadline').value=document.getElementById('tGoogleDeadline').value;extractFromGoogle();document.getElementById('tExtractMsg').innerText='✅ Extracted — click PUBLISH in the preview to go live.';}
+function showTeacher(t){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('teacherBox').classList.remove('hidden');
+  document.getElementById('teacherWelcome').innerText='Welcome, '+t.name+' 👋 • '+t.email;
+  document.getElementById('teacherTeachesLine').innerText='📚 You teach: '+(t.teaching?t.teaching.join(' • '):t.subject);
+  // Results only for my teaching assignments
+  let res=getResults().filter(r=>{
+    // Find quiz for this result to check grade/subject
+    let q=getQuizzes().find(qq=>qq.title===r.quiz);
+    if(!q) return false;
+    return teacherMatches(t,q.grade,q.subject);
+  });
+  let rHtml=''; res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+'</b> — '+r.quiz+' — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+'</small></div>'});
+  document.getElementById('teacherResults').innerHTML=rHtml||'No results yet for your classes.';
+  let qs=getQuizzes().filter(q=> teacherMatches(t,q.grade,q.subject));
+  let qHtml=''; qs.forEach((qq)=>{
+    let realIdx=getQuizzes().indexOf(qq);
+    qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+' • '+qq.time+' mins • '+(qq.active?'🟢 Active':'⏸️ Paused')+' <button onclick="toggleQuiz('+realIdx+')">Pause/Activate</button> <button onclick="delQuiz('+realIdx+')">Delete</button></div>';
+  });
+  document.getElementById('teacherQuizzes').innerHTML=qHtml||'No quizzes yet for your classes.';
+}
+function teacherSaveQuiz(){let title=document.getElementById('tqTitle').value.trim(),grade=document.getElementById('tqGrade').value,subject=document.getElementById('tqSubject').value,time=parseInt(document.getElementById('tqTime').value)||30,deadline=document.getElementById('tqDeadline').value,needCam=document.getElementById('tqWebcam').checked,needWork=document.getElementById('tqWorkings').checked;let lines=document.getElementById('tqQuestions').value.trim().split('\n');if(!title||!lines[0]) return alert('Add title + questions');let questions=[];for(let line of lines){let p=line.split('|').map(s=>s.trim());if(p.length<6) continue;questions.push({q:p[0],opts:[p[1],p[2],p[3],p[4]],a:parseInt(p[5])-1});}if(!questions.length) return alert('Check format');let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published for '+grade+' '+subject+'!');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));}
+function teacherAddMaterial(){
+  let t=document.getElementById('tMatTitle').value.trim(), g=document.getElementById('tMatGrade').value, s=document.getElementById('tMatSubject').value, l=document.getElementById('tMatLink').value.trim();
+  let file=document.getElementById('tMatFile').files[0];
+  if(!t) return alert('Add title');
+  if(!file && !l) return alert('Choose a file from your storage OR paste a link');
+  if(file){ let r=new FileReader(); r.onload=e=>{ let m=getMats(); m.push({title:t,grade:g,subject:s,link:l,fileData:e.target.result,fileName:file.name,date:new Date().toLocaleDateString()}); saveMats(m); alert('Uploaded from storage!'); let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:',''); showTeacher(getTeachers().find(x=>x.email===curEmail)); }; r.readAsDataURL(file); }
+  else { let m=getMats(); m.push({title:t,grade:g,subject:s,link:l,fileData:'',fileName:'',date:new Date().toLocaleDateString()}); saveMats(m); alert('Uploaded!'); let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:',''); showTeacher(getTeachers().find(x=>x.email===curEmail)); }
+}
+function teacherExtractFromGoogle(){let link=document.getElementById('tGoogleLink').value.trim();if(!link) return alert('Paste Google Sheet link');document.getElementById('googleLink').value=link;document.getElementById('googleQuizTitle').value=document.getElementById('tGoogleTitle').value||'Google Quiz';document.getElementById('googleQuizGrade').value=document.getElementById('tGoogleGrade').value;document.getElementById('googleQuizTime').value=document.getElementById('tGoogleTime').value;document.getElementById('googleQuizDeadline').value=document.getElementById('tGoogleDeadline').value;extractFromGoogle();document.getElementById('tExtractMsg').innerText='✅ Extracted — click PUBLISH to go live.';}
 function toggleTutor(i){let t=getTeachers();t[i].active=!t[i].active;saveTeachers(t);showAdmin();}
 function delTutor(i){if(!confirm('Remove this tutor?'))return;let t=getTeachers();t.splice(i,1);saveTeachers(t);showAdmin();}
 // GOOGLE EXTRACTOR
 function parseCSV(text){let rows=[],row=[],cur='',inQuotes=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c=='"'&&inQuotes&&n=='"'){cur+='"';i++;continue;}if(c=='"'){inQuotes=!inQuotes;continue;}if(c==','&&!inQuotes){row.push(cur.trim());cur='';continue;}if((c=='\n'||c=='\r')&&!inQuotes){if(c=='\r'&&n=='\n')i++;row.push(cur.trim());cur='';rows.push(row);row=[];continue;}cur+=c;}if(cur!==''||row.length){row.push(cur.trim());rows.push(row);}return rows;}
-async function extractFromGoogle(){let link=document.getElementById('googleLink').value.trim();let title=document.getElementById('googleQuizTitle').value.trim()||'Google Quiz';let grade=document.getElementById('googleQuizGrade').value;let subject=document.getElementById('googleQuizSubject').value;let time=parseInt(document.getElementById('googleQuizTime').value)||30;let deadline=document.getElementById('googleQuizDeadline').value;let needCam=document.getElementById('googleWebcam').checked;let needWork=document.getElementById('googleWorkings').checked;if(!link){alert('Paste Google Sheet link first');return;}document.getElementById('extractMsg').innerText='⏳ Extracting from Google... Please wait...';let idMatch=link.match(/\/d\/([a-zA-Z0-9-_]+)/)||link.match(/id=([a-zA-Z0-9-_]+)/);if(!idMatch){document.getElementById('extractMsg').innerText='❌ Invalid Google link.';return;}let sheetId=idMatch[1];let urls=['https://docs.google.com/spreadsheets/d/'+sheetId+'/export?format=csv','https://docs.google.com/spreadsheets/d/'+sheetId+'/gviz/tq?tqx=out:csv'];let csvText=null;for(let u of urls){try{let res=await fetch(u);if(res.ok){csvText=await res.text();if(csvText.includes(','))break;}}catch(e){}}if(!csvText){document.getElementById('extractMsg').innerText='❌ Google blocked it. Go to Sheets > Share > Publish to web > Publish, then try again.';return;}let rows=parseCSV(csvText);let questions=[];for(let i=1;i<rows.length;i++){let r=rows[i];if(r.length<6||!r[0])continue;let correct=parseInt(r[5]);if(isNaN(correct))correct=1;questions.push({q:r[0],opts:[r[1],r[2],r[3],r[4]],ans:correct-1});}if(questions.length===0){document.getElementById('extractMsg').innerText='❌ No questions found. Row 1 must be headers, Row 2+ must be questions.';return;}let prev='<h4>👀 Preview - Found '+questions.length+' Questions:</h4>';questions.slice(0,3).forEach((qq,i)=>{prev+='<div class="mat"><b>Q'+(i+1)+': '+qq.q+'</b><br>1) '+qq.opts[0]+' | 2) '+qq.opts[1]+' | 3) '+qq.opts[2]+' | 4) '+qq.opts[3]+' | ✅ Correct: '+(qq.ans+1)+'</div>';});if(questions.length>3)prev+='<p style="font-size:12px">+ '+(questions.length-3)+' more...</p>';prev+='<button class="btn btn-blue" style="width:100%" onclick="publishExtractedQuiz()">✅ YES - PUBLISH THIS QUIZ TO STUDENTS</button>';document.getElementById('extractPreview').innerHTML=prev;document.getElementById('extractMsg').innerText='✅ Extracted '+questions.length+' questions! Check preview below.';window._extractedQuiz={title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString(),fromGoogle:true};}
-function publishExtractedQuiz(){if(!window._extractedQuiz)return;let quizzes=getQuizzes();quizzes.push(window._extractedQuiz);saveQuizzes(quizzes);alert('🎉 Quiz Published! '+window._extractedQuiz.questions.length+' questions now live for '+window._extractedQuiz.grade);document.getElementById('extractPreview').innerHTML='';document.getElementById('extractMsg').innerText='';document.getElementById('googleLink').value='';let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
+async function extractFromGoogle(){let link=document.getElementById('googleLink').value.trim();let title=document.getElementById('googleQuizTitle').value.trim()||'Google Quiz';let grade=document.getElementById('googleQuizGrade').value;let subject=document.getElementById('googleQuizSubject').value;let time=parseInt(document.getElementById('googleQuizTime').value)||30;let deadline=document.getElementById('googleQuizDeadline').value;let needCam=document.getElementById('googleWebcam').checked;let needWork=document.getElementById('googleWorkings').checked;if(!link){alert('Paste Google Sheet link first');return;}document.getElementById('extractMsg').innerText='⏳ Extracting from Google... Please wait...';let idMatch=link.match(/\/d\/([a-zA-Z0-9-_]+)/)||link.match(/id=([a-zA-Z0-9-_]+)/);if(!idMatch){document.getElementById('extractMsg').innerText='❌ Invalid Google link.';return;}let sheetId=idMatch[1];let urls=['https://docs.google.com/spreadsheets/d/'+sheetId+'/export?format=csv','https://docs.google.com/spreadsheets/d/'+sheetId+'/gviz/tq?tqx=out:csv'];let csvText=null;for(let u of urls){try{let res=await fetch(u);if(res.ok){csvText=await res.text();if(csvText.includes(','))break;}}catch(e){}}if(!csvText){document.getElementById('extractMsg').innerText='❌ Google blocked it. Go to Sheets > Share > Publish to web > Publish, then try again.';return;}let rows=parseCSV(csvText);let questions=[];for(let i=1;i<rows.length;i++){let r=rows[i];if(r.length<6||!r[0])continue;let correct=parseInt(r[5]);if(isNaN(correct))correct=1;questions.push({q:r[0],opts:[r[1],r[2],r[3],r[4]],ans:correct-1});}if(questions.length===0){document.getElementById('extractMsg').innerText='❌ No questions found.';return;}let prev='<h4>👀 Preview - Found '+questions.length+' Questions:</h4>';questions.slice(0,3).forEach((qq,i)=>{prev+='<div class="mat"><b>Q'+(i+1)+': '+qq.q+'</b><br>1) '+qq.opts[0]+' | 2) '+qq.opts[1]+' | 3) '+qq.opts[2]+' | 4) '+qq.opts[3]+' | ✅ Correct: '+(qq.ans+1)+'</div>';});if(questions.length>3)prev+='<p style="font-size:12px">+ '+(questions.length-3)+' more...</p>';prev+='<button class="btn btn-blue" style="width:100%" onclick="publishExtractedQuiz()">✅ YES - PUBLISH THIS QUIZ TO STUDENTS</button>';document.getElementById('extractPreview').innerHTML=prev;document.getElementById('extractMsg').innerText='✅ Extracted '+questions.length+' questions!';window._extractedQuiz={title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString(),fromGoogle:true};}
+function publishExtractedQuiz(){if(!window._extractedQuiz)return;let quizzes=getQuizzes();quizzes.push(window._extractedQuiz);saveQuizzes(quizzes);alert('🎉 Quiz Published! '+window._extractedQuiz.questions.length+' questions now live for '+window._extractedQuiz.grade+' '+window._extractedQuiz.subject);document.getElementById('extractPreview').innerHTML='';document.getElementById('extractMsg').innerText='';document.getElementById('googleLink').value='';let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
 // QUIZ ENGINE
 const QUIZZES={"Grade 10":[{q:"Solve: 2x + 6 = 14",opts:["x=3","x=4","x=5","x=8"],a:1},{q:"What is 3² + 4² ?",opts:["12","25","16","49"],a:1},{q:"Simplify: 2(x+3)",opts:["2x+3","2x+6","x+6","2x+5"],a:1},{q:"Speed = Distance / ?",opts:["Time","Mass","Force","Energy"],a:0},{q:"What is 5! ?",opts:["25","60","120","100"],a:2}],"Grade 11":[{q:"Solve: x² - 9 = 0, x = ?",opts:["±3","3 only","9","±9"],a:0},{q:"sin(90°) = ?",opts:["0","1","-1","0.5"],a:1},{q:"Gradient of y = 2x + 1 ?",opts:["1","2","0","-2"],a:1},{q:"Force = Mass × ?",opts:["Velocity","Acceleration","Distance","Time"],a:1},{q:"log 100 = ?",opts:["1","2","10","100"],a:1}],"Grade 12":[{q:"Derivative of x² is ?",opts:["x","2x","x²","2"],a:1},{q:"Solve: 2^x = 8, x = ?",opts:["2","3","4","8"],a:1},{q:"cos²θ + sin²θ = ?",opts:["0","1","2","-1"],a:1},{q:"KE = ½mv². If v doubles, KE ?",opts:["Doubles","Triples","4x","Same"],a:2},{q:"Integral of 2x dx = ?",opts:["x² + C","2x² + C","x + C","2 + C"],a:0}],"University":[{q:"Derivative of e^x is ?",opts:["e^x","x e^x","0","1"],a:0},{q:"Limit sin(x)/x as x→0 ?",opts:["0","1","∞","-1"],a:1},{q:"∫ 1/x dx = ?",opts:["ln|x|+C","x+C","1/x²","e^x"],a:0},{q:"Vector (3,4) magnitude = ?",opts:["5","7","12","25"],a:0},{q:"d/dx (ln x) = ?",opts:["1/x","x","e^x","ln x"],a:0}],"Olympiad":[{q:"Next: 2, 6, 12, 20, ?",opts:["28","30","32","26"],a:1},{q:"3-digit numbers using 1,2,3 once each?",opts:["3","6","9","12"],a:1},{q:"If a+b=5 and ab=6, a²+b² = ?",opts:["13","19","25","11"],a:0},{q:"Sum of angles in triangle = ?",opts:["90°","180°","360°","270°"],a:1},{q:"1+2+...+10 = ?",opts:["50","55","45","60"],a:1}]};
 let currentQuiz=null,currentQuizObj=null,currentQuestions=[],quizTimerInt=null,timeLeft=600,webcamVerified=false,webcamImgData="",workingsImgData="";
