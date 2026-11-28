@@ -19,7 +19,7 @@ nav a{color:white;text-decoration:none;margin-left:14px;font-weight:bold;font-si
 .hero p{font-size:18px;opacity:.9;max-width:650px;margin:0 auto 22px}
 .btn{display:inline-block;padding:14px 24px;border-radius:30px;font-weight:bold;text-decoration:none;margin:6px;border:none;cursor:pointer;font-size:15px}
 .btn-gold{background:#ffc93c;color:#0b2f9e} .btn-white{background:white;color:#0b2f9e} .btn-outline{border:2px solid white;color:white;background:transparent}
-.btn-blue{background:#0b2f9e;color:white} .btn-small{padding:9px 16px;font-size:13px} .btn-red{background:#e63946;color:white} .btn-green{background:#1db954;color:white}
+.btn-blue{background:#0b2f9e;color:white} .btn-small{padding:9px 16px;font-size:13px} .btn-red{background:#e63946;color:white} .btn-green{background:#1db954;color:white} .btn-grey{background:#eee;color:#333}
 section{max-width:1000px;margin:0 auto;padding:40px 20px}
 h2{font-size:28px;margin-bottom:6px} .sub{color:#555;margin-bottom:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
@@ -35,16 +35,15 @@ input,select,textarea{width:100%;padding:13px;border-radius:10px;border:1px soli
 .qbox label{display:block;padding:8px;background:white;border:1px solid #eee;border-radius:8px;margin:5px 0;cursor:pointer}
 video{width:100%;max-width:320px;border-radius:12px;background:#000}
 img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
+.checkrow{font-size:14px;margin:4px 0} .checkrow input{width:auto;margin-right:8px}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:30px}}
 </style>
 </head>
 <body>
-
 <header>
 <div style="display:flex;align-items:center;gap:10px"><img src="logo.jpg" alt="SciMath Academy"><b>SciMath <span>Academy</span></b></div>
 <nav><a href="#subjects">Subjects</a><a href="#pricing">Pricing</a><a href="#portal">Student Portal</a><a href="#contact">Contact</a></nav>
 </header>
-
 <div class="hero">
 <img src="logo.jpg" alt="SciMath Academy Logo">
 <h1>Where Maths <span>Finally Clicks.</span></h1>
@@ -54,7 +53,6 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <a class="btn btn-outline" href="#portal">🎓 Login to Student Portal</a>
 <p style="font-size:13px;margin-top:14px">⭐ Founded by Ntusani Mongwe — CEO, ModelForge Hub | UNIZULU BSc Applied Maths & Physics</p>
 </div>
-
 <section id="subjects">
 <h2>What We Teach</h2><p class="sub">Small groups + 1-on-1. We don't just give answers, we build understanding.</p>
 <div class="grid">
@@ -64,7 +62,6 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <div class="card"><h3>🏆 Olympiad & NASSP Prep</h3><p>SAMF Maths Olympiad, Problem Solving, Astronomy & Astrophysics prep.</p></div>
 </div>
 </section>
-
 <section id="pricing" style="background:white;border-radius:20px">
 <h2>Simple Pricing. No Hidden Fees.</h2><p class="sub">Pay per month. Same price for High School & University.</p>
 <div class="grid">
@@ -75,17 +72,14 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <p style="margin-top:16px;font-size:14px;color:#555">Payment: PayShap to 075 144 0409 / WhatsApp for EFT details. Send proof on WhatsApp to activate your portal.</p>
 </section>
 
-<!-- PORTAL -->
 <section id="portal" style="background:#0b2f9e;color:white;border-radius:20px">
 <h2>🎓 Student Portal</h2><p class="sub" style="color:#dbe4ff">Login to access notes, quizzes, marks & videos. Only your subjects show.</p>
-
 <div id="authBox" class="card" style="color:#0a1a4a">
 <div class="tabs">
 <button id="tabLogin" class="active" onclick="showTab('login')">Login</button>
 <button id="tabSignup" onclick="showTab('signup')">Create Account</button>
 <button id="tabAdmin" onclick="showTab('admin')">Admin / Teacher</button>
 </div>
-
 <div id="loginForm">
 <input id="loginEmail" type="email" placeholder="Email address">
 <input id="loginPass" type="password" placeholder="Password">
@@ -93,14 +87,13 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false;">Forgot Password? Click to Reset</a></p>
 <p id="loginMsg" style="margin-top:10px;font-size:14px;color:red"></p>
 <div id="forgotBox" class="hidden" style="background:#fff3c4;padding:14px;border-radius:10px;margin-top:12px">
-<b>🔑 Reset Password</b><p style="font-size:13px;margin:6px 0">Enter your email, then your new password. Your old password will be replaced.</p>
+<b>🔑 Reset Password</b><p style="font-size:13px;margin:6px 0">Enter your email, then your new password.</p>
 <input id="forgotEmail" type="email" placeholder="Your registered email">
 <input id="forgotNewPass" type="password" placeholder="New Password (min 4 chars)">
 <button class="btn btn-blue" style="width:100%" onclick="resetPassword()">Reset Password</button>
 <p id="forgotMsg" style="font-size:14px;margin-top:8px"></p>
 </div>
 </div>
-
 <div id="signupForm" class="hidden">
 <input id="suName" placeholder="Full Name">
 <input id="suEmail" type="email" placeholder="Email address">
@@ -111,7 +104,6 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <p style="font-size:13px;margin-top:10px">After signup, PayShap to 075 144 0409 or WhatsApp for EFT details to get activated.</p>
 <p id="signupMsg" style="margin-top:10px;font-size:14px;color:green"></p>
 </div>
-
 <div id="adminForm" class="hidden">
 <input id="adminEmail" placeholder="Admin Email - admin@scmath.co.za">
 <input id="adminPass" type="password" placeholder="Admin Password">
@@ -120,7 +112,6 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 </div>
 </div>
 
-<!-- DASHBOARD -->
 <div id="dashBox" class="card hidden" style="color:#0a1a4a">
 <h3 id="welcomeText">Welcome!</h3>
 <p id="userInfo" style="margin:8px 0"></p>
@@ -128,23 +119,14 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <b>💰 Payment:</b> <span id="payText"></span><br>
 <a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text=Hi!%20I'm%20about%20to%20pay%20for%20SciMath.">Send Proof on WhatsApp</a>
 </div>
-
-<h3 style="margin-top:16px">📝 My Tests & Quizzes — Anti-Cheat: Webcam + Workings Required</h3>
-<p style="font-size:13px;color:#555">Choose your grade quiz. You must allow camera, finish in 10 mins, and upload workings photo or you get 0.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-<button class="btn btn-blue btn-small" onclick="startQuiz('Grade 10')">Grade 10 Quiz</button>
-<button class="btn btn-blue btn-small" onclick="startQuiz('Grade 11')">Grade 11 Quiz</button>
-<button class="btn btn-blue btn-small" onclick="startQuiz('Grade 12')">Grade 12 Quiz</button>
-<button class="btn btn-blue btn-small" onclick="startQuiz('University')">University Quiz</button>
-<button class="btn btn-blue btn-small" onclick="startQuiz('Olympiad')">Olympiad Quiz</button>
-</div>
+<h3 style="margin-top:16px">📝 My Tests & Quizzes</h3>
+<p style="font-size:13px;color:#555">Only quizzes set by your teacher for your grade show here. Check deadline + time before you start. By starting you agree to a webcam photo for exam integrity — only your teacher sees it.</p>
+<div id="myQuizList"></div>
 <div id="myResults"></div>
-
-<!-- QUIZ BOX -->
 <div id="quizBox" class="hidden" style="border:2px solid #0b2f9e;border-radius:14px;padding:16px;margin-top:14px;background:#fff">
 <h3 id="quizTitle">Quiz</h3>
-<p><b>⏰ Time Left: <span id="quizTimer">10:00</span></b> | <span id="quizStatus">Webcam: Not Verified</span></p>
-<div style="margin:10px 0">
+<p><b>⏰ Time Left: <span id="quizTimer">--:--</span></b> | <span id="quizStatus">Webcam: Not Verified</span> | <span id="quizDeadlineText"></span></p>
+<div style="margin:10px 0" id="webcamSection">
 <video id="webcamVideo" autoplay playsinline></video><br>
 <button class="btn btn-gold btn-small" onclick="startWebcam()">📷 Allow Camera & Take Photo</button>
 <button class="btn btn-green btn-small" onclick="capturePhoto()">Capture My Photo</button>
@@ -152,29 +134,47 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <p id="webcamMsg" style="font-size:13px;color:red"></p>
 </div>
 <div id="quizQuestions"></div>
-<div style="margin-top:12px">
-<b>📸 Upload Your Workings (REQUIRED - Photo of paper):</b>
+<div style="margin-top:12px" id="workingsSection">
+<b>📸 Upload Your Workings (Photo of paper):</b>
 <input type="file" id="workingsFile" accept="image/*" onchange="previewWorkings(this)">
 <div id="workingsPreview"></div>
-<p style="font-size:12px;color:#555">No workings photo = 0 marks, even if MCQ is correct. This stops copying.</p>
+<p style="font-size:12px;color:#555" id="workingsNote">No workings photo = 0 marks, even if MCQ is correct. This stops copying.</p>
 </div>
 <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="submitQuiz()">Submit Quiz & See Marks</button>
 <button class="btn btn-red btn-small" onclick="cancelQuiz()">Cancel Quiz</button>
 <p id="quizMsg" style="margin-top:8px;color:red"></p>
 </div>
-
 <h3 style="margin-top:20px">📚 My Materials</h3>
 <div id="materialsList"></div>
 <button class="btn btn-outline" style="background:#eee;color:#333" onclick="logout()">Logout</button>
 </div>
 
-<!-- ADMIN DASHBOARD -->
 <div id="adminBox" class="card hidden" style="color:#0a1a4a">
 <h3>👨‍🏫 Admin — Upload Material</h3>
 <input id="matTitle" placeholder="Title e.g. Grade 12 Trig - Notes PDF">
 <select id="matSubject"><option>Maths</option><option>Physics</option><option>Combo</option><option>Olympiad</option></select>
 <input id="matLink" placeholder="Google Drive / YouTube Link - https://...">
 <button class="btn btn-blue" style="width:100%" onclick="addMaterial()">Upload Material</button>
+
+<h3 style="margin-top:22px">📝 Create / Set Quiz — Students See It Instantly</h3>
+<p style="font-size:13px;color:#555">Set time, deadline, webcam and workings. Students only see Active quizzes for their grade before the deadline.</p>
+<input id="qTitle" placeholder="Quiz Title e.g. Grade 12 Trig Test">
+<select id="qGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select>
+<select id="qSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select>
+<input id="qTime" type="number" placeholder="Time in minutes e.g. 30">
+<label style="font-size:14px">Deadline (when quiz closes)</label>
+<input id="qDeadline" type="datetime-local">
+<label class="checkrow"><input type="checkbox" id="qWebcam" checked> Require Webcam Photo</label>
+<label class="checkrow"><input type="checkbox" id="qWorkings" checked> Require Workings Upload</label>
+<label class="checkrow"><input type="checkbox" id="qActive" checked> Publish / Active Now</label>
+<textarea id="qQuestions" rows="6" placeholder="One question per line. Format:
+What is 2+2? | 3 | 4 | 5 | 6 | 2
+What is x if 2x=10? | 4 | 5 | 6 | 10 | 2"></textarea>
+<p style="font-size:12px;color:#555">Format: Question | Option1 | Option2 | Option3 | Option4 | Correct Option Number (1-4)</p>
+<button class="btn btn-blue" style="width:100%" onclick="saveQuiz()">Publish Quiz ✅</button>
+
+<h4 style="margin-top:16px">All Quizzes You Set</h4>
+<div id="allQuizzes"></div>
 <h3 style="margin-top:20px">All Students</h3>
 <div id="allStudents"></div>
 <h3 style="margin-top:20px">📊 All Quiz Results — Marks + Workings + Webcam</h3>
@@ -193,7 +193,6 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <div class="card"><h3>📍 Location</h3><p>Empangeni / UNIZULU — In Person<br>Online — All of South Africa</p></div>
 </div>
 </section>
-
 <footer>
 <img src="logo.jpg" style="width:80px;height:80px;border-radius:50%;background:white"><p style="margin-top:10px"><b>SciMath Academy</b> • A ModelForge Hub Company</p>
 <p>© 2026 SciMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p>
@@ -206,6 +205,9 @@ function getMats(){return JSON.parse(localStorage.getItem('scimath_mats')||'[]')
 function saveMats(m){localStorage.setItem('scimath_mats',JSON.stringify(m))}
 function getResults(){return JSON.parse(localStorage.getItem('scimath_results')||'[]')}
 function saveResults(r){localStorage.setItem('scimath_results',JSON.stringify(r))}
+function getQuizzes(){return JSON.parse(localStorage.getItem('scimath_quizzes')||'[]')}
+function saveQuizzes(q){localStorage.setItem('scimath_quizzes',JSON.stringify(q))}
+
 function showTab(t){
 document.getElementById('loginForm').classList.toggle('hidden',t!=='login');
 document.getElementById('signupForm').classList.toggle('hidden',t!=='signup');
@@ -252,19 +254,42 @@ let mats=getMats().filter(m=> u.plan==='Combo' || m.subject==='Combo' || m.subje
 let html=''; if(mats.length===0) html='<p>No materials yet for your plan. WhatsApp us if you paid.</p>';
 mats.forEach(m=>{html+='<div class="mat"><b>'+m.title+'</b><br><small>'+m.subject+' • '+m.date+'</small><br><a href="'+m.link+'" target="_blank">📥 Open Material →</a></div>'});
 document.getElementById('materialsList').innerHTML=html;
+renderMyQuizList(u);
 renderMyResults(u.email);
 }
 function renderMyResults(email){
 let res=getResults().filter(r=>r.email===email);
-let h='<h4 style="margin-top:10px">🏆 My Marks</h4>'; if(res.length===0) h+='<p style="font-size:13px">No tests yet. Take a quiz above!</p>';
-res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅ Uploaded':'❌ Missing')+' • Webcam: '+(r.hasWebcam?'✅ Verified':'❌ No')+'</small><br><a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text='+encodeURIComponent('Hi SciMath! I did '+r.quiz+' and got '+r.score+'/'+r.total+' ('+r.percent+'%). Here is my proof.')+'">Send Result on WhatsApp</a></div>'});
+let h='<h4 style="margin-top:14px">🏆 My Marks</h4>'; if(res.length===0) h+='<p style="font-size:13px">No tests yet. Take a quiz above!</p>';
+res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅ Uploaded':'❌ Missing / Not Required')+' • Webcam: '+(r.hasWebcam?'✅ Verified':'❌ No / Not Required')+'</small><br><a class="btn btn-gold btn-small" href="https://wa.me/27751440409?text='+encodeURIComponent('Hi SciMath! I did '+r.quiz+' and got '+r.score+'/'+r.total+' ('+r.percent+'%).')+'">Send Result on WhatsApp</a></div>'});
 document.getElementById('myResults').innerHTML=h;
+}
+function renderMyQuizList(u){
+let quizzes=getQuizzes().filter(q=>q.grade===u.grade);
+let h='';
+if(quizzes.length===0){
+h='<p style="font-size:13px">No teacher-set quiz yet for '+u.grade+'. Use the default quiz below.</p>';
+h+='<button class="btn btn-blue btn-small" onclick="startDefaultQuiz(\''+u.grade+'\')">Take Default '+u.grade+' Quiz (10 mins)</button>';
+} else {
+quizzes.forEach((q,i)=>{
+let all=getQuizzes(); let realIndex=all.indexOf(q);
+let expired=q.deadline && new Date(q.deadline) < new Date();
+let dl=q.deadline? new Date(q.deadline).toLocaleString() : 'No deadline';
+h+='<div class="mat"><b>'+q.title+'</b> — '+q.grade+' '+q.subject+'<br><small>⏱ '+q.time+' mins • 📅 Deadline: '+dl+' • ❓ '+q.questions.length+' Qs • 📷 Webcam: '+(q.needCam?'Required':'Not Required')+' • 📝 Workings: '+(q.needWork?'Required':'Not Required')+' • Status: '+(q.active?(expired?'🔴 CLOSED - Deadline Passed':'🟢 OPEN'):'⏸️ Paused by Teacher')+'</small><br>';
+if(q.active && !expired) h+='<button class="btn btn-green btn-small" onclick="startAdminQuiz('+realIndex+')">Start Quiz →</button>';
+else if(expired) h+='<button class="btn btn-grey btn-small" disabled>Closed</button>';
+else h+='<button class="btn btn-grey btn-small" disabled>Paused</button>';
+h+='</div>';
+});
+}
+document.getElementById('myQuizList').innerHTML=h;
 }
 function showAdmin(){
 document.getElementById('authBox').classList.add('hidden');
 document.getElementById('adminBox').classList.remove('hidden');
 let users=getUsers(); let sHtml=''; users.forEach((u,i)=>{sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.active?'Active':'Pending')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button></div>'});
 document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';
+let qs=getQuizzes(); let qHtml=''; qs.forEach((qq,i)=>{let dl=qq.deadline? new Date(qq.deadline).toLocaleString() : 'No deadline'; let expired=qq.deadline && new Date(qq.deadline)<new Date(); qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+'<br><small>⏱ '+qq.time+' mins • 📅 '+dl+' • ❓ '+qq.questions.length+' Qs • 📷 '+(qq.needCam?'ON':'OFF')+' • 📝 '+(qq.needWork?'ON':'OFF')+' • '+(qq.active?(expired?'🔴 Expired':'🟢 Active'):'⏸️ Paused')+'</small><br><button onclick="toggleQuiz('+i+')">'+(qq.active?'Pause':'Activate')+'</button> <button onclick="delQuiz('+i+')">Delete Quiz</button></div>';});
+document.getElementById('allQuizzes').innerHTML=qHtml||'No quizzes set yet. Create one above.';
 let res=getResults(); let rHtml=''; res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+' ('+r.email+')</b><br>'+r.quiz+' — <b>'+r.score+'/'+r.total+' = '+r.percent+'%</b><br><small>'+r.date+' • Workings: '+(r.hasWorkings?'✅':'❌')+' • Webcam: '+(r.hasWebcam?'✅':'❌')+'</small><br>'+(r.webcamImg?'<img src="'+r.webcamImg+'" style="width:90px;border-radius:8px"> ':'')+(r.workingsImg?'<img src="'+r.workingsImg+'" style="width:90px;border-radius:8px">':'')+'</div>'});
 document.getElementById('allResults').innerHTML=rHtml||'No quiz results yet.';
 let mats=getMats(); let mHtml=''; mats.forEach((m,i)=>{mHtml+='<div class="mat"><b>'+m.title+'</b> — '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br><a href="'+m.link+'" target="_blank">Open</a></div>'});
@@ -280,58 +305,69 @@ document.getElementById('matTitle').value=''; document.getElementById('matLink')
 }
 function logout(){localStorage.removeItem('scmath_current'); if(window.webcamStream){window.webcamStream.getTracks().forEach(t=>t.stop())} document.getElementById('authBox').classList.remove('hidden'); document.getElementById('dashBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden');}
 
-// --- QUIZ SYSTEM ---
+function saveQuiz(){
+let title=document.getElementById('qTitle').value.trim();
+let grade=document.getElementById('qGrade').value;
+let subject=document.getElementById('qSubject').value;
+let time=parseInt(document.getElementById('qTime').value)||30;
+let deadline=document.getElementById('qDeadline').value;
+let needCam=document.getElementById('qWebcam').checked;
+let needWork=document.getElementById('qWorkings').checked;
+let active=document.getElementById('qActive').checked;
+let lines=document.getElementById('qQuestions').value.trim().split('\n');
+if(!title||!lines[0]){alert('Add title + at least 1 question');return}
+let questions=[];
+for(let line of lines){let parts=line.split('|').map(s=>s.trim()); if(parts.length<6) continue; questions.push({q:parts[0],opts:[parts[1],parts[2],parts[3],parts[4]],a:parseInt(parts[5])-1});}
+if(questions.length===0){alert('Check question format: Question | A | B | C | D | Correct Number');return}
+let quizzes=getQuizzes();
+quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active,questions,date:new Date().toLocaleString()});
+saveQuizzes(quizzes);
+alert('Quiz Published! Students in '+grade+' can now see it.');
+document.getElementById('qTitle').value=''; document.getElementById('qQuestions').value='';
+showAdmin();
+}
+function toggleQuiz(i){let q=getQuizzes(); q[i].active=!q[i].active; saveQuizzes(q); showAdmin();}
+function delQuiz(i){if(!confirm('Delete this quiz?'))return; let q=getQuizzes(); q.splice(i,1); saveQuizzes(q); showAdmin();}
+
 const QUIZZES={
-"Grade 10":[
-{q:"Solve: 2x + 6 = 14",opts:["x=3","x=4","x=5","x=8"],a:1},
-{q:"What is 3² + 4² ?",opts:["12","25","16","49"],a:1},
-{q:"Simplify: 2(x+3)",opts:["2x+3","2x+6","x+6","2x+5"],a:1},
-{q:"Speed = Distance / ?",opts:["Time","Mass","Force","Energy"],a:0},
-{q:"What is the value of 5! ? (factorial)",opts:["25","60","120","100"],a:2}],
-"Grade 11":[
-{q:"Solve: x² - 9 = 0, x = ?",opts:["±3","3 only","9","±9"],a:0},
-{q:"sin(90°) = ?",opts:["0","1","-1","0.5"],a:1},
-{q:"What is the gradient of y = 2x + 1 ?",opts:["1","2","0","-2"],a:1},
-{q:"Force = Mass × ?",opts:["Velocity","Acceleration","Distance","Time"],a:1},
-{q:"log 100 = ?",opts:["1","2","10","100"],a:1}],
-"Grade 12":[
-{q:"Derivative of x² is ?",opts:["x","2x","x²","2"],a:1},
-{q:"Solve: 2^x = 8, x = ?",opts:["2","3","4","8"],a:1},
-{q:"cos²θ + sin²θ = ?",opts:["0","1","2","-1"],a:1},
-{q:"Kinetic Energy = ½mv². If v doubles, KE ?",opts:["Doubles","Triples","4x","Same"],a:2},
-{q:"Integral of 2x dx = ?",opts:["x² + C","2x² + C","x + C","2 + C"],a:0}],
-"University":[
-{q:"Derivative of e^x is ?",opts:["e^x","x e^x","0","1"],a:0},
-{q:"Limit of sin(x)/x as x→0 is ?",opts:["0","1","∞","-1"],a:1},
-{q:"∫ 1/x dx = ?",opts:["ln|x|+C","x+C","1/x²","e^x"],a:0},
-{q:"Vector (3,4) magnitude = ?",opts:["5","7","12","25"],a:0},
-{q:"d/dx (ln x) = ?",opts:["1/x","x","e^x","ln x"],a:0}],
-"Olympiad":[
-{q:"Next number: 2, 6, 12, 20, ?",opts:["28","30","32","26"],a:1},
-{q:"How many 3-digit numbers use digits 1,2,3 once each?",opts:["3","6","9","12"],a:1},
-{q:"If a+b=5 and ab=6, a²+b² = ?",opts:["13","19","25","11"],a:0},
-{q:"Sum of angles in triangle = ?",opts:["90°","180°","360°","270°"],a:1},
-{q:"What is 1+2+...+10 ?",opts:["50","55","45","60"],a:1}]
+"Grade 10":[{q:"Solve: 2x + 6 = 14",opts:["x=3","x=4","x=5","x=8"],a:1},{q:"What is 3² + 4² ?",opts:["12","25","16","49"],a:1},{q:"Simplify: 2(x+3)",opts:["2x+3","2x+6","x+6","2x+5"],a:1},{q:"Speed = Distance / ?",opts:["Time","Mass","Force","Energy"],a:0},{q:"What is 5! ?",opts:["25","60","120","100"],a:2}],
+"Grade 11":[{q:"Solve: x² - 9 = 0, x = ?",opts:["±3","3 only","9","±9"],a:0},{q:"sin(90°) = ?",opts:["0","1","-1","0.5"],a:1},{q:"Gradient of y = 2x + 1 ?",opts:["1","2","0","-2"],a:1},{q:"Force = Mass × ?",opts:["Velocity","Acceleration","Distance","Time"],a:1},{q:"log 100 = ?",opts:["1","2","10","100"],a:1}],
+"Grade 12":[{q:"Derivative of x² is ?",opts:["x","2x","x²","2"],a:1},{q:"Solve: 2^x = 8, x = ?",opts:["2","3","4","8"],a:1},{q:"cos²θ + sin²θ = ?",opts:["0","1","2","-1"],a:1},{q:"KE = ½mv². If v doubles, KE ?",opts:["Doubles","Triples","4x","Same"],a:2},{q:"Integral of 2x dx = ?",opts:["x² + C","2x² + C","x + C","2 + C"],a:0}],
+"University":[{q:"Derivative of e^x is ?",opts:["e^x","x e^x","0","1"],a:0},{q:"Limit sin(x)/x as x→0 ?",opts:["0","1","∞","-1"],a:1},{q:"∫ 1/x dx = ?",opts:["ln|x|+C","x+C","1/x²","e^x"],a:0},{q:"Vector (3,4) magnitude = ?",opts:["5","7","12","25"],a:0},{q:"d/dx (ln x) = ?",opts:["1/x","x","e^x","ln x"],a:0}],
+"Olympiad":[{q:"Next: 2, 6, 12, 20, ?",opts:["28","30","32","26"],a:1},{q:"3-digit numbers using 1,2,3 once each?",opts:["3","6","9","12"],a:1},{q:"If a+b=5 and ab=6, a²+b² = ?",opts:["13","19","25","11"],a:0},{q:"Sum of angles in triangle = ?",opts:["90°","180°","360°","270°"],a:1},{q:"1+2+...+10 = ?",opts:["50","55","45","60"],a:1}]
 };
-let currentQuiz=null, currentQuestions=[], quizTimerInt=null, timeLeft=600, webcamVerified=false, webcamImgData="", workingsImgData="";
+let currentQuiz=null, currentQuizObj=null, currentQuestions=[], quizTimerInt=null, timeLeft=600, webcamVerified=false, webcamImgData="", workingsImgData="";
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
-function startQuiz(grade){
-currentQuiz=grade; currentQuestions=shuffle([...QUIZZES[grade]].map(q=>({...q,opts:shuffle([...q.opts])}))); // Note: options shuffled, answer index needs remap - we fix below
-// Rebuild correctly: shuffle options but keep correct value
-currentQuestions=QUIZZES[grade].map(q=>{let correct=q.opts[q.a]; let opts=shuffle([...q.opts]); return {q:q.q,opts:opts,a:opts.indexOf(correct)}});
+function openQuiz(quizObj, displayName){
+currentQuiz=displayName; currentQuizObj=quizObj;
+let raw=quizObj.questions;
+currentQuestions=raw.map(q=>{let correct=q.opts[q.a]; let opts=shuffle([...q.opts]); return {q:q.q,opts:opts,a:opts.indexOf(correct)}});
 currentQuestions=shuffle(currentQuestions);
-webcamVerified=false; webcamImgData=""; workingsImgData=""; timeLeft=600;
+webcamVerified=!quizObj.needCam; webcamImgData=""; workingsImgData=""; timeLeft=(quizObj.time||10)*60;
 document.getElementById('quizBox').classList.remove('hidden');
-document.getElementById('quizTitle').innerText=grade+' Quiz — 5 Questions, 10 Mins';
-document.getElementById('quizStatus').innerText='Webcam: Not Verified — Allow Camera First!';
+document.getElementById('quizTitle').innerText=displayName+' — '+currentQuestions.length+' Questions, '+quizObj.time+' Mins';
+document.getElementById('quizStatus').innerText=quizObj.needCam?'Webcam: Not Verified — Allow Camera First!':'Webcam: Not Required';
+document.getElementById('webcamSection').style.display=quizObj.needCam?'block':'none';
+document.getElementById('workingsSection').style.display=quizObj.needWork?'block':'none';
+document.getElementById('workingsNote').innerText=quizObj.needWork?'No workings photo = 0 marks.':'Workings optional for this quiz.';
+document.getElementById('quizDeadlineText').innerText=quizObj.deadline?('Deadline: '+new Date(quizObj.deadline).toLocaleString()):'No deadline';
 document.getElementById('webcamPreview').innerHTML=''; document.getElementById('workingsPreview').innerHTML=''; document.getElementById('workingsFile').value='';
 let qh=''; currentQuestions.forEach((qq,i)=>{qh+='<div class="qbox"><b>Q'+(i+1)+'. '+qq.q+'</b>'; qq.opts.forEach((o,oi)=>{qh+='<label><input type="radio" name="q'+i+'" value="'+oi+'"> '+o+'</label>'}); qh+='</div>'});
 document.getElementById('quizQuestions').innerHTML=qh;
-clearInterval(quizTimerInt); quizTimerInt=setInterval(()=>{timeLeft--; let m=Math.floor(timeLeft/60), s=timeLeft%60; document.getElementById('quizTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s); if(timeLeft<=0){clearInterval(quizTimerInt); alert('Time up! Submitting automatically.'); submitQuiz();}},1000);
+clearInterval(quizTimerInt);
+function tick(){let m=Math.floor(timeLeft/60), s=timeLeft%60; document.getElementById('quizTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s); if(timeLeft<=0){clearInterval(quizTimerInt); alert('Time up! Submitting automatically.'); submitQuiz();} timeLeft--;}
+tick(); quizTimerInt=setInterval(tick,1000);
 document.getElementById('quizBox').scrollIntoView({behavior:'smooth'});
 }
+function startAdminQuiz(index){
+let q=getQuizzes()[index]; if(!q) return;
+if(q.deadline && new Date(q.deadline)<new Date()){alert('This quiz is closed — deadline passed.');return}
+if(!q.active){alert('This quiz is paused by teacher.');return}
+openQuiz({questions:q.questions,time:q.time,deadline:q.deadline,needCam:q.needCam,needWork:q.needWork}, q.title);
+}
+function startDefaultQuiz(grade){openQuiz({questions:QUIZZES[grade],time:10,deadline:'',needCam:true,needWork:true}, grade+' Quiz (Default)');}
 async function startWebcam(){
-try{let stream=await navigator.mediaDevices.getUserMedia({video:true}); window.webcamStream=stream; document.getElementById('webcamVideo').srcObject=stream; document.getElementById('webcamMsg').innerText='Camera ON — Now click Capture My Photo.';}catch(e){document.getElementById('webcamMsg').innerText='Camera blocked. Please Allow Camera in browser to start quiz.';}
+try{let stream=await navigator.mediaDevices.getUserMedia({video:true}); window.webcamStream=stream; document.getElementById('webcamVideo').srcObject=stream; document.getElementById('webcamMsg').innerText='Camera ON — Now click Capture My Photo.';}catch(e){document.getElementById('webcamMsg').innerText='Camera blocked. Please Allow Camera in browser.';}
 }
 function capturePhoto(){
 let v=document.getElementById('webcamVideo'); if(!v.srcObject){document.getElementById('webcamMsg').innerText='Click Allow Camera first!';return}
@@ -342,18 +378,18 @@ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=e=>{workin
 }
 function cancelQuiz(){clearInterval(quizTimerInt); if(window.webcamStream) window.webcamStream.getTracks().forEach(t=>t.stop()); document.getElementById('quizBox').classList.add('hidden');}
 function submitQuiz(){
-if(!webcamVerified){alert('⚠️ You must Allow Camera + Capture Photo first! No webcam = No marks.');return}
-if(!workingsImgData){alert('⚠️ You must Upload Workings Photo! No workings = 0 marks. This stops copying.');return}
+if(currentQuizObj && currentQuizObj.needCam && !webcamVerified){alert('⚠️ You must Allow Camera + Capture Photo first!');return}
+if(currentQuizObj && currentQuizObj.needWork && !workingsImgData){alert('⚠️ You must Upload Workings Photo! No workings = 0 marks.');return}
 let score=0; currentQuestions.forEach((qq,i)=>{let sel=document.querySelector('input[name="q'+i+'"]:checked'); if(sel && parseInt(sel.value)===qq.a) score++;});
 clearInterval(quizTimerInt); if(window.webcamStream) window.webcamStream.getTracks().forEach(t=>t.stop());
 let email=localStorage.getItem('scmath_current'); let users=getUsers(); let u=users.find(x=>x.email===email) || {name:'Student',email:email};
 let percent=Math.round(score/currentQuestions.length*100);
-let res=getResults(); res.push({name:u.name,email:email,quiz:currentQuiz+' Quiz',score:score,total:currentQuestions.length,percent:percent,date:new Date().toLocaleString(),hasWorkings:true,hasWebcam:true,webcamImg:webcamImgData,workingsImg:workingsImgData}); saveResults(res);
+let res=getResults(); res.push({name:u.name,email:email,quiz:currentQuiz,score:score,total:currentQuestions.length,percent:percent,date:new Date().toLocaleString(),hasWorkings:!!workingsImgData,hasWebcam:!!webcamImgData,webcamImg:webcamImgData,workingsImg:workingsImgData}); saveResults(res);
 document.getElementById('quizBox').classList.add('hidden');
-alert('✅ Submitted! Your mark: '+score+'/'+currentQuestions.length+' = '+percent+'%\nWorkings: ✅ Uploaded\nWebcam: ✅ Verified\nCheck My Marks below!');
+alert('✅ Submitted! Your mark: '+score+'/'+currentQuestions.length+' = '+percent+'%');
 renderMyResults(email);
+let cu=getUsers().find(x=>x.email===email); if(cu) renderMyQuizList(cu);
 }
-// Auto-login
 let cur=localStorage.getItem('scmath_current');
 if(cur==='ADMIN') showAdmin();
 else if(cur){let u=getUsers().find(x=>x.email===cur); if(u) showDashboard(u);}
