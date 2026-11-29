@@ -8,6 +8,7 @@
 <meta name="description" content="SciMath Academy - Where Maths Finally Clicks.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b2f9e">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
 body{background:#f6f8ff;color:#0a1a4a}
@@ -65,22 +66,15 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <div id="studentPortalSection">
   <div class="tabs"><button id="tabLogin" class="active" onclick="showTab('login')">Login</button><button id="tabSignup" onclick="showTab('signup')">Create Account</button></div>
   <p style="font-size:12px;text-align:center;color:#64748b;margin-bottom:12px">Students only here. Staff use links in footer.</p>
-  <div id="loginForm"><input id="loginEmail" type="email" placeholder="Email address"><input id="loginPass" type="password" placeholder="Password"><button class="btn btn-blue" style="width:100%" onclick="login()">Login →</button><p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false;">Forgot Password? Click to Reset</a></p><p id="loginMsg" style="margin-top:10px;font-size:14px;color:red"></p><div id="forgotBox" class="hidden" style="background:#fff3c4;padding:14px;border-radius:12px;margin-top:12px"><b>🔑 Reset Password</b><p style="font-size:13px;margin:6px 0">Enter your email, then your new password.</p><input id="forgotEmail" type="email" placeholder="Your registered email"><input id="forgotNewPass" type="password" placeholder="New Password (min 4 chars)"><button class="btn btn-blue" style="width:100%" onclick="resetPassword()">Reset Password</button><p id="forgotMsg" style="font-size:14px;margin-top:8px"></p></div></div>
-  <div id="signupForm" class="hidden"><input id="suName" placeholder="Full Name"><input id="suEmail" type="email" placeholder="Email address"><input id="suPass" type="password" placeholder="Create Password (min 4 chars)"><select id="suGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="suPlan"><option value="Maths">Maths Only - R250</option><option value="Physics">Physics Only - R250 (Physical Sciences)</option><option value="Combo">Combo Maths + Physics - R450</option></select><button class="btn btn-blue" style="width:100%" onclick="signup()">Create Account & Join</button><p style="font-size:13px;margin-top:10px">After signup, PayShap to 075 144 0409 or WhatsApp for EFT details to get activated.</p><p id="signupMsg" style="margin-top:10px;font-size:14px;color:green"></p></div>
+  <div id="loginForm"><input id="loginEmail" type="email" placeholder="Email address"><input id="loginPass" type="password" placeholder="Password"><button class="btn btn-blue" style="width:100%" onclick="login()">Login →</button><p style="text-align:center;margin-top:10px"><a href="#" onclick="showForgot();return false;">Forgot Password? Click to Reset</a></p><p id="loginMsg" style="margin-top:10px;font-size:14px;color:red"></p><div id="forgotBox" class="hidden" style="background:#fff3c4;padding:14px;border-radius:12px;margin-top:12px"><b>🔑 Reset Password</b><p style="font-size:13px;margin:6px 0">Enter your registered email to receive a reset link.</p><input id="forgotEmail" type="email" placeholder="Your registered email"><button class="btn btn-blue" style="width:100%" onclick="resetPassword()">Send Reset Link</button><p id="forgotMsg" style="font-size:14px;margin-top:8px"></p></div></div>
+  <div id="signupForm" class="hidden"><input id="suName" placeholder="Full Name"><input id="suEmail" type="email" placeholder="Email address"><input id="suPass" type="password" placeholder="Create Password (min 6 chars)"><select id="suGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="suPlan"><option value="Maths">Maths Only - R250</option><option value="Physics">Physics Only - R250 (Physical Sciences)</option><option value="Combo">Combo Maths + Physics - R450</option></select><button class="btn btn-blue" style="width:100%" onclick="signup()">Create Account & Join</button><p style="font-size:13px;margin-top:10px">After signup, PayShap to 075 144 0409 or WhatsApp for EFT details to get activated.</p><p id="signupMsg" style="margin-top:10px;font-size:14px;color:green"></p></div>
 </div>
 
 <!-- ADMIN PORTAL SECTION (ISOLATED) -->
 <div id="adminPortalSection" class="hidden">
-  <div id="adminGateBox" style="background:#fee2e2;padding:16px;border-radius:12px">
-    <h3 style="margin-bottom:6px;color:#991b1b">🔐 Admin Gate</h3>
-    <p style="font-size:13px;color:#7f1d1d;margin-bottom:10px">Restricted area. Enter the Admin Gate password to access Admin login.</p>
-    <input id="adminGatePass" type="password" placeholder="Admin Gate Password">
-    <button class="btn btn-blue" style="width:100%" onclick="unlockAdminGate()">Unlock Admin</button>
-    <p id="adminGateMsg" style="margin-top:8px;font-size:13px;font-weight:bold"></p>
-  </div>
-  <div id="adminForm" class="hidden" style="margin-top:16px;padding-top:16px;border-top:1px solid #e2e8f0">
+  <div id="adminForm">
     <h3 style="margin-bottom:10px">👨‍🏫 Admin Login</h3>
-    <input id="adminEmail" placeholder="Admin Email - admin@scmath.co.za">
+    <input id="adminEmail" type="email" placeholder="Admin Email">
     <input id="adminPass" type="password" placeholder="Admin Password">
     <button class="btn btn-blue" style="width:100%" onclick="adminLogin()">Login as Admin</button>
     <p id="adminMsg" style="margin-top:10px;font-size:14px;color:red"></p>
@@ -90,14 +84,7 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 
 <!-- TEACHER / TUTOR PORTAL SECTION (ISOLATED) -->
 <div id="teacherPortalSection" class="hidden">
-  <div id="teacherGateBox" style="background:#fff3c4;padding:16px;border-radius:12px">
-    <h3 style="margin-bottom:6px;color:#7a5b00">🔐 Teacher / Tutor Gate</h3>
-    <p style="font-size:13px;color:#7a5b00;margin-bottom:10px">Restricted area. Enter the Teacher Gate password to continue.</p>
-    <input id="teacherGatePass" type="password" placeholder="Teacher Gate Password">
-    <button class="btn btn-blue" style="width:100%" onclick="unlockTeacherGate()">Unlock Teacher</button>
-    <p id="teacherGateMsg" style="margin-top:8px;font-size:13px;font-weight:bold"></p>
-  </div>
-  <div id="teacherForm" class="hidden" style="margin-top:16px;padding-top:16px;border-top:1px solid #e2e8f0">
+  <div id="teacherForm">
     <h3 style="margin-bottom:6px">👩‍🏫 Teacher / Tutor</h3>
     <p style="font-size:13px;color:#64748b;margin-bottom:10px">Tutors need a Passkey from Admin to register. Then tick what you teach.</p>
     <input id="teacherEmail" type="email" placeholder="Tutor Email">
@@ -109,7 +96,7 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
       <b>Create Tutor Account</b>
       <input id="tName" placeholder="Full Name" style="margin-top:10px">
       <input id="tEmail" type="email" placeholder="Email">
-      <input id="tPass" type="password" placeholder="Create Password (min 4 chars)">
+      <input id="tPass" type="password" placeholder="Create Password (min 6 chars)">
       <input id="tPasskey" placeholder="Tutor Passkey from Admin">
       <p style="font-size:13px;font-weight:bold;margin:8px 0">What do you teach? Tick all that apply:</p>
       <div class="teach-grid" id="tTeachGrid"></div>
@@ -146,7 +133,7 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <h3 style="margin-top:16px">🌐 Published Results On Website</h3><div id="publishedMarks"></div>
 <h3 style="margin-top:20px">📝 Typed Quiz Answers To Mark</h3><div id="adminTypedAnswers"></div>
 <h4 style="margin-top:18px">All Quizzes You Set</h4><div id="allQuizzes"></div>
-<h3 style="margin-top:20px">All Students — Filter</h3><div style="display:flex;gap:8px"><select id="filterGrade"><option value="All">All Grades</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="filterSubject"><option value="All">All Subjects</option><option value="Maths">Maths</option><option value="Physics">Physical Sciences / Physics</option><option value="Combo">Combo</option></select></div><button class="btn btn-blue btn-small" style="margin-top:8px" onclick="showAdmin()">Filter Students</button><p id="filterCount" style="font-size:13px;margin-top:6px"></p><div id="allStudents"></div>
+<h3 style="margin-top:20px">All Students — Filter</h3><div style="display:flex;gap:8px"><select id="filterGrade"><option value="All">All Grades</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="filterSubject"><option value="All">All Subjects</option><option>Maths</option><option>Physics</option><option>Combo</option></select></div><button class="btn btn-blue btn-small" style="margin-top:8px" onclick="showAdmin()">Filter Students</button><p id="filterCount" style="font-size:13px;margin-top:6px"></p><div id="allStudents"></div>
 <h3 style="margin-top:20px">📊 All Quiz Results</h3><div id="allResults"></div><h3 style="margin-top:20px">All Materials</h3><div id="allMaterials"></div><button class="btn btn-grey" onclick="logout()">← Back to Website / Logout Admin</button>
 </div>
 
@@ -174,7 +161,25 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <footer id="mainFooter"><img src="logo.jpg" style="width:80px;height:80px;border-radius:50%;background:white"><p style="margin-top:10px"><b>SciMath Academy</b> • A ModelForge Hub Company</p><p>© 2026 SciMath Academy • Founder & CEO: Ntusani Mongwe • Empangeni, South Africa</p><p style="margin-top:14px;font-size:13px"><a href="#" onclick="openPortal('student');return false;" style="color:white">🎓 Student Portal</a> • <a href="#" onclick="openPortal('teacher');return false;" style="color:white">👩‍🏫 Tutor Portal</a> • <a href="#" onclick="openPortal('admin');return false;" style="color:white">🔐 Admin Portal</a></p></footer>
 
 <script>
-const ADMIN_GATE="ADMIN-SCIMATH-2026"; const TEACHER_GATE="TEACHER-SCIMATH-2026";
+const SUPABASE_URL="https://YOUR_SUPABASE_URL.supabase.co";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+let cache={
+  session:null,
+  profile:null,
+  users:[],
+  teachers:[],
+  mats:[],
+  quizzes:[],
+  results:[],
+  assignments:[],
+  submissions:[],
+  marksInbox:[],
+  publishedMarks:[],
+  tutorPasskey:"SCIMATH-TUTOR-2026"
+};
+
 function openPortal(which){
   document.getElementById('portal').scrollIntoView({behavior:'smooth'});
   document.getElementById('authBox').classList.remove('hidden');
@@ -182,117 +187,578 @@ function openPortal(which){
   document.getElementById('adminBox').classList.add('hidden');
   document.getElementById('teacherBox').classList.add('hidden');
 
-  // Strictly isolate Student, Admin, and Teacher/Tutor Portals
-  document.getElementById('studentPortalSection').classList.toggle('hidden', which !== 'student');
-  document.getElementById('adminPortalSection').classList.toggle('hidden', which !== 'admin');
-  document.getElementById('teacherPortalSection').classList.toggle('hidden', which !== 'teacher');
+  document.getElementById('studentPortalSection').classList.toggle('hidden',which!=='student');
+  document.getElementById('adminPortalSection').classList.toggle('hidden',which!=='admin');
+  document.getElementById('teacherPortalSection').classList.toggle('hidden',which!=='teacher');
 
   if(which==='admin'){
-    document.getElementById('portalHeader').innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">ADMIN PORTAL</div><h2 style="color:white">🔐 Admin Portal</h2><p class="sub" style="color:#dbe4ff">Admin only. Enter Admin Gate password to continue.</p>';
-    document.getElementById('adminGateBox').classList.remove('hidden');
-    document.getElementById('adminForm').classList.add('hidden');
-    document.getElementById('adminGatePass').value='';
-    document.getElementById('adminGateMsg').innerText='';
-  } else if(which==='teacher'){
-    document.getElementById('portalHeader').innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">TUTOR PORTAL</div><h2 style="color:white">👩‍🏫 Tutor Portal</h2><p class="sub" style="color:#dbe4ff">Tutors only. Enter Teacher Gate password to continue.</p>';
-    document.getElementById('teacherGateBox').classList.remove('hidden');
-    document.getElementById('teacherForm').classList.add('hidden');
-    document.getElementById('teacherGatePass').value='';
-    document.getElementById('teacherGateMsg').innerText='';
-  } else {
+    document.getElementById('portalHeader').innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">ADMIN PORTAL</div><h2 style="color:white">🔐 Admin Portal</h2><p class="sub" style="color:#dbe4ff">Admin only. Sign in with your Supabase Admin account.</p>';
+    document.getElementById('adminMsg').innerText='';
+  }else if(which==='teacher'){
+    document.getElementById('portalHeader').innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">TUTOR PORTAL</div><h2 style="color:white">👩‍🏫 Tutor Portal</h2><p class="sub" style="color:#dbe4ff">Tutors only. Sign in or register with your Admin Passkey.</p>';
+    document.getElementById('teacherMsg').innerText='';
+  }else{
     document.getElementById('portalHeader').innerHTML='<div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#ffc93c">STUDENT PORTAL</div><h2 style="color:white">🎓 Student Portal</h2><p class="sub" style="color:#dbe4ff">Login to access notes, quizzes, marks & videos. Only your subjects show.</p>';
     showTab('login');
   }
 }
-function showGate(which){openPortal(which)}
-function unlockAdminGate(){if(document.getElementById('adminGatePass').value===ADMIN_GATE){document.getElementById('adminForm').classList.remove('hidden');document.getElementById('adminGateMsg').innerText='✅ Unlocked';document.getElementById('adminGateMsg').style.color='green';}else{document.getElementById('adminGateMsg').innerText='❌ Wrong Gate Password';document.getElementById('adminGateMsg').style.color='red';}}
-function unlockTeacherGate(){if(document.getElementById('teacherGatePass').value===TEACHER_GATE){document.getElementById('teacherForm').classList.remove('hidden');document.getElementById('teacherGateMsg').innerText='✅ Unlocked';document.getElementById('teacherGateMsg').style.color='green';}else{document.getElementById('teacherGateMsg').innerText='❌ Wrong Gate Password';document.getElementById('teacherGateMsg').style.color='red';}}
-function getUsers(){return JSON.parse(localStorage.getItem('scimath_users')||'[]')}
-function saveUsers(u){localStorage.setItem('scimath_users',JSON.stringify(u))}
-function getMats(){return JSON.parse(localStorage.getItem('scimath_mats')||'[]')}
-function saveMats(m){localStorage.setItem('scimath_mats',JSON.stringify(m))}
-function getResults(){return JSON.parse(localStorage.getItem('scimath_results')||'[]')}
-function saveResults(r){localStorage.setItem('scimath_results',JSON.stringify(r))}
-function getQuizzes(){return JSON.parse(localStorage.getItem('scimath_quizzes')||'[]')}
-function saveQuizzes(q){localStorage.setItem('scimath_quizzes',JSON.stringify(q))}
-function getAssignments(){return JSON.parse(localStorage.getItem('scimath_assignments')||'[]')}
-function saveAssignments(a){localStorage.setItem('scimath_assignments',JSON.stringify(a))}
-function getSubmissions(){return JSON.parse(localStorage.getItem('scimath_submissions')||'[]')}
-function saveSubmissions(s){localStorage.setItem('scimath_submissions',JSON.stringify(s))}
-function getMarksInbox(){return JSON.parse(localStorage.getItem('scimath_marks_inbox')||'[]')}
-function getPublishedMarks(){return JSON.parse(localStorage.getItem('scimath_published_marks')||'[]')}
+
+function getUsers(){return cache.users}
+function getMats(){return cache.mats}
+function getResults(){return cache.results}
+function getQuizzes(){return cache.quizzes}
+function getAssignments(){return cache.assignments}
+function getSubmissions(){return cache.submissions}
+function getMarksInbox(){return cache.marksInbox}
+function getPublishedMarks(){return cache.publishedMarks}
+function getTeachers(){return cache.teachers}
+function getTutorPasskey(){return cache.tutorPasskey}
+
 function subjectMatchesQuiz(p,qs){if(qs==='Combo')return true;if(p==='Combo')return true;return qs===p;}
 function subjectMatchesMaterial(p,ms){if(ms==='Combo')return true;if(p==='Combo')return true;if(ms==='Olympiad')return p==='Combo';return ms===p;}
 function gradeMatches(g,sg){if(!g||g==='All Grades')return true;return g===sg;}
 function teacherMatches(t,g,s){if(!t.teaching||t.teaching.length===0)return true;return t.teaching.includes(g+'|'+s)||t.teaching.includes(g+'|Combo');}
-function teacherCanSet(t,g,s){if(!t||!t.teaching) return false; return t.teaching.includes(g+'|'+s)||t.teaching.includes(g+'|Combo');}
+function teacherCanSet(t,g,s){if(!t||!t.teaching)return false;return t.teaching.includes(g+'|'+s)||t.teaching.includes(g+'|Combo');}
 function buildTeachGrid(){let grades=['Grade 10','Grade 11','Grade 12','University','Olympiad'];let subjects=['Maths','Physics'];let h='';grades.forEach(g=>{subjects.forEach(s=>{h+='<label><input type="checkbox" class="teachChk" value="'+g+'|'+s+'"> '+g+' '+s+'</label>';});});document.getElementById('tTeachGrid').innerHTML=h;}
 buildTeachGrid();
 function getSelectedTeaching(){let a=[];document.querySelectorAll('.teachChk:checked').forEach(c=>a.push(c.value));return a;}
-function lockTeacherDropdowns(t){let grades=[...new Set(t.teaching.map(x=>x.split('|')[0]))];let subjects=[...new Set(t.teaching.map(x=>x.split('|')[1]))];['tqGrade','tAssGrade','tGoogleGrade'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=grades.map(g=>'<option>'+g+'</option>').join('');});['tqSubject','tAssSubject'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=subjects.map(s=>'<option>'+s+'</option>').join('');});['tMatGrade'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=grades.map(g=>'<option>'+g+'</option>').join('')+'<option>All Grades</option>';});}
+function lockTeacherDropdowns(t){let teaching=Array.isArray(t.teaching)&&t.teaching.length?t.teaching:['Grade 10|Maths'];let grades=[...new Set(teaching.map(x=>x.split('|')[0]))];let subjects=[...new Set(teaching.map(x=>x.split('|')[1]))];['tqGrade','tAssGrade','tGoogleGrade'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=grades.map(g=>'<option>'+g+'</option>').join('');});['tqSubject','tAssSubject'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=subjects.map(s=>'<option>'+s+'</option>').join('');});['tMatGrade'].forEach(id=>{let el=document.getElementById(id);if(el)el.innerHTML=grades.map(g=>'<option>'+g+'</option>').join('')+'<option>All Grades</option>';});}
 function showTab(t){document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('signupForm').classList.toggle('hidden',t!=='signup');document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('tabSignup').classList.toggle('active',t==='signup');}
 function showForgot(){document.getElementById('forgotBox').classList.remove('hidden')}
-function resetPassword(){let email=document.getElementById('forgotEmail').value.trim().toLowerCase(),np=document.getElementById('forgotNewPass').value;let users=getUsers();let u=users.find(x=>x.email===email);if(!u){document.getElementById('forgotMsg').innerText='No account with that email.';return}if(np.length<4){document.getElementById('forgotMsg').innerText='New password must be min 4 chars.';return}u.pass=np;saveUsers(users);document.getElementById('forgotMsg').innerText='Password reset! Now login.';document.getElementById('forgotMsg').style.color='green';}
-function signup(){let name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),pass=document.getElementById('suPass').value,grade=document.getElementById('suGrade').value,plan=document.getElementById('suPlan').value;if(!name||!email||pass.length<4){document.getElementById('signupMsg').innerText='Please fill all fields, password min 4 chars';return}let users=getUsers();if(users.find(u=>u.email===email)){document.getElementById('signupMsg').innerText='Account already exists. Please Login.';return}let price=plan==='Combo'?'R450':'R250';users.push({name,email,pass,grade,plan,price,active:false});saveUsers(users);fetch('https://formsubmit.co/ajax/modelforgehub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:'New SciMath Student: '+name,message:'Name: '+name+' | Email: '+email+' | Grade: '+grade+' | Plan: '+plan+' | Price: '+price})}).catch(()=>{});document.getElementById('signupMsg').innerText='Account created! Now Login. Pay '+price+' via PayShap & send proof.';showTab('login');}
-function deregisterMe(){if(!confirm('Are you sure you want to deregister? You will lose access.'))return;let email=localStorage.getItem('scmath_current');let users=getUsers();let u=users.find(x=>x.email===email);if(u){u.active=false;u.deregistered=true;u.deregisteredDate=new Date().toLocaleString();saveUsers(users);}alert('You have been deregistered. Contact 075 144 0409 to re-join.');logout();}
-function deregisterStudent(i){if(!confirm('Deregister this student?'))return;let u=getUsers();u[i].active=false;u[i].deregistered=true;saveUsers(u);showAdmin();}
+
+async function resetPassword(){
+  let email=document.getElementById('forgotEmail').value.trim().toLowerCase();
+  if(!email){document.getElementById('forgotMsg').innerText='Enter your registered email.';return;}
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});
+  if(error){document.getElementById('forgotMsg').innerText=error.message;return;}
+  document.getElementById('forgotMsg').innerText='Password reset link sent! Check your email.';
+  document.getElementById('forgotMsg').style.color='green';
+}
+
+async function signup(){
+  let name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),pass=document.getElementById('suPass').value,grade=document.getElementById('suGrade').value,plan=document.getElementById('suPlan').value;
+  if(!name||!email||pass.length<6){document.getElementById('signupMsg').innerText='Fill all fields, password min 6 chars.';document.getElementById('signupMsg').style.color='red';return;}
+  let price=plan==='Combo'?'R450':'R250';
+  const {data,error}=await sb.auth.signUp({email,password:pass});
+  if(error){document.getElementById('signupMsg').innerText=error.message;document.getElementById('signupMsg').style.color='red';return;}
+  if(data.user){
+    await sb.from('profiles').upsert({id:data.user.id,name,email,role:'student',grade,plan,price,active:false,deregistered:false,teaching:[]});
+  }
+  fetch('https://formsubmit.co/ajax/modelforgehub@gmail.com',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:'New SciMath Student: '+name,message:'Name: '+name+' | Email: '+email+' | Grade: '+grade+' | Plan: '+plan+' | Price: '+price})}).catch(()=>{});
+  document.getElementById('signupMsg').innerText='Account created! Confirm email if asked, then Login. Pay '+price+' & send proof.';
+  document.getElementById('signupMsg').style.color='green';
+  showTab('login');
+}
+
+async function deregisterMe(){
+  if(!confirm('Are you sure you want to deregister? You will lose access.'))return;
+  if(!cache.profile)return;
+  await sb.from('profiles').update({active:false,deregistered:true}).eq('id',cache.profile.id);
+  alert('You have been deregistered. Contact 075 144 0409 to re-join.');
+  logout();
+}
+
+async function deregisterStudent(i){
+  if(!confirm('Deregister this student?'))return;
+  let u=cache.users[i];
+  if(!u)return;
+  await sb.from('profiles').update({active:false,deregistered:true}).eq('id',u.id);
+  await syncAllData();
+  showAdmin();
+}
+
 function enterDashboardMode(){document.getElementById('mainSite').classList.add('hidden');document.getElementById('contact').classList.add('hidden');document.getElementById('mainFooter').classList.add('hidden');document.getElementById('portalHeader').classList.add('hidden');document.getElementById('portal').style.borderRadius='0';window.scrollTo(0,0);}
 function exitDashboardMode(){document.getElementById('mainSite').classList.remove('hidden');document.getElementById('contact').classList.remove('hidden');document.getElementById('mainFooter').classList.remove('hidden');document.getElementById('portalHeader').classList.remove('hidden');document.getElementById('portal').style.borderRadius='22px';}
-function login(){let email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;let u=getUsers().find(x=>x.email===email&&x.pass===pass);if(!u){document.getElementById('loginMsg').innerText='Wrong email or password.';return}if(u.deregistered){document.getElementById('loginMsg').innerText='You deregistered. Contact admin to re-join.';return}localStorage.setItem('scmath_current',email);showDashboard(u);}
-function adminLogin(){let e=document.getElementById('adminEmail').value.trim().toLowerCase(),p=document.getElementById('adminPass').value;if(e==='admin@scmath.co.za'&&p==='ScMath2026'){localStorage.setItem('scmath_current','ADMIN');showAdmin();}else{document.getElementById('adminMsg').innerText='Wrong admin login.'}}
-function showDashboard(u){enterDashboardMode();document.getElementById('authBox').classList.add('hidden');document.getElementById('dashBox').classList.remove('hidden');document.getElementById('welcomeText').innerText='Welcome, '+u.name+' 👋';document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'🔒 NOT ACTIVATED - Pay to Unlock');document.getElementById('mySubjectsLine').innerText='📚 You are studying: '+u.grade+' — '+(u.plan==='Combo'?'Maths + Physics (Combo)':u.plan==='Physics'?'Physical Sciences (Physics)':u.plan);document.getElementById('matTitleLabel').innerText=u.grade+' '+u.plan;document.getElementById('payText').innerText=u.active?'You are Active ✅ Thank you!':'Pay '+u.price+' via Whatsapp 075 144 0409. Send proof to activate. You cannot access Materials / Quizzes / Marks until activated.';renderMyAssignments(u);if(!u.active){document.getElementById('materialsList').innerHTML='<div class="mat locked">🔒 <b>LOCKED</b><br>Materials are locked until you pay and get activated. Send proof on WhatsApp above. You can still submit Assignments below.</div>';document.getElementById('myQuizList').innerHTML='<div class="mat locked">🔒 <b>Quizzes Locked</b><br>Pay '+u.price+' and get activated to write tests.</div>';document.getElementById('myResults').innerHTML='<div class="mat locked">🔒 Marks Locked — Activate to see your marks.</div>';return;}let mats=getMats().filter(m=> gradeMatches(m.grade,u.grade) && subjectMatchesMaterial(u.plan,m.subject));let html='';if(mats.length===0)html='<p style="font-size:13px">No materials yet for '+u.grade+' '+u.plan+'. Your teacher will upload soon.</p>';mats.forEach(m=>{let link=m.fileData?'<a class="btn btn-blue btn-small" href="'+m.fileData+'" download="'+(m.fileName||m.title)+'">📥 Download '+(m.fileName||m.title)+'</a>':(m.link?'<a class="btn btn-blue btn-small" href="'+m.link+'" target="_blank">📥 Open Material →</a>':'');html+='<div class="mat"><b>'+m.title+'</b><br><small>'+(m.grade||'')+' • '+m.subject+' • '+m.date+'</small><br>'+link+'</div>';});document.getElementById('materialsList').innerHTML=html;renderMyQuizList(u);renderMyResults(u.email);}
-function renderMyResults(email){let res=getResults().filter(r=>r.email===email);let h='';if(res.length===0)h+='<p style="font-size:13px">No marks yet. Take a quiz when your teacher sets one!</p>';res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for teacher to mark')+'<br><small>'+r.date+'</small></div>'});document.getElementById('myResults').innerHTML=h;}
-function renderMyQuizList(u){let quizzes=getQuizzes().filter(q=> q.grade===u.grade && subjectMatchesQuiz(u.plan,q.subject));let h='';if(quizzes.length===0){h='<p style="font-size:13px">No test set yet for '+u.grade+' '+u.plan+'. Your teacher will set one when you are assessed.</p>';}else{quizzes.forEach((q)=>{let all=getQuizzes();let realIndex=all.indexOf(q);let expired=q.deadline&&new Date(q.deadline)<new Date();let dl=q.deadline?new Date(q.deadline).toLocaleString():'No deadline';h+='<div class="mat"><b>'+q.title+'</b> — '+q.grade+' '+q.subject+'<br><small>⏱ '+q.time+' mins • 📅 Deadline: '+dl+' • ❓ '+q.questions.length+' Qs • ✍️ Type your answers</small><br><span class="pill '+(q.active&&!expired?'pill-green':expired?'pill-red':'pill-grey')+'">'+(q.active&&!expired?'🟢 OPEN':expired?'🔴 CLOSED':'⏸️ Paused')+'</span> ';if(q.active&&!expired)h+='<button class="btn btn-green btn-small" onclick="startAdminQuiz('+realIndex+')">Start Quiz →</button>';h+='</div>';});}document.getElementById('myQuizList').innerHTML=h;}
-function createAssignment(who){let title,grade,subject,deadline,instructions,fileInput;if(who==='ADMIN'){title=document.getElementById('assTitle').value.trim();grade=document.getElementById('assGrade').value;subject=document.getElementById('assSubject').value;deadline=document.getElementById('assDeadline').value;instructions=document.getElementById('assInstructions').value.trim();fileInput=document.getElementById('assFile');}else{title=document.getElementById('tAssTitle').value.trim();grade=document.getElementById('tAssGrade').value;subject=document.getElementById('tAssSubject').value;deadline=document.getElementById('tAssDeadline').value;instructions=document.getElementById('tAssInstructions').value.trim();fileInput=document.getElementById('tAssFile');let curT=getTeachers().find(x=>x.email===localStorage.getItem('scmath_current').replace('TEACHER:',''));if(!teacherCanSet(curT,grade,subject)){alert('❌ You do NOT teach '+grade+' '+subject);return;}}if(!title)return alert('Add assignment title');let file=fileInput.files[0];let saveOne=(fd,fn)=>{let a=getAssignments();a.push({title,grade,subject,deadline,instructions,fileData:fd||'',fileName:fn||'',date:new Date().toLocaleString(),by:who});saveAssignments(a);alert('Assignment created for '+grade+' '+subject+'!');let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}};if(file){let r=new FileReader();r.onload=e=>saveOne(e.target.result,file.name);r.readAsDataURL(file);}else saveOne('','');}
-function cancelAssignment(i){if(!confirm('Cancel this assignment? Students will no longer see it.'))return;let a=getAssignments();a.splice(i,1);saveAssignments(a);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
-function renderMyAssignments(u){let assigns=getAssignments().filter(a=>a.grade===u.grade && subjectMatchesQuiz(u.plan,a.subject));let subs=getSubmissions();let h='';if(assigns.length===0)h='<p style="font-size:13px">No assignments yet for '+u.grade+' '+u.plan+'.</p>';assigns.forEach((a)=>{let all=getAssignments();let idx=all.indexOf(a);let mySub=subs.find(s=>s.assignmentIdx===idx && s.email===u.email);let expired=a.deadline && new Date(a.deadline)<new Date();h+='<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+'<br><small>'+(a.instructions||'')+'<br>Deadline: '+(a.deadline?new Date(a.deadline).toLocaleString():'No deadline')+'</small><br>';if(a.fileData)h+='<a class="btn btn-blue btn-small" href="'+a.fileData+'" download="'+(a.fileName||'assignment')+'">📥 Download Assignment File</a><br>';if(mySub)h+='<p style="font-size:13px;color:green">✅ Submitted: '+(mySub.fileName||'File')+' on '+mySub.date+'</p><a class="btn btn-grey btn-small" href="'+mySub.fileData+'" download="'+mySub.fileName+'">View My Submission</a>';else if(expired)h+='<span class="pill pill-red">🔴 Closed</span>';else h+='<input type="file" id="subFile_'+idx+'" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><button class="btn btn-green btn-small" onclick="submitAssignment('+idx+')">Upload My Answer 📤</button>';h+='</div>';});document.getElementById('myAssignments').innerHTML=h;}
-function submitAssignment(idx){let input=document.getElementById('subFile_'+idx);let file=input.files[0];if(!file)return alert('Choose your answer file from your storage first');let r=new FileReader();r.onload=e=>{let email=localStorage.getItem('scmath_current');let users=getUsers();let u=users.find(x=>x.email===email)||{name:'Student',email:email};let s=getSubmissions();s.push({assignmentIdx:idx,assignmentTitle:getAssignments()[idx].title,name:u.name,email:email,grade:u.grade,plan:u.plan,fileData:e.target.result,fileName:file.name,date:new Date().toLocaleString()});saveSubmissions(s);alert('✅ Assignment Submitted! Your teacher will see it.');renderMyAssignments(u);};r.readAsDataURL(file);}
-function renderAllSubmissionsAdmin(){let subs=getSubmissions();let assigns=getAssignments();let h='';subs.forEach((s)=>{let a=assigns[s.assignmentIdx];h+='<div class="mat"><b>'+s.name+' ('+s.email+')</b> — '+s.grade+' '+s.plan+'<br>'+(a?a.title:'Assignment')+' — '+s.date+'<br><a class="btn btn-blue btn-small" href="'+s.fileData+'" download="'+s.fileName+'">📥 Download Submission</a></div>';});let el=document.getElementById('allSubmissionsAdmin');if(el)el.innerHTML=h||'No submissions yet.';let ah='';assigns.forEach((a,i)=>{ah+='<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+' <button onclick="cancelAssignment('+i+')">❌ Cancel</button></div>';});let el2=document.getElementById('allAssignmentsAdmin');if(el2)el2.innerHTML=ah||'No assignments yet.';}
-function teacherSendMark(){let name=document.getElementById('sendMarkStudent').value.trim();let quiz=document.getElementById('sendMarkQuiz').value.trim();let score=document.getElementById('sendMarkScore').value.trim();if(!name||!quiz||!score) return alert('Fill all 3 fields');let inbox=getMarksInbox();let curT=getTeachers().find(x=>x.email===localStorage.getItem('scmath_current').replace('TEACHER:',''));inbox.push({name,quiz,score,from:curT?curT.name:'Teacher',date:new Date().toLocaleString()});localStorage.setItem('scimath_marks_inbox',JSON.stringify(inbox));document.getElementById('sendMarkMsg').innerText='✅ Sent to Admin. Admin will approve to publish.';}
-function publishMark(i){let inbox=getMarksInbox();let pub=getPublishedMarks();let m=inbox.splice(i,1)[0];pub.push(m);localStorage.setItem('scimath_marks_inbox',JSON.stringify(inbox));localStorage.setItem('scimath_published_marks',JSON.stringify(pub));showAdmin();renderPublishedMarksOnSite();}
-function rejectMark(i){let inbox=getMarksInbox();inbox.splice(i,1);localStorage.setItem('scimath_marks_inbox',JSON.stringify(inbox));showAdmin();}
-function unpublishMark(i){let pub=getPublishedMarks();pub.splice(i,1);localStorage.setItem('scimath_published_marks',JSON.stringify(pub));showAdmin();renderPublishedMarksOnSite();}
-function renderPublishedMarksOnSite(){let pub=getPublishedMarks();let el=document.getElementById('resultsGrid');if(!el)return;if(pub.length===0)return;el.innerHTML='<div class="card" style="border:2px solid #ffc93c"><h3>⭐ Kweza — University Physics</h3><p>Went from confused to <b>5/5 on his first quiz in Week 1</b>.</p></div>'+pub.map(m=>'<div class="card"><h3>⭐ '+m.name+'</h3><p><b>'+m.quiz+'</b> — '+m.score+'</p><p style="font-size:12px;color:#555">By '+m.from+'</p></div>').join('');}
-function showAdmin(){enterDashboardMode();document.getElementById('authBox').classList.add('hidden');document.getElementById('adminBox').classList.remove('hidden');let users=getUsers();let fg=document.getElementById('filterGrade')?document.getElementById('filterGrade').value:'All';let fs=document.getElementById('filterSubject')?document.getElementById('filterSubject').value:'All';let filtered=users.filter(u=>(fg==='All'||u.grade===fg)&&(fs==='All'||u.plan===fs));let fc=document.getElementById('filterCount');if(fc)fc.innerText='Showing: '+filtered.length+' students — '+fg+' / '+fs;let sHtml='';filtered.forEach((u)=>{let i=users.indexOf(u);sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.deregistered?'DEREGISTERED ❌':u.active?'Active ✅':'Pending 🔒')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button> <button onclick="deregisterStudent('+i+')">Deregister</button></div>'});document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';let qs=getQuizzes();let qHtml='';qs.forEach((qq,i)=>{let dl=qq.deadline?new Date(qq.deadline).toLocaleString():'No deadline';let expired=qq.deadline&&new Date(qq.deadline)<new Date();qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+'<br><small>⏱ '+qq.time+' mins • 📅 '+dl+' • ❓ '+qq.questions.length+' Qs • ✍️ Typed</small><br><button onclick="toggleQuiz('+i+')">'+(qq.active?'Pause':'Activate')+'</button> <button onclick="delQuiz('+i+')">❌ Cancel Quiz</button></div>';});document.getElementById('allQuizzes').innerHTML=qHtml||'No quizzes set yet.';let res=getResults();let rHtml='';res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+' ('+r.email+')</b><br>'+r.quiz+' — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for marking')+'<br><small>'+r.date+'</small><br>'+(r.webcamImg?'<img src="'+r.webcamImg+'" style="width:90px;border-radius:8px"> ':'')+(r.workingsImg?'<img src="'+r.workingsImg+'" style="width:90px;border-radius:8px">':'')+'</div>'});document.getElementById('allResults').innerHTML=rHtml||'No quiz results yet.';let mats=getMats();let mHtml='';mats.forEach((m,i)=>{let dl=m.fileData?'<a href="'+m.fileData+'" download="'+(m.fileName||m.title)+'">Download File</a>':(m.link?'<a href="'+m.link+'" target="_blank">Open Link</a>':'');mHtml+='<div class="mat"><b>'+m.title+'</b> — '+(m.grade||'')+' '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br>'+dl+'</div>'});document.getElementById('allMaterials').innerHTML=mHtml||'No materials yet.';document.getElementById('tutorPasskeyInput').value=getTutorPasskey();let tutors=getTeachers();let tuHtml='';tutors.forEach((tt,i)=>{tuHtml+='<div class="mat">'+tt.name+' ('+tt.email+') — '+(tt.teaching?tt.teaching.join(', '):tt.subject)+' — '+(tt.active?'Active':'Paused')+' <button onclick="toggleTutor('+i+')">Pause/Activate</button> <button onclick="delTutor('+i+')">Remove</button></div>'});document.getElementById('allTutors').innerHTML=tuHtml||'No tutors yet.';renderAllSubmissionsAdmin();let inbox=getMarksInbox();document.getElementById('marksInbox').innerHTML=inbox.map((m,i)=>'<div class="mat"><b>'+m.name+'</b> — '+m.quiz+' — <b>'+m.score+'</b><br><small>From: '+m.from+' • '+m.date+'</small><br><button onclick="publishMark('+i+')">✅ Publish To Website</button> <button onclick="rejectMark('+i+')">❌ Remove</button></div>').join('')||'No marks sent yet.';let pub=getPublishedMarks();document.getElementById('publishedMarks').innerHTML=pub.map((m,i)=>'<div class="mat"><b>'+m.name+'</b> — '+m.quiz+' — '+m.score+' <button onclick="unpublishMark('+i+')">Remove From Website</button></div>').join('')||'Nothing published yet.';renderTypedAnswers('admin');}
-function renderTypedAnswers(who){let res=getResults().filter(r=>r.typedAnswers && !r.marked);let html='';res.forEach((r)=>{let all=getResults();let idx=all.indexOf(r);html+='<div class="mat"><b>'+r.name+'</b> — '+r.quiz+'<br>';r.typedAnswers.forEach((a,i)=>{html+='<p style="font-size:13px"><b>Q'+(i+1)+': '+(r.questions?r.questions[i].q:'')+'</b><br>Student typed: <i>'+(a||'(blank)')+'</i><br>Expected: '+(r.questions?r.questions[i].expected:'')+'</p>';});html+='<button class="btn btn-green btn-small" onclick="markTyped('+idx+',1)">Mark Correct ✅</button> <button class="btn btn-red btn-small" onclick="markTyped('+idx+',0)">Mark Wrong ❌</button></div>';});let el=document.getElementById(who==='admin'?'adminTypedAnswers':'teacherTypedAnswers');if(el)el.innerHTML=html||'No typed answers waiting.';}
-function markTyped(idx,correct){let res=getResults();let r=res[idx];r.marked=true;r.score=correct?r.total:0;r.total=r.total||r.typedAnswers.length;r.percent=correct?100:0;saveResults(res);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}alert('Marked!');}
-function toggleActive(i){let u=getUsers();u[i].active=!u[i].active;if(u[i].active)u[i].deregistered=false;saveUsers(u);showAdmin();}
-function delMat(i){let m=getMats();m.splice(i,1);saveMats(m);showAdmin();}
-function addMaterial(){let t=document.getElementById('matTitle').value.trim(),g=document.getElementById('matGrade').value,s=document.getElementById('matSubject').value,l=document.getElementById('matLink').value.trim();let file=document.getElementById('matFile').files[0];if(!t){alert('Add title');return}if(!file&&!l){alert('Choose a file OR paste a link');return}if(file){let r=new FileReader();r.onload=e=>{let m=getMats();m.push({title:t,grade:g,subject:s,link:l,fileData:e.target.result,fileName:file.name,date:new Date().toLocaleDateString()});saveMats(m);document.getElementById('matTitle').value='';document.getElementById('matLink').value='';document.getElementById('matFile').value='';document.getElementById('matMsg').innerText='✅ Uploaded!';showAdmin();};r.readAsDataURL(file);}else{let m=getMats();m.push({title:t,grade:g,subject:s,link:l,fileData:'',fileName:'',date:new Date().toLocaleDateString()});saveMats(m);alert('Uploaded!');showAdmin();}}
-function logout(){localStorage.removeItem('scmath_current');if(window.webcamStream){window.webcamStream.getTracks().forEach(t=>t.stop())}document.getElementById('authBox').classList.remove('hidden');document.getElementById('dashBox').classList.add('hidden');document.getElementById('adminBox').classList.add('hidden');document.getElementById('teacherBox').classList.add('hidden');exitDashboardMode();openPortal('student');renderPublishedMarksOnSite();window.scrollTo(0,0);}
+
+async function login(){
+  let email=document.getElementById('loginEmail').value.trim().toLowerCase(),pass=document.getElementById('loginPass').value;
+  document.getElementById('loginMsg').innerText='';
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){document.getElementById('loginMsg').innerText=error.message;return;}
+  const {data:prof}=await sb.from('profiles').select('*').eq('id',data.user.id).single();
+  if(!prof){document.getElementById('loginMsg').innerText='Profile not found.';return;}
+  if(prof.deregistered){document.getElementById('loginMsg').innerText='You deregistered. Contact admin to re-join.';await sb.auth.signOut();return;}
+  cache.session=data.session;cache.profile=prof;
+  await syncAllData();
+  showDashboard(prof);
+}
+
+async function adminLogin(){
+  let e=document.getElementById('adminEmail').value.trim().toLowerCase(),p=document.getElementById('adminPass').value;
+  document.getElementById('adminMsg').innerText='';
+  const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});
+  if(error){document.getElementById('adminMsg').innerText=error.message;return;}
+  const {data:prof}=await sb.from('profiles').select('*').eq('id',data.user.id).single();
+  if(!prof||prof.role!=='admin'){document.getElementById('adminMsg').innerText='This account does not have Admin privileges.';await sb.auth.signOut();return;}
+  cache.session=data.session;cache.profile=prof;
+  await syncAllData();
+  showAdmin();
+}
+
+function showDashboard(u){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('dashBox').classList.remove('hidden');
+  document.getElementById('welcomeText').innerText='Welcome, '+u.name+' 👋';
+  document.getElementById('userInfo').innerText=u.grade+' • Plan: '+u.plan+' • '+u.price+'/month • Status: '+(u.active?'✅ Active':'🔒 NOT ACTIVATED - Pay to Unlock');
+  document.getElementById('mySubjectsLine').innerText='📚 You are studying: '+u.grade+' — '+(u.plan==='Combo'?'Maths + Physics (Combo)':u.plan==='Physics'?'Physical Sciences (Physics)':u.plan);
+  document.getElementById('matTitleLabel').innerText=u.grade+' '+u.plan;
+  document.getElementById('payText').innerText=u.active?'You are Active ✅ Thank you!':'Pay '+u.price+' via Whatsapp 075 144 0409. Send proof to activate. You cannot access Materials / Quizzes / Marks until activated.';
+  renderMyAssignments(u);
+  if(!u.active){
+    document.getElementById('materialsList').innerHTML='<div class="mat locked">🔒 <b>LOCKED</b><br>Materials are locked until you pay and get activated. Send proof on WhatsApp above. You can still submit Assignments below.</div>';
+    document.getElementById('myQuizList').innerHTML='<div class="mat locked">🔒 <b>Quizzes Locked</b><br>Pay '+u.price+' and get activated to write tests.</div>';
+    document.getElementById('myResults').innerHTML='<div class="mat locked">🔒 Marks Locked — Activate to see your marks.</div>';
+    return;
+  }
+  let mats=getMats().filter(m=>gradeMatches(m.grade,u.grade)&&subjectMatchesMaterial(u.plan,m.subject));
+  let html='';
+  if(mats.length===0)html='<p style="font-size:13px">No materials yet for '+u.grade+' '+u.plan+'. Your teacher will upload soon.</p>';
+  mats.forEach(m=>{
+    let href=m.file_url||m.link||'';
+    let link=href?'<a class="btn btn-blue btn-small" href="'+href+'" target="_blank" rel="noopener">📥 Open '+(m.file_name||m.title)+'</a>':'';
+    html+='<div class="mat"><b>'+m.title+'</b><br><small>'+(m.grade||'')+' • '+m.subject+' • '+m.date+'</small><br>'+link+'</div>';
+  });
+  document.getElementById('materialsList').innerHTML=html;
+  renderMyQuizList(u);
+  renderMyResults(u.email);
+}
+
+function renderMyResults(email){let res=getResults().filter(r=>r.email.toLowerCase()===email.toLowerCase());let h='';if(res.length===0)h+='<p style="font-size:13px">No marks yet. Take a quiz when your teacher sets one!</p>';res.forEach(r=>{h+='<div class="mat"><b>'+r.quiz+'</b> — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for teacher to mark')+'<br><small>'+r.date+'</small></div>'});document.getElementById('myResults').innerHTML=h;}
+function renderMyQuizList(u){let quizzes=getQuizzes().filter(q=>q.grade===u.grade&&subjectMatchesQuiz(u.plan,q.subject));let h='';if(quizzes.length===0){h='<p style="font-size:13px">No test set yet for '+u.grade+' '+u.plan+'. Your teacher will set one when you are assessed.</p>';}else{quizzes.forEach((q)=>{let all=getQuizzes();let realIndex=all.indexOf(q);let expired=q.deadline&&new Date(q.deadline)<new Date();let dl=q.deadline?new Date(q.deadline).toLocaleString():'No deadline';h+='<div class="mat"><b>'+q.title+'</b> — '+q.grade+' '+q.subject+'<br><small>⏱ '+q.time_minutes+' mins • 📅 Deadline: '+dl+' • ❓ '+q.questions.length+' Qs • ✍️ Type your answers</small><br><span class="pill '+(q.active&&!expired?'pill-green':expired?'pill-red':'pill-grey')+'">'+(q.active&&!expired?'🟢 OPEN':expired?'🔴 CLOSED':'⏸️ Paused')+'</span> ';if(q.active&&!expired)h+='<button class="btn btn-green btn-small" onclick="startAdminQuiz('+realIndex+')">Start Quiz →</button>';h+='</div>';});}document.getElementById('myQuizList').innerHTML=h;}
+
+async function uploadStorageFile(file,folder){
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path=folder+'/'+Date.now()+'_'+safeName;
+  const {error}=await sb.storage.from('scimath-files').upload(path,file,{upsert:false});
+  if(error)throw error;
+  const {data}=sb.storage.from('scimath-files').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+async function createAssignment(who){
+  let title,grade,subject,deadline,instructions,fileInput;
+  if(who==='ADMIN'){title=document.getElementById('assTitle').value.trim();grade=document.getElementById('assGrade').value;subject=document.getElementById('assSubject').value;deadline=document.getElementById('assDeadline').value;instructions=document.getElementById('assInstructions').value.trim();fileInput=document.getElementById('assFile');}
+  else{title=document.getElementById('tAssTitle').value.trim();grade=document.getElementById('tAssGrade').value;subject=document.getElementById('tAssSubject').value;deadline=document.getElementById('tAssDeadline').value;instructions=document.getElementById('tAssInstructions').value.trim();fileInput=document.getElementById('tAssFile');if(!teacherCanSet(cache.profile,grade,subject)){alert('❌ You do NOT teach '+grade+' '+subject);return;}}
+  if(!title)return alert('Add assignment title');
+  let file=fileInput.files[0];
+  let fileUrl='',fileName='';
+  if(file){fileUrl=await uploadStorageFile(file,'assignments');fileName=file.name;}
+  const {error}=await sb.from('assignments').insert({title,grade,subject,deadline,instructions,file_url:fileUrl,file_name:fileName,date:new Date().toLocaleString(),created_by:who});
+  if(error)return alert(error.message);
+  alert('Assignment created for '+grade+' '+subject+'!');
+  await syncAllData();
+  if(who==='ADMIN')showAdmin();else showTeacher(cache.profile);
+}
+
+async function cancelAssignment(i){
+  if(!confirm('Cancel this assignment? Students will no longer see it.'))return;
+  let a=getAssignments()[i];
+  if(!a)return;
+  await sb.from('assignments').delete().eq('id',a.id);
+  await syncAllData();
+  if(cache.profile.role==='admin')showAdmin();else showTeacher(cache.profile);
+}
+
+function renderMyAssignments(u){
+  let assigns=getAssignments().filter(a=>a.grade===u.grade&&subjectMatchesQuiz(u.plan,a.subject));
+  let subs=getSubmissions();
+  let h='';
+  if(assigns.length===0)h='<p style="font-size:13px">No assignments yet for '+u.grade+' '+u.plan+'.</p>';
+  assigns.forEach((a)=>{
+    let mySub=subs.find(s=>s.assignment_id===a.id&&s.email.toLowerCase()===u.email.toLowerCase());
+    let expired=a.deadline&&new Date(a.deadline)<new Date();
+    h+='<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+'<br><small>'+(a.instructions||'')+'<br>Deadline: '+(a.deadline?new Date(a.deadline).toLocaleString():'No deadline')+'</small><br>';
+    if(a.file_url)h+='<a class="btn btn-blue btn-small" href="'+a.file_url+'" target="_blank" rel="noopener">📥 Download Assignment File</a><br>';
+    if(mySub)h+='<p style="font-size:13px;color:green">✅ Submitted: '+(mySub.file_name||'File')+' on '+mySub.date+'</p><a class="btn btn-grey btn-small" href="'+mySub.file_url+'" target="_blank" rel="noopener">View My Submission</a>';
+    else if(expired)h+='<span class="pill pill-red">🔴 Closed</span>';
+    else h+='<input type="file" id="subFile_'+a.id+'" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><button class="btn btn-green btn-small" onclick="submitAssignment('+a.id+')">Upload My Answer 📤</button>';
+    h+='</div>';
+  });
+  document.getElementById('myAssignments').innerHTML=h;
+}
+
+async function submitAssignment(assignId){
+  let input=document.getElementById('subFile_'+assignId);
+  let file=input&&input.files[0];
+  if(!file)return alert('Choose your answer file from your storage first');
+  let u=cache.profile;
+  let assign=getAssignments().find(x=>x.id===assignId);
+  let fileUrl=await uploadStorageFile(file,'submissions');
+  const {error}=await sb.from('submissions').insert({assignment_id:assignId,assignment_title:assign?assign.title:'Assignment',name:u.name,email:u.email,grade:u.grade,plan:u.plan,file_url:fileUrl,file_name:file.name,date:new Date().toLocaleString()});
+  if(error)return alert(error.message);
+  alert('✅ Assignment Submitted! Your teacher will see it.');
+  await syncAllData();
+  renderMyAssignments(cache.profile);
+}
+
+function renderAllSubmissionsAdmin(){
+  let subs=getSubmissions();
+  let assigns=getAssignments();
+  let h='';
+  subs.forEach((s)=>{let a=assigns.find(x=>x.id===s.assignment_id);h+='<div class="mat"><b>'+s.name+' ('+s.email+')</b> — '+s.grade+' '+s.plan+'<br>'+(a?a.title:s.assignment_title)+' — '+s.date+'<br><a class="btn btn-blue btn-small" href="'+s.file_url+'" target="_blank" rel="noopener">📥 Download Submission</a></div>';});
+  let el=document.getElementById('allSubmissionsAdmin');if(el)el.innerHTML=h||'No submissions yet.';
+  let ah='';assigns.forEach((a,i)=>{ah+='<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+' <button onclick="cancelAssignment('+i+')">❌ Cancel</button></div>';});
+  let el2=document.getElementById('allAssignmentsAdmin');if(el2)el2.innerHTML=ah||'No assignments yet.';
+}
+
+async function teacherSendMark(){
+  let name=document.getElementById('sendMarkStudent').value.trim();
+  let quiz=document.getElementById('sendMarkQuiz').value.trim();
+  let score=document.getElementById('sendMarkScore').value.trim();
+  if(!name||!quiz||!score)return alert('Fill all 3 fields');
+  const {error}=await sb.from('marks_inbox').insert({name,quiz,score,from_teacher:cache.profile?cache.profile.name:'Teacher',date:new Date().toLocaleString()});
+  if(error)return alert(error.message);
+  document.getElementById('sendMarkMsg').innerText='✅ Sent to Admin. Admin will approve to publish.';
+}
+
+async function publishMark(i){let m=getMarksInbox()[i];if(!m)return;await sb.from('published_marks').insert({name:m.name,quiz:m.quiz,score:m.score,from_teacher:m.from_teacher,date:m.date});await sb.from('marks_inbox').delete().eq('id',m.id);await syncAllData();showAdmin();renderPublishedMarksOnSite();}
+async function rejectMark(i){let m=getMarksInbox()[i];if(!m)return;await sb.from('marks_inbox').delete().eq('id',m.id);await syncAllData();showAdmin();}
+async function unpublishMark(i){let m=getPublishedMarks()[i];if(!m)return;await sb.from('published_marks').delete().eq('id',m.id);await syncAllData();showAdmin();renderPublishedMarksOnSite();}
+
+function renderPublishedMarksOnSite(){
+  let pub=getPublishedMarks();
+  let el=document.getElementById('resultsGrid');
+  if(!el)return;
+  if(pub.length===0)return;
+  el.innerHTML='<div class="card" style="border:2px solid #ffc93c"><h3>⭐ Kweza — University Physics</h3><p>Went from confused to <b>5/5 on his first quiz in Week 1</b>.</p></div>'+pub.map(m=>'<div class="card"><h3>⭐ '+m.name+'</h3><p><b>'+m.quiz+'</b> — '+m.score+'</p><p style="font-size:12px;color:#555">By '+m.from_teacher+'</p></div>').join('');
+}
+
+function showAdmin(){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('adminBox').classList.remove('hidden');
+  let users=getUsers();
+  let fg=document.getElementById('filterGrade')?document.getElementById('filterGrade').value:'All';
+  let fs=document.getElementById('filterSubject')?document.getElementById('filterSubject').value:'All';
+  let filtered=users.filter(u=>(fg==='All'||u.grade===fg)&&(fs==='All'||u.plan===fs));
+  let fc=document.getElementById('filterCount');if(fc)fc.innerText='Showing: '+filtered.length+' students — '+fg+' / '+fs;
+  let sHtml='';
+  filtered.forEach((u)=>{let i=users.indexOf(u);sHtml+='<div class="mat">'+u.name+' ('+u.email+') — '+u.grade+' — '+u.plan+' — '+u.price+' — '+(u.deregistered?'DEREGISTERED ❌':u.active?'Active ✅':'Pending 🔒')+' <button onclick="toggleActive('+i+')">'+(u.active?'Deactivate':'Activate')+'</button> <button onclick="deregisterStudent('+i+')">Deregister</button></div>'});
+  document.getElementById('allStudents').innerHTML=sHtml||'No students yet.';
+  let qs=getQuizzes();let qHtml='';
+  qs.forEach((qq,i)=>{let dl=qq.deadline?new Date(qq.deadline).toLocaleString():'No deadline';qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+'<br><small>⏱ '+qq.time_minutes+' mins • 📅 '+dl+' • ❓ '+qq.questions.length+' Qs • ✍️ Typed</small><br><button onclick="toggleQuiz('+i+')">'+(qq.active?'Pause':'Activate')+'</button> <button onclick="delQuiz('+i+')">❌ Cancel Quiz</button></div>';});
+  document.getElementById('allQuizzes').innerHTML=qHtml||'No quizzes set yet.';
+  let res=getResults();let rHtml='';
+  res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+' ('+r.email+')</b><br>'+r.quiz+' — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for marking')+'<br><small>'+r.date+'</small><br>'+(r.webcam_img?'<img src="'+r.webcam_img+'" style="width:90px;border-radius:8px"> ':'')+(r.workings_img?'<img src="'+r.workings_img+'" style="width:90px;border-radius:8px">':'')+'</div>'});
+  document.getElementById('allResults').innerHTML=rHtml||'No quiz results yet.';
+  let mats=getMats();let mHtml='';
+  mats.forEach((m,i)=>{let href=m.file_url||m.link||'';let dl=href?'<a href="'+href+'" target="_blank" rel="noopener">Open Material</a>':'';mHtml+='<div class="mat"><b>'+m.title+'</b> — '+(m.grade||'')+' '+m.subject+' <button onclick="delMat('+i+')">Delete</button><br>'+dl+'</div>'});
+  document.getElementById('allMaterials').innerHTML=mHtml||'No materials yet.';
+  document.getElementById('tutorPasskeyInput').value=getTutorPasskey();
+  let tutors=getTeachers();let tuHtml='';
+  tutors.forEach((tt,i)=>{tuHtml+='<div class="mat">'+tt.name+' ('+tt.email+') — '+(Array.isArray(tt.teaching)&&tt.teaching.length?tt.teaching.join(', '):'Tutor')+' — '+(tt.active?'Active':'Paused')+' <button onclick="toggleTutor('+i+')">Pause/Activate</button> <button onclick="delTutor('+i+')">Remove</button></div>'});
+  document.getElementById('allTutors').innerHTML=tuHtml||'No tutors yet.';
+  renderAllSubmissionsAdmin();
+  let inbox=getMarksInbox();
+  document.getElementById('marksInbox').innerHTML=inbox.map((m,i)=>'<div class="mat"><b>'+m.name+'</b> — '+m.quiz+' — <b>'+m.score+'</b><br><small>From: '+m.from_teacher+' • '+m.date+'</small><br><button onclick="publishMark('+i+')">✅ Publish To Website</button> <button onclick="rejectMark('+i+')">❌ Remove</button></div>').join('')||'No marks sent yet.';
+  let pub=getPublishedMarks();
+  document.getElementById('publishedMarks').innerHTML=pub.map((m,i)=>'<div class="mat"><b>'+m.name+'</b> — '+m.quiz+' — '+m.score+' <button onclick="unpublishMark('+i+')">Remove From Website</button></div>').join('')||'Nothing published yet.';
+  renderTypedAnswers('admin');
+}
+
+function renderTypedAnswers(who){
+  let res=getResults().filter(r=>r.typed_answers&&!r.marked);
+  let html='';
+  res.forEach((r)=>{
+    let all=getResults();let idx=all.indexOf(r);
+    html+='<div class="mat"><b>'+r.name+'</b> — '+r.quiz+'<br>';
+    r.typed_answers.forEach((a,i)=>{html+='<p style="font-size:13px"><b>Q'+(i+1)+': '+(r.questions&&r.questions[i]?r.questions[i].q:'')+'</b><br>Student typed: <i>'+(a||'(blank)')+'</i><br>Expected: '+(r.questions&&r.questions[i]?r.questions[i].expected:'')+'</p>';});
+    html+='<button class="btn btn-green btn-small" onclick="markTyped('+idx+',1)">Mark Correct ✅</button> <button class="btn btn-red btn-small" onclick="markTyped('+idx+',0)">Mark Wrong ❌</button></div>';
+  });
+  let el=document.getElementById(who==='admin'?'adminTypedAnswers':'teacherTypedAnswers');
+  if(el)el.innerHTML=html||'No typed answers waiting.';
+}
+
+async function markTyped(idx,correct){
+  let r=getResults()[idx];if(!r)return;
+  let total=r.total||(r.typed_answers?r.typed_answers.length:1);
+  let score=correct?total:0;
+  let percent=correct?100:0;
+  await sb.from('results').update({marked:true,score,total,percent}).eq('id',r.id);
+  await syncAllData();
+  if(cache.profile.role==='admin')showAdmin();else showTeacher(cache.profile);
+  alert('Marked!');
+}
+
+async function toggleActive(i){let u=getUsers()[i];if(!u)return;let nextActive=!u.active;await sb.from('profiles').update({active:nextActive,deregistered:nextActive?false:u.deregistered}).eq('id',u.id);await syncAllData();showAdmin();}
+async function delMat(i){let m=getMats()[i];if(!m)return;await sb.from('materials').delete().eq('id',m.id);await syncAllData();showAdmin();}
+
+async function addMaterial(){
+  let t=document.getElementById('matTitle').value.trim(),g=document.getElementById('matGrade').value,s=document.getElementById('matSubject').value,l=document.getElementById('matLink').value.trim();
+  let file=document.getElementById('matFile').files[0];
+  if(!t){alert('Add title');return}
+  if(!file&&!l){alert('Choose a file OR paste a link');return}
+  let fileUrl='',fileName='';
+  if(file){fileUrl=await uploadStorageFile(file,'materials');fileName=file.name;}
+  const {error}=await sb.from('materials').insert({title:t,grade:g,subject:s,link:l,file_url:fileUrl,file_name:fileName,date:new Date().toLocaleDateString()});
+  if(error)return alert(error.message);
+  document.getElementById('matTitle').value='';document.getElementById('matLink').value='';document.getElementById('matFile').value='';
+  document.getElementById('matMsg').innerText='✅ Uploaded!';
+  await syncAllData();
+  showAdmin();
+}
+
+async function logout(){
+  if(window.webcamStream)window.webcamStream.getTracks().forEach(t=>t.stop());
+  await sb.auth.signOut();
+  cache.session=null;cache.profile=null;
+  document.getElementById('authBox').classList.remove('hidden');
+  document.getElementById('dashBox').classList.add('hidden');
+  document.getElementById('adminBox').classList.add('hidden');
+  document.getElementById('teacherBox').classList.add('hidden');
+  exitDashboardMode();
+  openPortal('student');
+  renderPublishedMarksOnSite();
+  window.scrollTo(0,0);
+}
+
 function parseTypedLines(text){let qs=[];text.trim().split('\n').forEach(line=>{let p=line.split('|').map(s=>s.trim());if(p.length<1||!p[0])return;qs.push({q:p[0],expected:p[1]||'',type:'typed'});});return qs;}
-function saveQuiz(){let title=document.getElementById('qTitle').value.trim();let grade=document.getElementById('qGrade').value;let subject=document.getElementById('qSubject').value;let time=parseInt(document.getElementById('qTime').value)||30;let deadline=document.getElementById('qDeadline').value;let needCam=document.getElementById('qWebcam').checked;let needWork=document.getElementById('qWorkings').checked;let active=document.getElementById('qActive').checked;let questions=parseTypedLines(document.getElementById('qQuestions').value);if(!title||questions.length===0){alert('Add title + at least 1 question: Question | Expected Answer');return}let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published for '+grade+' '+subject+'! Students will TYPE answers.');document.getElementById('qTitle').value='';document.getElementById('qQuestions').value='';showAdmin();}
-function toggleQuiz(i){let q=getQuizzes();q[i].active=!q[i].active;saveQuizzes(q);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
-function delQuiz(i){if(!confirm('Cancel this quiz? Students will no longer see it.'))return;let q=getQuizzes();q.splice(i,1);saveQuizzes(q);let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
-function getTeachers(){return JSON.parse(localStorage.getItem('scimath_teachers')||'[]')}
-function saveTeachers(t){localStorage.setItem('scimath_teachers',JSON.stringify(t))}
-function getTutorPasskey(){return localStorage.getItem('scimath_tutor_passkey')||'SCIMATH-TUTOR-2026'}
-function saveTutorPasskey(){let v=document.getElementById('tutorPasskeyInput').value.trim();if(!v)return alert('Enter a passkey');localStorage.setItem('scimath_tutor_passkey',v);document.getElementById('passkeyMsg').innerText='✅ New Passkey saved: '+v;showAdmin();}
+
+async function saveQuiz(){
+  let title=document.getElementById('qTitle').value.trim();let grade=document.getElementById('qGrade').value;let subject=document.getElementById('qSubject').value;let time=parseInt(document.getElementById('qTime').value)||30;let deadline=document.getElementById('qDeadline').value;let needCam=document.getElementById('qWebcam').checked;let needWork=document.getElementById('qWorkings').checked;let active=document.getElementById('qActive').checked;let questions=parseTypedLines(document.getElementById('qQuestions').value);
+  if(!title||questions.length===0){alert('Add title + at least 1 question: Question | Expected Answer');return}
+  const {error}=await sb.from('quizzes').insert({title,grade,subject,time_minutes:time,deadline,need_cam:needCam,need_work:needWork,active,questions,date:new Date().toLocaleString()});
+  if(error)return alert(error.message);
+  alert('Quiz Published for '+grade+' '+subject+'! Students will TYPE answers.');
+  document.getElementById('qTitle').value='';document.getElementById('qQuestions').value='';
+  await syncAllData();showAdmin();
+}
+
+async function toggleQuiz(i){let q=getQuizzes()[i];if(!q)return;await sb.from('quizzes').update({active:!q.active}).eq('id',q.id);await syncAllData();if(cache.profile.role==='admin')showAdmin();else showTeacher(cache.profile);}
+async function delQuiz(i){if(!confirm('Cancel this quiz? Students will no longer see it.'))return;let q=getQuizzes()[i];if(!q)return;await sb.from('quizzes').delete().eq('id',q.id);await syncAllData();if(cache.profile.role==='admin')showAdmin();else showTeacher(cache.profile);}
+
+async function saveTutorPasskey(){
+  let v=document.getElementById('tutorPasskeyInput').value.trim();
+  if(!v)return alert('Enter a passkey');
+  const {error}=await sb.from('app_settings').upsert({key:'tutor_passkey',value:v});
+  if(error)return alert(error.message);
+  cache.tutorPasskey=v;
+  document.getElementById('passkeyMsg').innerText='✅ New Passkey saved: '+v;
+  showAdmin();
+}
+
 function showTeacherSignup(){document.getElementById('teacherSignupBox').classList.remove('hidden')}
-function teacherSignup(){let name=document.getElementById('tName').value.trim(),email=document.getElementById('tEmail').value.trim().toLowerCase(),pass=document.getElementById('tPass').value,passkey=document.getElementById('tPasskey').value.trim();let teaching=getSelectedTeaching();if(!name||!email||pass.length<4){document.getElementById('tSignupMsg').innerText='Fill all fields';return}if(passkey!==getTutorPasskey()){document.getElementById('tSignupMsg').innerText='❌ Wrong Passkey. Ask Admin.';return}if(teaching.length===0){document.getElementById('tSignupMsg').innerText='Tick at least ONE subject you teach';return}let teachers=getTeachers();if(teachers.find(t=>t.email===email)){document.getElementById('tSignupMsg').innerText='Tutor already exists. Please Login.';return}teachers.push({name,email,pass,subject:teaching.join(', '),teaching,active:true,date:new Date().toLocaleDateString()});saveTeachers(teachers);document.getElementById('tSignupMsg').innerText='✅ Tutor created for '+teaching.join(', ')+'! Now Login.';document.getElementById('tSignupMsg').style.color='green';}
-function teacherLogin(){let email=document.getElementById('teacherEmail').value.trim().toLowerCase(),pass=document.getElementById('teacherPass').value;let t=getTeachers().find(x=>x.email===email&&x.pass===pass);if(!t){document.getElementById('teacherMsg').innerText='Wrong email or password.';return}if(!t.active){document.getElementById('teacherMsg').innerText='Your tutor account is paused by Admin.';return}localStorage.setItem('scmath_current','TEACHER:'+email);showTeacher(t);}
-function showTeacher(t){enterDashboardMode();document.getElementById('authBox').classList.add('hidden');document.getElementById('teacherBox').classList.remove('hidden');lockTeacherDropdowns(t);document.getElementById('teacherWelcome').innerText='Welcome, '+t.name+' 👋 • '+t.email;document.getElementById('teacherTeachesLine').innerText='📚 You teach: '+(t.teaching?t.teaching.join(' • '):t.subject);let myStudents=getUsers().filter(u=> !u.deregistered && teacherMatches(t,u.grade, u.plan==='Physics'?'Physics':u.plan));document.getElementById('tutorStudentCount').innerText='My Students: '+myStudents.length;let counts={};myStudents.forEach(s=>{let k=s.grade+' '+s.plan;counts[k]=(counts[k]||0)+1;});document.getElementById('tutorStudentBreakdown').innerText=Object.entries(counts).map(([k,v])=>k+': '+v).join(' • ')||'No students yet';document.getElementById('teacherStudentsList').innerHTML=myStudents.map(s=>'<div class="mat"><b>'+s.name+'</b> — '+s.grade+' '+s.plan+' — '+(s.active?'Active ✅':'Pending 🔒')+'<br><small>'+s.email+'</small></div>').join('')||'No students for your classes yet.';let res=getResults().filter(r=>{let q=getQuizzes().find(qq=>qq.title===r.quiz);if(!q)return false;return teacherMatches(t,q.grade,q.subject);});let rHtml='';res.forEach(r=>{rHtml+='<div class="mat"><b>'+r.name+'</b> — '+r.quiz+' — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for marking')+'<br><small>'+r.date+'</small></div>'});document.getElementById('teacherResults').innerHTML=rHtml||'No results yet for your classes.';let qs=getQuizzes().filter(q=>teacherMatches(t,q.grade,q.subject));let qHtml='';qs.forEach((qq)=>{let realIdx=getQuizzes().indexOf(qq);qHtml+='<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+' • '+qq.time+' mins • '+(qq.active?'🟢 Active':'⏸️ Paused')+' <button onclick="toggleQuiz('+realIdx+')">Pause/Activate</button> <button onclick="delQuiz('+realIdx+')">❌ Cancel Quiz</button></div>';});document.getElementById('teacherQuizzes').innerHTML=qHtml||'No quizzes yet.';let subs=getSubmissions().filter(s=>{let a=getAssignments()[s.assignmentIdx];return a&&teacherMatches(t,a.grade,a.subject);});let sh='';subs.forEach(s=>{sh+='<div class="mat"><b>'+s.name+'</b> — '+s.grade+' — '+s.assignmentTitle+'<br><small>'+s.date+'</small><br><a class="btn btn-blue btn-small" href="'+s.fileData+'" download="'+s.fileName+'">📥 Download</a></div>';});document.getElementById('teacherSubmissions').innerHTML=sh||'No submissions yet for your classes.';let myAss=getAssignments().filter(a=>teacherMatches(t,a.grade,a.subject));document.getElementById('teacherAssignmentsList').innerHTML=myAss.map(a=>{let idx=getAssignments().indexOf(a);return '<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+' <button onclick="cancelAssignment('+idx+')">❌ Cancel Assignment</button></div>';}).join('')||'No assignments set yet.';renderTypedAnswers('teacher');}
-function teacherSaveQuiz(){let title=document.getElementById('tqTitle').value.trim(),grade=document.getElementById('tqGrade').value,subject=document.getElementById('tqSubject').value,time=parseInt(document.getElementById('tqTime').value)||30,deadline=document.getElementById('tqDeadline').value,needCam=document.getElementById('tqWebcam').checked,needWork=document.getElementById('tqWorkings').checked;let curT=getTeachers().find(x=>x.email===localStorage.getItem('scmath_current').replace('TEACHER:',''));if(!teacherCanSet(curT,grade,subject)){alert('❌ You do NOT teach '+grade+' '+subject);return;}let questions=parseTypedLines(document.getElementById('tqQuestions').value);if(!title||!questions.length)return alert('Add title + questions: Question | Expected Answer');let quizzes=getQuizzes();quizzes.push({title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString()});saveQuizzes(quizzes);alert('Quiz Published for '+grade+' '+subject+'! Students will TYPE answers.');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));}
-function teacherAddMaterial(){let t=document.getElementById('tMatTitle').value.trim(),g=document.getElementById('tMatGrade').value,s=document.getElementById('tMatSubject').value,l=document.getElementById('tMatLink').value.trim();let file=document.getElementById('tMatFile').files[0];if(!t)return alert('Add title');if(!file&&!l)return alert('Choose a file OR paste a link');if(file){let r=new FileReader();r.onload=e=>{let m=getMats();m.push({title:t,grade:g,subject:s,link:l,fileData:e.target.result,fileName:file.name,date:new Date().toLocaleDateString()});saveMats(m);alert('Uploaded!');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));};r.readAsDataURL(file);}else{let m=getMats();m.push({title:t,grade:g,subject:s,link:l,fileData:'',fileName:'',date:new Date().toLocaleDateString()});saveMats(m);alert('Uploaded!');let curEmail=localStorage.getItem('scmath_current').replace('TEACHER:','');showTeacher(getTeachers().find(x=>x.email===curEmail));}}
+
+async function teacherSignup(){
+  let name=document.getElementById('tName').value.trim(),email=document.getElementById('tEmail').value.trim().toLowerCase(),pass=document.getElementById('tPass').value,passkey=document.getElementById('tPasskey').value.trim();
+  let teaching=getSelectedTeaching();
+  if(!name||!email||pass.length<6){document.getElementById('tSignupMsg').innerText='Fill all fields, password min 6 chars.';document.getElementById('tSignupMsg').style.color='red';return}
+  const {data:setting}=await sb.from('app_settings').select('value').eq('key','tutor_passkey').single();
+  const validPasskey=(setting&&setting.value)||cache.tutorPasskey;
+  if(passkey!==validPasskey){document.getElementById('tSignupMsg').innerText='❌ Wrong Passkey. Ask Admin.';document.getElementById('tSignupMsg').style.color='red';return}
+  if(teaching.length===0){document.getElementById('tSignupMsg').innerText='Tick at least ONE subject you teach';document.getElementById('tSignupMsg').style.color='red';return}
+  const {data,error}=await sb.auth.signUp({email,password:pass});
+  if(error){document.getElementById('tSignupMsg').innerText=error.message;document.getElementById('tSignupMsg').style.color='red';return}
+  if(data.user){
+    await sb.from('profiles').upsert({id:data.user.id,name,email,role:'teacher',grade:'',plan:'',price:'',active:true,deregistered:false,teaching});
+  }
+  document.getElementById('tSignupMsg').innerText='✅ Tutor created for '+teaching.join(', ')+'! Now Login.';
+  document.getElementById('tSignupMsg').style.color='green';
+}
+
+async function teacherLogin(){
+  let email=document.getElementById('teacherEmail').value.trim().toLowerCase(),pass=document.getElementById('teacherPass').value;
+  document.getElementById('teacherMsg').innerText='';
+  const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+  if(error){document.getElementById('teacherMsg').innerText=error.message;return}
+  const {data:prof}=await sb.from('profiles').select('*').eq('id',data.user.id).single();
+  if(!prof||prof.role!=='teacher'){document.getElementById('teacherMsg').innerText='This account is not a registered tutor.';await sb.auth.signOut();return}
+  if(!prof.active){document.getElementById('teacherMsg').innerText='Your tutor account is paused by Admin.';await sb.auth.signOut();return}
+  cache.session=data.session;cache.profile=prof;
+  await syncAllData();
+  showTeacher(prof);
+}
+
+function showTeacher(t){
+  enterDashboardMode();
+  document.getElementById('authBox').classList.add('hidden');
+  document.getElementById('teacherBox').classList.remove('hidden');
+  lockTeacherDropdowns(t);
+  document.getElementById('teacherWelcome').innerText='Welcome, '+t.name+' 👋 • '+t.email;
+  document.getElementById('teacherTeachesLine').innerText='📚 You teach: '+(Array.isArray(t.teaching)&&t.teaching.length?t.teaching.join(' • '):'Tutor');
+  let myStudents=getUsers().filter(u=>!u.deregistered&&teacherMatches(t,u.grade,u.plan==='Physics'?'Physics':u.plan));
+  document.getElementById('tutorStudentCount').innerText='My Students: '+myStudents.length;
+  let counts={};myStudents.forEach(s=>{let k=s.grade+' '+s.plan;counts[k]=(counts[k]||0)+1;});
+  document.getElementById('tutorStudentBreakdown').innerText=Object.entries(counts).map(([k,v])=>k+': '+v).join(' • ')||'No students yet';
+  document.getElementById('teacherStudentsList').innerHTML=myStudents.map(s=>'<div class="mat"><b>'+s.name+'</b> — '+s.grade+' '+s.plan+' — '+(s.active?'Active ✅':'Pending 🔒')+'<br><small>'+s.email+'</small></div>').join('')||'No students for your classes yet.';
+  let res=getResults().filter(r=>{let q=getQuizzes().find(qq=>qq.title===r.quiz);if(!q)return false;return teacherMatches(t,q.grade,q.subject);});
+  document.getElementById('teacherResults').innerHTML=res.map(r=>'<div class="mat"><b>'+r.name+'</b> — '+r.quiz+' — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for marking')+'<br><small>'+r.date+'</small></div>').join('')||'No results yet for your classes.';
+  let qs=getQuizzes().filter(q=>teacherMatches(t,q.grade,q.subject));
+  document.getElementById('teacherQuizzes').innerHTML=qs.map(qq=>{let realIdx=getQuizzes().indexOf(qq);return '<div class="mat"><b>'+qq.title+'</b> — '+qq.grade+' '+qq.subject+' • '+qq.time_minutes+' mins • '+(qq.active?'🟢 Active':'⏸️ Paused')+' <button onclick="toggleQuiz('+realIdx+')">Pause/Activate</button> <button onclick="delQuiz('+realIdx+')">❌ Cancel Quiz</button></div>';}).join('')||'No quizzes yet.';
+  let subs=getSubmissions().filter(s=>{let a=getAssignments().find(x=>x.id===s.assignment_id);return a&&teacherMatches(t,a.grade,a.subject);});
+  document.getElementById('teacherSubmissions').innerHTML=subs.map(s=>'<div class="mat"><b>'+s.name+'</b> — '+s.grade+' — '+s.assignment_title+'<br><small>'+s.date+'</small><br><a class="btn btn-blue btn-small" href="'+s.file_url+'" target="_blank" rel="noopener">📥 Download</a></div>').join('')||'No submissions yet for your classes.';
+  let myAss=getAssignments().filter(a=>teacherMatches(t,a.grade,a.subject));
+  document.getElementById('teacherAssignmentsList').innerHTML=myAss.map(a=>{let idx=getAssignments().indexOf(a);return '<div class="mat"><b>'+a.title+'</b> — '+a.grade+' '+a.subject+' <button onclick="cancelAssignment('+idx+')">❌ Cancel Assignment</button></div>';}).join('')||'No assignments set yet.';
+  renderTypedAnswers('teacher');
+}
+
+async function teacherSaveQuiz(){
+  let title=document.getElementById('tqTitle').value.trim(),grade=document.getElementById('tqGrade').value,subject=document.getElementById('tqSubject').value,time=parseInt(document.getElementById('tqTime').value)||30,deadline=document.getElementById('tqDeadline').value,needCam=document.getElementById('tqWebcam').checked,needWork=document.getElementById('tqWorkings').checked;
+  if(!teacherCanSet(cache.profile,grade,subject)){alert('❌ You do NOT teach '+grade+' '+subject);return;}
+  let questions=parseTypedLines(document.getElementById('tqQuestions').value);
+  if(!title||!questions.length)return alert('Add title + questions: Question | Expected Answer');
+  const {error}=await sb.from('quizzes').insert({title,grade,subject,time_minutes:time,deadline,need_cam:needCam,need_work:needWork,active:true,questions,date:new Date().toLocaleString()});
+  if(error)return alert(error.message);
+  alert('Quiz Published for '+grade+' '+subject+'! Students will TYPE answers.');
+  await syncAllData();showTeacher(cache.profile);
+}
+
+async function teacherAddMaterial(){
+  let t=document.getElementById('tMatTitle').value.trim(),g=document.getElementById('tMatGrade').value,s=document.getElementById('tMatSubject').value,l=document.getElementById('tMatLink').value.trim();
+  let file=document.getElementById('tMatFile').files[0];
+  if(!t)return alert('Add title');
+  if(!file&&!l)return alert('Choose a file OR paste a link');
+  let fileUrl='',fileName='';
+  if(file){fileUrl=await uploadStorageFile(file,'materials');fileName=file.name;}
+  const {error}=await sb.from('materials').insert({title:t,grade:g,subject:s,link:l,file_url:fileUrl,file_name:fileName,date:new Date().toLocaleDateString()});
+  if(error)return alert(error.message);
+  alert('Uploaded!');await syncAllData();showTeacher(cache.profile);
+}
+
 function teacherExtractFromGoogle(){let link=document.getElementById('tGoogleLink').value.trim();if(!link)return alert('Paste Google Sheet link');document.getElementById('googleLink').value=link;document.getElementById('googleQuizTitle').value=document.getElementById('tGoogleTitle').value||'Google Quiz';document.getElementById('googleQuizGrade').value=document.getElementById('tGoogleGrade').value;document.getElementById('googleQuizTime').value=document.getElementById('tGoogleTime').value;document.getElementById('googleQuizDeadline').value=document.getElementById('tGoogleDeadline').value;extractFromGoogle();document.getElementById('tExtractMsg').innerText='✅ Extracted — click PUBLISH to go live.';}
-function toggleTutor(i){let t=getTeachers();t[i].active=!t[i].active;saveTeachers(t);showAdmin();}
-function delTutor(i){if(!confirm('Remove this tutor?'))return;let t=getTeachers();t.splice(i,1);saveTeachers(t);showAdmin();}
+async function toggleTutor(i){let tt=getTeachers()[i];if(!tt)return;await sb.from('profiles').update({active:!tt.active}).eq('id',tt.id);await syncAllData();showAdmin();}
+async function delTutor(i){if(!confirm('Remove this tutor?'))return;let tt=getTeachers()[i];if(!tt)return;await sb.from('profiles').delete().eq('id',tt.id);await syncAllData();showAdmin();}
+
 function parseCSV(text){let rows=[],row=[],cur='',inQuotes=false;for(let i=0;i<text.length;i++){let c=text[i],n=text[i+1];if(c=='"'&&inQuotes&&n=='"'){cur+='"';i++;continue;}if(c=='"'){inQuotes=!inQuotes;continue;}if(c==','&&!inQuotes){row.push(cur.trim());cur='';continue;}if((c=='\n'||c=='\r')&&!inQuotes){if(c=='\r'&&n=='\n')i++;row.push(cur.trim());cur='';rows.push(row);row=[];continue;}cur+=c;}if(cur!==''||row.length){row.push(cur.trim());rows.push(row);}return rows;}
-async function extractFromGoogle(){let link=document.getElementById('googleLink').value.trim();let title=document.getElementById('googleQuizTitle').value.trim()||'Google Quiz';let grade=document.getElementById('googleQuizGrade').value;let subject=document.getElementById('googleQuizSubject').value;let time=parseInt(document.getElementById('googleQuizTime').value)||30;let deadline=document.getElementById('googleQuizDeadline').value;let needCam=document.getElementById('googleWebcam').checked;let needWork=document.getElementById('googleWorkings').checked;if(!link){alert('Paste Google Sheet link first');return;}document.getElementById('extractMsg').innerText='⏳ Extracting...';let idMatch=link.match(/\/d\/([a-zA-Z0-9-_]+)/)||link.match(/id=([a-zA-Z0-9-_]+)/);if(!idMatch){document.getElementById('extractMsg').innerText='❌ Invalid Google link.';return;}let sheetId=idMatch[1];let urls=['https://docs.google.com/spreadsheets/d/'+sheetId+'/export?format=csv','https://docs.google.com/spreadsheets/d/'+sheetId+'/gviz/tq?tqx=out:csv'];let csvText=null;for(let u of urls){try{let res=await fetch(u);if(res.ok){csvText=await res.text();if(csvText.includes(','))break;}}catch(e){}}if(!csvText){document.getElementById('extractMsg').innerText='❌ Google blocked it. Publish to web first.';return;}let rows=parseCSV(csvText);let questions=[];for(let i=1;i<rows.length;i++){let r=rows[i];if(r.length<2||!r[0])continue;questions.push({q:r[0],expected:r[1]||'',type:'typed'});}if(questions.length===0){document.getElementById('extractMsg').innerText='❌ No questions found. Use: Question | Expected Answer';return;}let prev='<h4>👀 Preview - Found '+questions.length+' Questions (Typed):</h4>';questions.slice(0,3).forEach((qq,i)=>{prev+='<div class="mat"><b>Q'+(i+1)+': '+qq.q+'</b><br>Expected: '+qq.expected+'</div>';});prev+='<button class="btn btn-blue" style="width:100%" onclick="publishExtractedQuiz()">✅ YES - PUBLISH THIS QUIZ</button>';document.getElementById('extractPreview').innerHTML=prev;document.getElementById('extractMsg').innerText='✅ Extracted '+questions.length+' questions!';window._extractedQuiz={title,grade,subject,time,deadline,needCam,needWork,active:true,questions,date:new Date().toLocaleString(),fromGoogle:true};}
-function publishExtractedQuiz(){if(!window._extractedQuiz)return;let quizzes=getQuizzes();quizzes.push(window._extractedQuiz);saveQuizzes(quizzes);alert('🎉 Quiz Published! Students will TYPE answers.');document.getElementById('extractPreview').innerHTML='';document.getElementById('extractMsg').innerText='';document.getElementById('googleLink').value='';let cur=localStorage.getItem('scmath_current');if(cur==='ADMIN')showAdmin();else if(cur&&cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}}
-let currentQuiz=null,currentQuizObj=null,currentQuestions=[],quizTimerInt=null,timeLeft=600,webcamVerified=false,webcamImgData="",workingsImgData="";
-function openQuiz(quizObj,displayName){currentQuiz=displayName;currentQuizObj=quizObj;currentQuestions=quizObj.questions;webcamVerified=!quizObj.needCam;webcamImgData="";workingsImgData="";timeLeft=(quizObj.time||10)*60;document.getElementById('quizBox').classList.remove('hidden');document.getElementById('quizTitle').innerText=displayName+' — '+currentQuestions.length+' Questions, '+quizObj.time+' Mins — TYPE YOUR ANSWERS';document.getElementById('quizStatus').innerText=quizObj.needCam?'Webcam: Not Verified — Allow Camera First!':'Webcam: Not Required';document.getElementById('webcamSection').style.display=quizObj.needCam?'block':'none';document.getElementById('workingsSection').style.display=quizObj.needWork?'block':'none';document.getElementById('workingsNote').innerText=quizObj.needWork?'No workings photo = 0 marks.':'Workings optional.';document.getElementById('quizDeadlineText').innerText=quizObj.deadline?('Deadline: '+new Date(quizObj.deadline).toLocaleString()):'No deadline';document.getElementById('webcamPreview').innerHTML='';document.getElementById('workingsPreview').innerHTML='';document.getElementById('workingsFile').value='';let qh='';currentQuestions.forEach((qq,i)=>{qh+='<div class="qbox"><b>Q'+(i+1)+'. '+qq.q+'</b><textarea id="typed_'+i+'" rows="3" placeholder="Type your full answer here... Show your steps."></textarea></div>'});document.getElementById('quizQuestions').innerHTML=qh;clearInterval(quizTimerInt);function tick(){let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('quizTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);if(timeLeft<=0){clearInterval(quizTimerInt);alert('Time up! Submitting automatically.');submitQuiz();}timeLeft--;}tick();quizTimerInt=setInterval(tick,1000);document.getElementById('quizBox').scrollIntoView({behavior:'smooth'});}
-function startAdminQuiz(index){let email=localStorage.getItem('scmath_current');let me=getUsers().find(x=>x.email===email);if(me && !me.active){alert('🔒 You are not activated yet. Pay and get activated to write quizzes.');return;}let q=getQuizzes()[index];if(!q)return;if(q.deadline&&new Date(q.deadline)<new Date()){alert('This quiz is closed — deadline passed.');return}if(!q.active){alert('This quiz is paused by teacher.');return}openQuiz({questions:q.questions,time:q.time,deadline:q.deadline,needCam:q.needCam,needWork:q.needWork},q.title);}
+
+async function extractFromGoogle(){
+  let link=document.getElementById('googleLink').value.trim();let title=document.getElementById('googleQuizTitle').value.trim()||'Google Quiz';let grade=document.getElementById('googleQuizGrade').value;let subject=document.getElementById('googleQuizSubject').value;let time=parseInt(document.getElementById('googleQuizTime').value)||30;let deadline=document.getElementById('googleQuizDeadline').value;let needCam=document.getElementById('googleWebcam').checked;let needWork=document.getElementById('googleWorkings').checked;
+  if(!link){alert('Paste Google Sheet link first');return;}
+  document.getElementById('extractMsg').innerText='⏳ Extracting...';
+  let idMatch=link.match(/\/d\/([a-zA-Z0-9-_]+)/)||link.match(/id=([a-zA-Z0-9-_]+)/);
+  if(!idMatch){document.getElementById('extractMsg').innerText='❌ Invalid Google link.';return;}
+  let sheetId=idMatch[1];let urls=['https://docs.google.com/spreadsheets/d/'+sheetId+'/export?format=csv','https://docs.google.com/spreadsheets/d/'+sheetId+'/gviz/tq?tqx=out:csv'];let csvText=null;
+  for(let u of urls){try{let res=await fetch(u);if(res.ok){csvText=await res.text();if(csvText.includes(','))break;}}catch(e){}}
+  if(!csvText){document.getElementById('extractMsg').innerText='❌ Google blocked it. Publish to web first.';return;}
+  let rows=parseCSV(csvText);let questions=[];
+  for(let i=1;i<rows.length;i++){let r=rows[i];if(r.length<2||!r[0])continue;questions.push({q:r[0],expected:r[1]||'',type:'typed'});}
+  if(questions.length===0){document.getElementById('extractMsg').innerText='❌ No questions found. Use: Question | Expected Answer';return;}
+  let prev='<h4>👀 Preview - Found '+questions.length+' Questions (Typed):</h4>';
+  questions.slice(0,3).forEach((qq,i)=>{prev+='<div class="mat"><b>Q'+(i+1)+': '+qq.q+'</b><br>Expected: '+qq.expected+'</div>';});
+  prev+='<button class="btn btn-blue" style="width:100%" onclick="publishExtractedQuiz()">✅ YES - PUBLISH THIS QUIZ</button>';
+  document.getElementById('extractPreview').innerHTML=prev;
+  document.getElementById('extractMsg').innerText='✅ Extracted '+questions.length+' questions!';
+  window._extractedQuiz={title,grade,subject,time_minutes:time,deadline,need_cam:needCam,need_work:needWork,active:true,questions,date:new Date().toLocaleString()};
+}
+
+async function publishExtractedQuiz(){
+  if(!window._extractedQuiz)return;
+  const {error}=await sb.from('quizzes').insert(window._extractedQuiz);
+  if(error)return alert(error.message);
+  alert('🎉 Quiz Published! Students will TYPE answers.');
+  window._extractedQuiz=null;
+  document.getElementById('extractPreview').innerHTML='';document.getElementById('extractMsg').innerText='';document.getElementById('googleLink').value='';
+  await syncAllData();
+  if(cache.profile.role==='admin')showAdmin();else showTeacher(cache.profile);
+}
+
+let currentQuiz=null,currentQuizObj=null,currentQuestions=[],quizTimerInt=null,timeLeft=600,webcamVerified=false,webcamImgData="",workingsFileObj=null,workingsPreviewUrl="";
+
+function openQuiz(quizObj,displayName){
+  currentQuiz=displayName;currentQuizObj=quizObj;currentQuestions=quizObj.questions;
+  webcamVerified=!quizObj.need_cam;webcamImgData="";workingsFileObj=null;workingsPreviewUrl="";
+  timeLeft=(quizObj.time_minutes||10)*60;
+  document.getElementById('quizBox').classList.remove('hidden');
+  document.getElementById('quizTitle').innerText=displayName+' — '+currentQuestions.length+' Questions, '+quizObj.time_minutes+' Mins — TYPE YOUR ANSWERS';
+  document.getElementById('quizStatus').innerText=quizObj.need_cam?'Webcam: Not Verified — Allow Camera First!':'Webcam: Not Required';
+  document.getElementById('webcamSection').style.display=quizObj.need_cam?'block':'none';
+  document.getElementById('workingsSection').style.display=quizObj.need_work?'block':'none';
+  document.getElementById('workingsNote').innerText=quizObj.need_work?'No workings photo = 0 marks.':'Workings optional.';
+  document.getElementById('quizDeadlineText').innerText=quizObj.deadline?('Deadline: '+new Date(quizObj.deadline).toLocaleString()):'No deadline';
+  document.getElementById('webcamPreview').innerHTML='';document.getElementById('workingsPreview').innerHTML='';document.getElementById('workingsFile').value='';
+  let qh='';currentQuestions.forEach((qq,i)=>{qh+='<div class="qbox"><b>Q'+(i+1)+'. '+qq.q+'</b><textarea id="typed_'+i+'" rows="3" placeholder="Type your full answer here... Show your steps."></textarea></div>'});
+  document.getElementById('quizQuestions').innerHTML=qh;
+  clearInterval(quizTimerInt);
+  function tick(){let m=Math.floor(timeLeft/60),s=timeLeft%60;document.getElementById('quizTimer').innerText=(m<10?'0'+m:m)+':'+(s<10?'0'+s:s);if(timeLeft<=0){clearInterval(quizTimerInt);alert('Time up! Submitting automatically.');submitQuiz();}timeLeft--;}
+  tick();quizTimerInt=setInterval(tick,1000);
+  document.getElementById('quizBox').scrollIntoView({behavior:'smooth'});
+}
+
+function startAdminQuiz(index){
+  let me=cache.profile;
+  if(me&&me.role==='student'&&!me.active){alert('🔒 You are not activated yet. Pay and get activated to write quizzes.');return;}
+  let q=getQuizzes()[index];if(!q)return;
+  if(q.deadline&&new Date(q.deadline)<new Date()){alert('This quiz is closed — deadline passed.');return}
+  if(!q.active){alert('This quiz is paused by teacher.');return}
+  openQuiz(q,q.title);
+}
+
 async function startWebcam(){try{let stream=await navigator.mediaDevices.getUserMedia({video:true});window.webcamStream=stream;document.getElementById('webcamVideo').srcObject=stream;document.getElementById('webcamMsg').innerText='Camera ON — Now click Capture My Photo.';}catch(e){document.getElementById('webcamMsg').innerText='Camera blocked. Please Allow Camera in browser.';}}
 function capturePhoto(){let v=document.getElementById('webcamVideo');if(!v.srcObject){document.getElementById('webcamMsg').innerText='Click Allow Camera first!';return}let c=document.createElement('canvas');c.width=v.videoWidth||320;c.height=v.videoHeight||240;c.getContext('2d').drawImage(v,0,0,c.width,c.height);webcamImgData=c.toDataURL('image/jpeg',0.5);webcamVerified=true;document.getElementById('quizStatus').innerText='Webcam: ✅ Verified';document.getElementById('webcamPreview').innerHTML='<img class="preview" src="'+webcamImgData+'"><p style="font-size:12px;color:green">✅ Webcam photo captured</p>';document.getElementById('webcamMsg').innerText='';}
-function previewWorkings(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{workingsImgData=e.target.result;document.getElementById('workingsPreview').innerHTML='<img class="preview" src="'+workingsImgData+'"><p style="font-size:12px;color:green">✅ Workings uploaded</p>'};r.readAsDataURL(f);}
+function previewWorkings(input){let f=input.files[0];if(!f)return;workingsFileObj=f;let r=new FileReader();r.onload=e=>{workingsPreviewUrl=e.target.result;document.getElementById('workingsPreview').innerHTML='<img class="preview" src="'+workingsPreviewUrl+'"><p style="font-size:12px;color:green">✅ Workings ready</p>'};r.readAsDataURL(f);}
 function cancelQuiz(){clearInterval(quizTimerInt);if(window.webcamStream)window.webcamStream.getTracks().forEach(t=>t.stop());document.getElementById('quizBox').classList.add('hidden');}
-function submitQuiz(){if(currentQuizObj&&currentQuizObj.needCam&&!webcamVerified){alert('⚠️ You must Allow Camera + Capture Photo first!');return}if(currentQuizObj&&currentQuizObj.needWork&&!workingsImgData){alert('⚠️ You must Upload Workings Photo! No workings = 0 marks.');return}let typedAnswers=[];currentQuestions.forEach((qq,i)=>{let el=document.getElementById('typed_'+i);typedAnswers.push(el?el.value.trim():'');});if(typedAnswers.every(a=>!a)){alert('⚠️ Type at least one answer!');return}clearInterval(quizTimerInt);if(window.webcamStream)window.webcamStream.getTracks().forEach(t=>t.stop());let email=localStorage.getItem('scmath_current');let users=getUsers();let u=users.find(x=>x.email===email)||{name:'Student',email:email};let res=getResults();res.push({name:u.name,email:email,quiz:currentQuiz,score:0,total:currentQuestions.length,percent:0,date:new Date().toLocaleString(),hasWorkings:!!workingsImgData,hasWebcam:!!webcamImgData,webcamImg:webcamImgData,workingsImg:workingsImgData,typedAnswers,questions:currentQuestions,marked:false});saveResults(res);document.getElementById('quizBox').classList.add('hidden');alert('✅ Submitted! Your teacher will mark your typed answers. You will see your mark in My Marks.');renderMyResults(email);let cu=getUsers().find(x=>x.email===email);if(cu)renderMyQuizList(cu);}
-let cur=localStorage.getItem('scmath_current');
-if(cur==='ADMIN')showAdmin();
-else if(cur && cur.startsWith('TEACHER:')){let t=getTeachers().find(x=>x.email===cur.replace('TEACHER:',''));if(t)showTeacher(t);}
-else if(cur){let u=getUsers().find(x=>x.email===cur);if(u)showDashboard(u);}
-renderPublishedMarksOnSite();
+
+async function submitQuiz(){
+  if(currentQuizObj&&currentQuizObj.need_cam&&!webcamVerified){alert('⚠️ You must Allow Camera + Capture Photo first!');return}
+  if(currentQuizObj&&currentQuizObj.need_work&&!workingsFileObj){alert('⚠️ You must Upload Workings Photo! No workings = 0 marks.');return}
+  let typedAnswers=[];currentQuestions.forEach((qq,i)=>{let el=document.getElementById('typed_'+i);typedAnswers.push(el?el.value.trim():'');});
+  if(typedAnswers.every(a=>!a)){alert('⚠️ Type at least one answer!');return}
+  clearInterval(quizTimerInt);if(window.webcamStream)window.webcamStream.getTracks().forEach(t=>t.stop());
+  let uploadedWorkingsUrl='';
+  if(workingsFileObj){uploadedWorkingsUrl=await uploadStorageFile(workingsFileObj,'workings');}
+  let u=cache.profile;
+  const {error}=await sb.from('results').insert({name:u.name,email:u.email,quiz:currentQuiz,score:0,total:currentQuestions.length,percent:0,date:new Date().toLocaleString(),has_workings:!!uploadedWorkingsUrl,has_webcam:!!webcamImgData,webcam_img:webcamImgData,workings_img:uploadedWorkingsUrl,typed_answers:typedAnswers,questions:currentQuestions,marked:false});
+  if(error)return alert(error.message);
+  document.getElementById('quizBox').classList.add('hidden');
+  alert('✅ Submitted! Your teacher will mark your typed answers. You will see your mark in My Marks.');
+  await syncAllData();
+  renderMyResults(u.email);
+  renderMyQuizList(u);
+}
+
+async function syncAllData(){
+  const [matsRes,quizzesRes,assignsRes,pubRes]=await Promise.all([
+    sb.from('materials').select('*').order('id',{ascending:false}),
+    sb.from('quizzes').select('*').order('id',{ascending:false}),
+    sb.from('assignments').select('*').order('id',{ascending:false}),
+    sb.from('published_marks').select('*').order('id',{ascending:false})
+  ]);
+  cache.mats=matsRes.data||[];
+  cache.quizzes=quizzesRes.data||[];
+  cache.assignments=assignsRes.data||[];
+  cache.publishedMarks=pubRes.data||[];
+
+  if(!cache.session||!cache.profile)return;
+  if(cache.profile.role==='student'){
+    const {data:myRes}=await sb.from('results').select('*').ilike('email',cache.profile.email).order('id',{ascending:false});
+    const {data:mySubs}=await sb.from('submissions').select('*').ilike('email',cache.profile.email).order('id',{ascending:false});
+    cache.results=myRes||[];
+    cache.submissions=mySubs||[];
+  }else if(cache.profile.role==='teacher'||cache.profile.role==='admin'){
+    const [profsRes,resRes,subsRes,inboxRes,passRes]=await Promise.all([
+      sb.from('profiles').select('*'),
+      sb.from('results').select('*').order('id',{ascending:false}),
+      sb.from('submissions').select('*').order('id',{ascending:false}),
+      sb.from('marks_inbox').select('*').order('id',{ascending:false}),
+      sb.from('app_settings').select('value').eq('key','tutor_passkey').single()
+    ]);
+    let allProfs=profsRes.data||[];
+    cache.users=allProfs.filter(p=>p.role==='student');
+    cache.teachers=allProfs.filter(p=>p.role==='teacher');
+    cache.results=resRes.data||[];
+    cache.submissions=subsRes.data||[];
+    cache.marksInbox=inboxRes.data||[];
+    if(passRes.data&&passRes.data.value)cache.tutorPasskey=passRes.data.value;
+  }
+}
+
+async function initApp(){
+  await syncAllData();
+  renderPublishedMarksOnSite();
+  const {data}=await sb.auth.getSession();
+  if(data&&data.session&&data.session.user){
+    const {data:prof}=await sb.from('profiles').select('*').eq('id',data.session.user.id).single();
+    if(prof&&!prof.deregistered){
+      cache.session=data.session;cache.profile=prof;
+      await syncAllData();
+      if(prof.role==='admin')showAdmin();
+      else if(prof.role==='teacher')showTeacher(prof);
+      else showDashboard(prof);
+    }
+  }
+}
+initApp();
 </script>
 </body>
 </html>
