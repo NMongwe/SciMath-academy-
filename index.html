@@ -239,7 +239,11 @@ async function signup(){
   let name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),pass=document.getElementById('suPass').value,grade=document.getElementById('suGrade').value,plan=document.getElementById('suPlan').value;
   if(!name||!email||pass.length<6){document.getElementById('signupMsg').innerText='Fill all fields, password min 6 chars.';document.getElementById('signupMsg').style.color='red';return;}
   let price=plan==='Combo'?'R450':'R250';
-  const {data,error}=await sb.auth.signUp({email,password:pass});
+  const {data,error}=await sb.auth.signUp({
+    email,
+    password:pass,
+    options:{data:{name,role:'student',grade,plan,price}}
+  });
   if(error){document.getElementById('signupMsg').innerText=error.message;document.getElementById('signupMsg').style.color='red';return;}
   if(data.user){
     await sb.from('profiles').upsert({id:data.user.id,name,email,role:'student',grade,plan,price,active:false,deregistered:false,teaching:[]});
@@ -548,7 +552,11 @@ async function teacherSignup(){
   const validPasskey=(setting&&setting.value)||cache.tutorPasskey;
   if(passkey!==validPasskey){document.getElementById('tSignupMsg').innerText='❌ Wrong Passkey. Ask Admin.';document.getElementById('tSignupMsg').style.color='red';return}
   if(teaching.length===0){document.getElementById('tSignupMsg').innerText='Tick at least ONE subject you teach';document.getElementById('tSignupMsg').style.color='red';return}
-  const {data,error}=await sb.auth.signUp({email,password:pass});
+  const {data,error}=await sb.auth.signUp({
+    email,
+    password:pass,
+    options:{data:{name,role:'teacher',teaching}}
+  });
   if(error){document.getElementById('tSignupMsg').innerText=error.message;document.getElementById('tSignupMsg').style.color='red';return}
   if(data.user){
     await sb.from('profiles').upsert({id:data.user.id,name,email,role:'teacher',grade:'',plan:'',price:'',active:true,deregistered:false,teaching});
