@@ -45,6 +45,11 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 .teach-grid label input{width:auto;margin-right:6px}
 .dash-top{background:#0b2f9e;color:white;padding:20px;border-radius:16px;margin-bottom:16px}
 .locked{background:#fee2e2!important;border:1px solid #fca5a5!important}
+.student-mark-card{border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin-bottom:12px;background:#ffffff}
+.student-mark-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.student-mark-row input{flex:1;min-width:140px;margin-bottom:0;padding:10px;font-size:14px}
+.sent-marks-list{margin-top:8px;font-size:12px;color:#475569}
+.sent-mark-tag{display:inline-block;background:#eef2ff;color:#0b2f9e;padding:3px 8px;border-radius:6px;margin:2px 4px 2px 0;font-weight:bold}
 @media(max-width:600px){nav{display:none}.hero h1{font-size:30px}.teach-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -143,12 +148,13 @@ img.preview{width:100%;max-width:200px;border-radius:10px;margin-top:8px}
 <h4 style="margin-top:14px">👥 My Students List</h4><div id="teacherStudentsList"></div>
 <p style="font-size:13px;margin-top:8px">You only see quizzes, materials and results for grades + subjects YOU teach.</p>
 <h4 style="margin-top:16px">✍️ Set Quiz — Manual Typed Answer</h4><input id="tqTitle" placeholder="Quiz Title"><select id="tqGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="tqSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input id="tqTime" type="number" placeholder="Time in minutes e.g. 30"><input id="tqDeadline" type="datetime-local"><label class="checkrow"><input type="checkbox" id="tqWebcam" checked> Require Webcam</label><label class="checkrow"><input type="checkbox" id="tqWorkings" checked> Require Workings</label><textarea id="tqQuestions" rows="5" placeholder="One per line: What is 2+2? | 4"></textarea><p style="font-size:12px;color:#64748b">Student will TYPE answer, not choose. You mark it.</p><button class="btn btn-blue" style="width:100%" onclick="teacherSaveQuiz()">Publish Quiz ✅</button>
-<h4 style="margin-top:20px">📝 Create Assignment — Only Your Subjects</h4><input id="tAssTitle" placeholder="Assignment Title"><select id="tAssGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="tAssSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input id="tAssDeadline" type="datetime-local"><textarea id="tAssInstructions" rows="3" placeholder="Instructions"></textarea><input id="tAssFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><button class="btn btn-gold" style="width:100%" onclick="createAssignment('TEACHER')">Create Assignment ✅</button>
+<h4 style="margin-top:20px">📝 Create Assignment — Only Your Subjects</h4><input id="tAssTitle" placeholder="Assignment Title"><select id="tAssGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><select id="tAssSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input id="tAssDeadline" type="datetime-local"><textarea id="tAssInstructions" rows="3" placeholder="Instructions"></textarea><input type="file" id="tAssFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><button class="btn btn-gold" style="width:100%" onclick="createAssignment('TEACHER')">Create Assignment ✅</button>
 <h4 style="margin-top:16px">📝 Assignments You Set — Cancel Anytime</h4><div id="teacherAssignmentsList"></div>
 <h4 style="margin-top:12px">📥 Submissions — For Your Classes Only</h4><div id="teacherSubmissions"></div>
 <h4 style="margin-top:20px">🔍 Extract From Google Sheet — Typed Answers</h4><input id="tGoogleLink" placeholder="Paste Google Sheet link..."><input id="tGoogleTitle" placeholder="Quiz Title"><select id="tGoogleGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option></select><input id="tGoogleTime" type="number" placeholder="Time in minutes"><input id="tGoogleDeadline" type="datetime-local"><button class="btn btn-green" style="width:100%" onclick="teacherExtractFromGoogle()">🔍 EXTRACT FROM GOOGLE</button><p id="tExtractMsg" style="font-size:13px;margin-top:8px"></p>
 <h4 style="margin-top:20px">📚 Upload Material</h4><input id="tMatTitle" placeholder="Title"><select id="tMatGrade"><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option><option>University</option><option>Olympiad</option><option>All Grades</option></select><select id="tMatSubject"><option>Maths</option><option>Physics</option><option>Combo</option></select><input type="file" id="tMatFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.mp4,.mp3"><input id="tMatLink" placeholder="OR paste YouTube / Drive link"><button class="btn btn-blue" style="width:100%" onclick="teacherAddMaterial()">Upload Material 📤</button>
-<h4 style="margin-top:20px">📤 Send Marks To Admin</h4><input id="sendMarkStudent" placeholder="Student Name"><input id="sendMarkQuiz" placeholder="Quiz / Test Name"><input id="sendMarkScore" placeholder="Mark e.g. 8/10 or 80%"><button class="btn btn-gold" style="width:100%" onclick="teacherSendMark()">Send Mark To Admin →</button><p id="sendMarkMsg"></p>
+<h4 style="margin-top:20px">📚 Materials — Remove Anytime</h4><div id="teacherMaterialsList"></div>
+<h4 style="margin-top:20px">📤 My Students — Enter & Send Marks To Admin</h4><p style="font-size:13px;color:#64748b">Enter the quiz/test name and mark under each student's name, then send to Admin.</p><div id="teacherStudentMarksList"></div><p id="sendMarkMsg" style="font-size:13px;margin-top:8px;color:green;font-weight:bold"></p>
 <h4 style="margin-top:20px">📊 Quiz Results — For Your Classes Only</h4><div id="teacherResults"></div>
 <h4 style="margin-top:20px">✍️ Typed Answers To Mark</h4><div id="teacherTypedAnswers"></div>
 <h4 style="margin-top:20px">📝 Quizzes You Set — Cancel Anytime</h4><div id="teacherQuizzes"></div><button class="btn btn-grey" style="margin-top:16px" onclick="logout()">← Back to Website / Logout Teacher</button>
@@ -447,17 +453,57 @@ function renderAllSubmissionsAdmin(){
   let el2=document.getElementById('allAssignmentsAdmin');if(el2)el2.innerHTML=ah||'No assignments yet.';
 }
 
-function teacherSendMark(){
-  let name=document.getElementById('sendMarkStudent').value.trim();
-  let quiz=document.getElementById('sendMarkQuiz').value.trim();
-  let score=document.getElementById('sendMarkScore').value.trim();
-  if(!name||!quiz||!score)return alert('Fill all 3 fields');
-  cache.marksInbox.unshift({id:Date.now(),name,quiz,score,from_teacher:cache.profile?cache.profile.name:'Teacher',date:new Date().toLocaleString()});
+function teacherSendStudentMark(studentIndex, studentName, studentEmail){
+  let quizInput=document.getElementById('markQuiz_'+studentIndex);
+  let scoreInput=document.getElementById('markScore_'+studentIndex);
+  let quiz=(quizInput?quizInput.value:'').trim();
+  let score=(scoreInput?scoreInput.value:'').trim();
+  if(!quiz||!score)return alert('Enter both the quiz/test name and the mark for '+studentName);
+  cache.marksInbox.unshift({
+    id:Date.now(),
+    name:studentName,
+    email:studentEmail,
+    quiz,
+    score,
+    from_teacher:cache.profile?cache.profile.name:'Teacher',
+    date:new Date().toLocaleString()
+  });
   saveDB();
-  document.getElementById('sendMarkMsg').innerText='✅ Sent to Admin. Admin will approve to publish.';
+  if(quizInput)quizInput.value='';
+  if(scoreInput)scoreInput.value='';
+  renderTeacherStudentMarksList(cache.profile);
+  let msgEl=document.getElementById('sendMarkMsg');
+  if(msgEl)msgEl.innerText='✅ Sent '+studentName+'\'s mark ('+quiz+': '+score+') to Admin for approval.';
 }
 
-function publishMark(i){let m=getMarksInbox()[i];if(!m)return;cache.publishedMarks.unshift({id:Date.now(),name:m.name,quiz:m.quiz,score:m.score,from_teacher:m.from_teacher,date:m.date});cache.marksInbox.splice(i,1);saveDB();showAdmin();renderPublishedMarksOnSite();}
+function renderTeacherStudentMarksList(t){
+  let el=document.getElementById('teacherStudentMarksList');
+  if(!el)return;
+  let myStudents=getUsers().filter(u=>!u.deregistered&&teacherMatches(t,u.grade,u.plan==='Physics'?'Physics':u.plan));
+  if(myStudents.length===0){
+    el.innerHTML='<p style="font-size:13px;color:#64748b">No students in your classes yet.</p>';
+    return;
+  }
+  let allInbox=getMarksInbox();
+  let allPub=getPublishedMarks();
+  el.innerHTML=myStudents.map((s,idx)=>{
+    let sentForStudent=[...allInbox,...allPub].filter(m=>m.name.toLowerCase()===s.name.toLowerCase());
+    let tagsHtml=sentForStudent.length
+      ? '<div class="sent-marks-list">Sent marks: '+sentForStudent.map(m=>'<span class="sent-mark-tag">'+m.quiz+': '+m.score+'</span>').join('')+'</div>'
+      : '<div class="sent-marks-list">No marks sent for this student yet.</div>';
+    return '<div class="student-mark-card">'
+      +'<b>'+s.name+'</b> <span style="font-size:12px;color:#64748b">('+s.grade+' • '+s.plan+')</span>'
+      +'<div class="student-mark-row">'
+      +'<input id="markQuiz_'+idx+'" placeholder="Quiz / Test name (e.g. Week 1 Quiz)">'
+      +'<input id="markScore_'+idx+'" placeholder="Mark (e.g. 8/10 or 80%)">'
+      +'<button class="btn btn-gold btn-small" onclick="teacherSendStudentMark('+idx+',\''+s.name.replace(/'/g,"\\'")+'\',\''+s.email.replace(/'/g,"\\'")+'\')">Send Mark To Admin →</button>'
+      +'</div>'
+      +tagsHtml
+      +'</div>';
+  }).join('');
+}
+
+function publishMark(i){let m=getMarksInbox()[i];if(!m)return;cache.publishedMarks.unshift({id:Date.now(),name:m.name,email:m.email||'',quiz:m.quiz,score:m.score,from_teacher:m.from_teacher,date:m.date});cache.marksInbox.splice(i,1);saveDB();showAdmin();renderPublishedMarksOnSite();}
 function rejectMark(i){cache.marksInbox.splice(i,1);saveDB();showAdmin();}
 function unpublishMark(i){cache.publishedMarks.splice(i,1);saveDB();showAdmin();renderPublishedMarksOnSite();}
 
@@ -530,7 +576,13 @@ function markTyped(idx,correct){
 }
 
 function toggleActive(i){let u=getUsers()[i];if(!u)return;u.active=!u.active;if(u.active)u.deregistered=false;saveDB();showAdmin();}
-function delMat(i){cache.mats.splice(i,1);saveDB();showAdmin();}
+function delMat(i){
+  if(!confirm('Remove this material?'))return;
+  cache.mats.splice(i,1);
+  saveDB();
+  if(cache.profile&&cache.profile.role==='admin')showAdmin();
+  else if(cache.profile&&cache.profile.role==='teacher')showTeacher(cache.profile);
+}
 
 async function addMaterial(){
   let t=document.getElementById('matTitle').value.trim(),g=document.getElementById('matGrade').value,s=document.getElementById('matSubject').value,l=document.getElementById('matLink').value.trim();
@@ -620,6 +672,16 @@ function showTeacher(t){
   let counts={};myStudents.forEach(s=>{let k=s.grade+' '+s.plan;counts[k]=(counts[k]||0)+1;});
   document.getElementById('tutorStudentBreakdown').innerText=Object.entries(counts).map(([k,v])=>k+': '+v).join(' • ')||'No students yet';
   document.getElementById('teacherStudentsList').innerHTML=myStudents.map(s=>'<div class="mat"><b>'+s.name+'</b> — '+s.grade+' '+s.plan+' — '+(s.active?'Active ✅':'Pending 🔒')+'<br><small>'+s.email+'</small></div>').join('')||'No students for your classes yet.';
+  let mats=getMats();
+  let tMatsHtml=mats.map((m,i)=>{
+    if(!teacherMatches(t,m.grade,m.subject))return '';
+    let href=m.file_url||m.link||'';
+    let dlAttr=m.file_url?' download="'+(m.file_name||m.title)+'"':'';
+    let dl=href?'<a class="btn btn-blue btn-small" href="'+href+'" target="_blank" rel="noopener"'+dlAttr+'>Open Material</a> ':'';
+    return '<div class="mat"><b>'+m.title+'</b> — '+(m.grade||'')+' '+m.subject+'<br><small>'+m.date+'</small><br>'+dl+'<button class="btn btn-red btn-small" onclick="delMat('+i+')">❌ Remove</button></div>';
+  }).join('');
+  document.getElementById('teacherMaterialsList').innerHTML=tMatsHtml||'No materials uploaded yet.';
+  renderTeacherStudentMarksList(t);
   let res=getResults().filter(r=>{let q=getQuizzes().find(qq=>qq.title===r.quiz);if(!q)return false;return teacherMatches(t,q.grade,q.subject);});
   document.getElementById('teacherResults').innerHTML=res.map(r=>'<div class="mat"><b>'+r.name+'</b> — '+r.quiz+' — '+(r.marked?'<b>'+r.score+'/'+r.total+' = '+r.percent+'%</b>':'⏳ Waiting for marking')+'<br><small>'+r.date+'</small></div>').join('')||'No results yet for your classes.';
   let qs=getQuizzes().filter(q=>teacherMatches(t,q.grade,q.subject));
